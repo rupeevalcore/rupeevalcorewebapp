@@ -75,7 +75,7 @@ export default function NotFound() {
                 School Programs
               </div>
               <div className="text-xs text-muted-foreground">
-                NEP-aligned financial literacy
+                Student financial capability & life-skills development
               </div>
             </div>
           </Link>

@@ -10,7 +10,7 @@ import LearningOutcomeGrid from "@/components/audience/LearningOutcomeGrid";
 import { LEAD_FORMS } from "@/lib/lead-routing";
 import { SectionContainer } from "@/components/ui/SectionContainer";
 import { getFileSize } from "@/lib/server-utils";
-import { AlertCircle, TrendingUp } from "lucide-react";
+import { AlertCircle, TrendingUp, ClipboardCheck, Calculator, FileBarChart, Users, Layers, CheckCircle2 } from "lucide-react";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 
 export const metadata: Metadata = {
@@ -35,7 +35,6 @@ const ProcessSection = dynamic(() => import("@/components/sections/ProcessSectio
 const WorkshopFormatTable = dynamic(() => import("@/components/audience/WorkshopFormatTable"));
 const FAQSection = dynamic(() => import("@/components/sections/FAQSection"));
 const CTASection = dynamic(() => import("@/components/sections/CTASection"));
-const PricingCard = dynamic(() => import("@/components/audience/PricingCard"));
 
 const heroConfig: AudienceHeroConfig = {
   themeColor: "cyan",
@@ -80,8 +79,8 @@ const metrics = [
 ];
 
 const modules = [
-  "Salary Management", "Tax Awareness", "Insurance Awareness", 
-  "Retirement Planning Awareness", "Fraud Prevention", "Investment Basics", 
+  "Salary Management", "Tax Awareness", "Insurance Awareness",
+  "Retirement Planning Awareness", "Fraud Prevention", "Investment Basics",
   "Financial Goal Planning", "Employee Benefits Awareness"
 ];
 
@@ -146,20 +145,20 @@ export default function CorporatePage() {
         />
       </div>
       <AudienceHero config={heroConfig} />
-      
+
       <section className="section-padding bg-background/50">
         <SectionContainer>
-          
+
           <div className="mb-24">
             <h2 className="font-heading font-black text-3xl md:text-4xl text-foreground mb-10 text-center">
               Why Corporate Financial Wellness Matters
             </h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {whyMatters.map((item, idx) => (
-                <AudienceInsightCard 
-                  key={idx} 
-                  title={item.title} 
-                  description={item.description} 
+                <AudienceInsightCard
+                  key={idx}
+                  title={item.title}
+                  description={item.description}
                   icon={item.icon ? <item.icon size={28} strokeWidth={1.5} /> : undefined}
                   delay={idx * 0.1}
                   themeColor="cyan"
@@ -174,8 +173,8 @@ export default function CorporatePage() {
             </h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {challenges.map((item, idx) => (
-                <AudienceInsightCard 
-                  key={idx} 
+                <AudienceInsightCard
+                  key={idx}
                   title={item.title}
                   delay={idx * 0.1}
                   themeColor="cyan"
@@ -233,41 +232,270 @@ export default function CorporatePage() {
       <TestimonialsSection context="corporate" />
 
       <ProcessSection themeColor="cyan" />
-      
-      <section className="section-padding bg-background">
+
+            {/* Corporate L&D Deliverables Section */}
+      <section className="section-padding bg-background border-t border-border/40">
         <SectionContainer>
-          <div className="mb-16 text-center max-w-3xl mx-auto">
+          <div className="mb-14 text-center max-w-3xl mx-auto">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-cyan-500/10 text-cyan-500 border border-cyan-500/20 mb-3">
+              L&D & HR Partnership
+            </span>
             <h2 className="font-heading font-black text-3xl md:text-4xl text-foreground mb-4">
-              Corporate Investment
+              Corporate L&D Deliverables & Reporting
             </h2>
-            <p className="text-muted-foreground text-lg">
-              Empower your workforce with the financial clarity they need to focus, engage, and thrive.
+            <p className="text-muted-foreground text-base sm:text-lg">
+              Designed to support HR, People & Culture, and Learning & Development teams with verified session outcomes and actionable impact insight.
             </p>
           </div>
-          
-          <PricingCard 
-            title="Corporate Wellness Programmes"
-            price="Custom Pricing"
-            description="Scalable financial wellness workshops designed for modern workforces."
-            features={[
-              "Needs assessment and workforce profiling",
-              "Customized modules based on employee demographics",
-              "Interactive Q&A and 1-on-1 doubt clearing",
-              "Reference materials and planning templates provided",
-              "Strictly educational (No conflict of interest)"
-            ]}
-            buttonText="Request Corporate Proposal"
-            buttonLink={LEAD_FORMS.corporate}
-            analyticsEvent="corporate_proposal_requested"
-            themeColor="cyan"
-          />
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            {/* Deliverable 1 */}
+            <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/50 dark:bg-white/[0.02] p-6 sm:p-8 flex flex-col justify-between hover:border-cyan-500/30 transition-all">
+              <div>
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 mb-4">
+                  Standard Deliverable
+                </div>
+                <div className="h-10 w-10 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center mb-4">
+                  <ClipboardCheck size={20} />
+                </div>
+                <h3 className="font-heading font-bold text-lg text-foreground mb-2">
+                  Pre- & Post-Session Financial Health Diagnostic
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Anonymous baseline diagnostic to gauge workforce financial stress points, followed by post-session comprehension feedback to measure concept retention.
+                </p>
+              </div>
+            </div>
+
+            {/* Deliverable 2 */}
+            <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/50 dark:bg-white/[0.02] p-6 sm:p-8 flex flex-col justify-between hover:border-cyan-500/30 transition-all">
+              <div>
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 mb-4">
+                  Standard Deliverable
+                </div>
+                <div className="h-10 w-10 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center mb-4">
+                  <Calculator size={20} />
+                </div>
+                <h3 className="font-heading font-bold text-lg text-foreground mb-2">
+                  Tax & Payroll Q&A Session
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Interactive segment breaking down Form 16 components, New vs. Old regime trade-offs, standard deduction clarity, and salary structure optimization awareness.
+                </p>
+              </div>
+            </div>
+
+            {/* Deliverable 3 */}
+            <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/50 dark:bg-white/[0.02] p-6 sm:p-8 flex flex-col justify-between hover:border-cyan-500/30 transition-all">
+              <div>
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20 mb-4">
+                  Available as custom/add-on deliverable
+                </div>
+                <div className="h-10 w-10 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center mb-4">
+                  <FileBarChart size={20} />
+                </div>
+                <h3 className="font-heading font-bold text-lg text-foreground mb-2">
+                  HR Attendance & Impact Summary Report
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Documented cohort attendance logs, top financial questions raised by employees, and anonymized satisfaction data formatted for internal HR/L&D reporting.
+                </p>
+              </div>
+            </div>
+          </div>
+        </SectionContainer>
+      </section>
+
+      {/* Corporate Pricing & Engagement Tiers */}
+      <section className="section-padding bg-background/50 border-t border-border/40">
+        <SectionContainer>
+          <div className="mb-14 text-center max-w-3xl mx-auto">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-cyan-500/10 text-cyan-500 border border-cyan-500/20 mb-3">
+              Corporate Engagement Tiers
+            </span>
+            <h2 className="font-heading font-black text-3xl md:text-4xl text-foreground mb-4">
+              Flexible Engagement Packages
+            </h2>
+            <p className="text-muted-foreground text-base sm:text-lg">
+              Structured corporate financial education tailored to your team size, format preference, and learning priorities.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {/* Tier 1: Department Workshop */}
+            <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-card p-6 sm:p-8 flex flex-col justify-between hover:border-cyan-500/40 transition-all shadow-sm">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <h3 className="font-heading font-bold text-xl text-foreground">
+                    Department Workshop
+                  </h3>
+                </div>
+                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-500 bg-cyan-500/10 px-2.5 py-1 rounded-md mb-4">
+                  <Users size={14} /> 15–30 participants
+                </div>
+                <div className="mb-4">
+                  <div className="text-2xl font-black font-heading text-foreground">
+                    Custom Quote
+                  </div>
+                  <div className="text-xs text-muted-foreground mt-0.5">
+                    Tailored to department size & format
+                  </div>
+                </div>
+                <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
+                  Focused, highly interactive cohort session with practical salary slip analysis, budgeting worksheets, and direct peer discussion.
+                </p>
+                <ul className="space-y-2.5 text-xs sm:text-sm text-muted-foreground mb-8">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 size={16} className="text-cyan-500 shrink-0 mt-0.5" />
+                    <span>90-Minute or Half-Day Interactive Workshop</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 size={16} className="text-cyan-500 shrink-0 mt-0.5" />
+                    <span>Pre- & Post-Session Financial Health Diagnostic</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 size={16} className="text-cyan-500 shrink-0 mt-0.5" />
+                    <span>Live Q&A & Confidential Doubt Clearing</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 size={16} className="text-cyan-500 shrink-0 mt-0.5" />
+                    <span>Strictly Educational (Zero Product Selling)</span>
+                  </li>
+                </ul>
+              </div>
+              <a
+                href={LEAD_FORMS.corporate}
+                data-program-selector="true"
+                data-audience="corporate"
+                data-analytics-event="corporate_proposal_requested"
+                className="w-full py-3 px-4 rounded-xl border border-cyan-500/30 text-cyan-600 dark:text-cyan-400 font-heading font-bold text-sm text-center hover:bg-cyan-500/10 transition-colors"
+              >
+                Request Custom Quote
+              </a>
+            </div>
+
+            {/* Tier 2: All-Hands / Webinar */}
+            <div className="rounded-2xl border-2 border-cyan-500 bg-card p-6 sm:p-8 flex flex-col justify-between relative shadow-lg">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-cyan-500 text-neutral-950 font-heading">
+                Most Popular
+              </div>
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <h3 className="font-heading font-bold text-xl text-foreground">
+                    All-Hands / Webinar
+                  </h3>
+                </div>
+                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-500 bg-cyan-500/10 px-2.5 py-1 rounded-md mb-4">
+                  <Users size={14} /> Up to 100 participants
+                </div>
+                <div className="mb-4">
+                  <div className="text-2xl font-black font-heading text-foreground">
+                    Custom Quote
+                  </div>
+                  <div className="text-xs text-muted-foreground mt-0.5">
+                    Virtual or on-premise auditorium format
+                  </div>
+                </div>
+                <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
+                  Organization-wide engagement addressing broad workforce financial wellness, tax season planning, and personal security awareness.
+                </p>
+                <ul className="space-y-2.5 text-xs sm:text-sm text-muted-foreground mb-8">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 size={16} className="text-cyan-500 shrink-0 mt-0.5" />
+                    <span>60–90 Minute Webinar or Town Hall Session</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 size={16} className="text-cyan-500 shrink-0 mt-0.5" />
+                    <span>Tax & Payroll Q&A Session</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 size={16} className="text-cyan-500 shrink-0 mt-0.5" />
+                    <span>Live Audience Polling & Digital Resource Guide</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 size={16} className="text-cyan-500 shrink-0 mt-0.5" />
+                    <span>Pre- & Post-Session Financial Health Diagnostic</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 size={16} className="text-cyan-500 shrink-0 mt-0.5" />
+                    <span>Strictly Educational (Zero Product Selling)</span>
+                  </li>
+                </ul>
+              </div>
+              <a
+                href={LEAD_FORMS.corporate}
+                data-program-selector="true"
+                data-audience="corporate"
+                data-analytics-event="corporate_proposal_requested"
+                className="w-full py-3 px-4 rounded-xl bg-cyan-500 text-neutral-950 font-heading font-bold text-sm text-center hover:bg-cyan-400 transition-colors"
+              >
+                Request Custom Quote
+              </a>
+            </div>
+
+            {/* Tier 3: Custom Enterprise Wellness */}
+            <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-card p-6 sm:p-8 flex flex-col justify-between hover:border-cyan-500/40 transition-all shadow-sm">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <h3 className="font-heading font-bold text-xl text-foreground">
+                    Custom Enterprise Wellness
+                  </h3>
+                </div>
+                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-500 bg-cyan-500/10 px-2.5 py-1 rounded-md mb-4">
+                  <Layers size={14} /> Custom scale / recurring engagement
+                </div>
+                <div className="mb-4">
+                  <div className="text-2xl font-black font-heading text-foreground">
+                    Custom Quote
+                  </div>
+                  <div className="text-xs text-muted-foreground mt-0.5">
+                    Multi-cohort or quarterly wellness series
+                  </div>
+                </div>
+                <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
+                  Comprehensive annual wellness roadmap stratified across fresher onboarding, mid-career managers, and senior executive planning.
+                </p>
+                <ul className="space-y-2.5 text-xs sm:text-sm text-muted-foreground mb-8">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 size={16} className="text-cyan-500 shrink-0 mt-0.5" />
+                    <span>Multi-Session Quarterly Educational Roadmap</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 size={16} className="text-cyan-500 shrink-0 mt-0.5" />
+                    <span>Available HR Attendance & Impact Summary Report</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 size={16} className="text-cyan-500 shrink-0 mt-0.5" />
+                    <span>Dedicated Tax-Season Advisory Clinics</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 size={16} className="text-cyan-500 shrink-0 mt-0.5" />
+                    <span>Customized Cohort Tracks (Fresher to Leadership)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 size={16} className="text-cyan-500 shrink-0 mt-0.5" />
+                    <span>Strictly Educational (Zero Product Selling)</span>
+                  </li>
+                </ul>
+              </div>
+              <a
+                href={LEAD_FORMS.corporate}
+                data-program-selector="true"
+                data-audience="corporate"
+                data-analytics-event="corporate_proposal_requested"
+                className="w-full py-3 px-4 rounded-xl border border-cyan-500/30 text-cyan-600 dark:text-cyan-400 font-heading font-bold text-sm text-center hover:bg-cyan-500/10 transition-colors"
+              >
+                Request Custom Quote
+              </a>
+            </div>
+          </div>
         </SectionContainer>
       </section>
 
       <section className="section-padding bg-background/50">
         <SectionContainer>
           <div className="max-w-4xl mx-auto">
-            <ContextualDownloadCard 
+            <ContextualDownloadCard
               title="Corporate Financial Wellness Proposal"
               description="Employee Wellness Program Overview"
               features={[
@@ -289,8 +517,8 @@ export default function CorporatePage() {
       </section>
 
       <FAQSection faqs={faqs} />
-      
-      <CTASection 
+
+      <CTASection
         headline="Build Financially Confident Workplaces."
         primaryButtonText="Request Corporate Proposal"
         primaryHref={LEAD_FORMS.corporate}

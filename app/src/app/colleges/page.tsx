@@ -41,7 +41,7 @@ const heroConfig: AudienceHeroConfig = {
   themeColor: "sapphire",
   badge: "For Colleges",
   title: "Financial Literacy Workshops for College Students in Chennai",
-  subtitle: "Preparing students for financial life beyond graduation. Practical financial literacy programmes to equip college students with real-world financial knowledge before they enter the workforce.",
+  subtitle: "Preparing students for financial life beyond graduation. Designed to support student financial capability and life-skills development before they enter the workforce.",
   primaryCta: "Request College Proposal",
   secondaryCta: "Talk to Programme Advisor",
   iconPath: "/colleges_3d.webp",
@@ -249,13 +249,15 @@ export default function CollegesPage() {
         <SectionContainer>
           <div className="max-w-4xl mx-auto">
             <ContextualDownloadCard
-              title="College Financial Literacy Proposal"
-              description="Placement & Graduate Program Overview"
+              title="2026–2027 College Institutional Program Deck"
+              description="Academic & Placement Financial Capability Framework"
+              buttonLabel="Download 2026–2027 Program Deck"
               features={[
-                "Curriculum Overview",
-                "Delivery Model",
-                "Learning Outcomes",
-                "Workshop Structure"
+                "RupeeValcore Overview & Faculty Pedagogy",
+                "Placement Readiness & Salary Modules",
+                "Delivery Formats & Interactive Structure",
+                "Learning Outcomes & Practical Financial Competencies",
+                "Institutional Implementation Approach"
               ]}
               brochureKey="finance-colleges"
               fileSize={getFileSize("downloads/finance-colleges.pdf")}

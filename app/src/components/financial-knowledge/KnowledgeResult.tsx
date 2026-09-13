@@ -1,18 +1,20 @@
 import React, { useState } from "react";
 import Link from "next/link";
-import { 
-  KnowledgeLevel, 
-  CategoryResult, 
-  LearningRecommendation, 
-  Question, 
-  LifeStageId 
+import {
+  KnowledgeLevel,
+  CategoryResult,
+  LearningRecommendation,
+  Question,
+  LifeStageId
 } from "@/lib/financial-knowledge/types";
 import { LIFE_STAGES } from "@/lib/financial-knowledge/questions";
 import LearningRecommendations from "./LearningRecommendations";
-import { 
-  RotateCcw, 
-  ChevronDown, 
-  ChevronUp 
+import {
+  RotateCcw,
+  ChevronDown,
+  ChevronUp,
+  Download,
+  Compass
 } from "lucide-react";
 
 interface KnowledgeResultProps {
@@ -223,6 +225,49 @@ export default function KnowledgeResult({
       <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 text-center max-w-2xl mx-auto">
         <p className="text-xs text-muted-foreground leading-relaxed">
           Educational assessment only. This does not assess your personal financial situation and is not financial advice.
+        </p>
+      </div>
+
+      {/* Personalized Educational Foundation Recommendation */}
+      <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-b from-accent/10 to-background border border-accent/20 shadow-xl max-w-3xl mx-auto text-center">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-accent/15 text-accent mb-3">
+          <Compass size={14} /> Recommended Learning Path
+        </div>
+        <h3 className="text-xl sm:text-2xl font-heading font-bold text-foreground mb-3">
+          {score <= 4
+            ? "First Salary & Financial Foundations"
+            : score <= 7
+            ? "Core Financial Planning & Risk Protection"
+            : "Advanced Asset Allocation & Compounding Principles"}
+        </h3>
+        <p className="text-sm text-muted-foreground max-w-xl mx-auto mb-6 leading-relaxed">
+          {score <= 4
+            ? "Based on your current financial knowledge level, the First Salary & Financial Foundations module may be a suitable place to begin building budgeting discipline and cash flow awareness."
+            : score <= 7
+            ? "Based on your current financial knowledge level, the Core Financial Planning & Risk Protection module may be a suitable place to strengthen term insurance, emergency funds, and mutual fund basics."
+            : "Based on your current financial knowledge level, the Advanced Asset Allocation & Compounding Principles module may be a suitable place to master index investing frameworks and long-term tax efficiency."}
+        </p>
+
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button
+            type="button"
+            data-program-selector="true"
+            data-audience={selectedStage === "school" ? "school" : selectedStage === "college" ? "college" : selectedStage === "professional" ? "corporate" : "individual"}
+            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-accent text-accent-foreground font-heading font-bold text-sm hover:opacity-95 transition-opacity flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <Download size={16} />
+            <span>View Program Deck</span>
+          </button>
+          <Link
+            href={targetHref}
+            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-foreground font-heading font-bold text-sm text-center transition-colors"
+          >
+            Explore Cohort Modules
+          </Link>
+        </div>
+
+        <p className="text-[11px] text-muted-foreground mt-4">
+          Strictly educational orientation. RupeeValcore does not provide personalized investment advice or product recommendations.
         </p>
       </div>
 

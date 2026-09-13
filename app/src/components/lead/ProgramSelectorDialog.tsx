@@ -60,7 +60,7 @@ export default function ProgramSelectorDialog() {
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState<"select" | "form" | "success">("select");
   const [selectedProgram, setSelectedProgram] = useState<ProgramOption | null>(null);
-  
+
   // Gated PDF state if triggered from a download card
   const [gatedPdfUrl, setGatedPdfUrl] = useState<string | null>(null);
   const [gatedTitle, setGatedTitle] = useState<string | null>(null);
@@ -70,9 +70,10 @@ export default function ProgramSelectorDialog() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [organization, setOrganization] = useState("");
+  const [designation, setDesignation] = useState("");
   const [message, setMessage] = useState("");
   const [websiteUrl, setWebsiteUrl] = useState("");
-  
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [hasStartedForm, setHasStartedForm] = useState(false);
@@ -86,6 +87,7 @@ export default function ProgramSelectorDialog() {
     setEmail("");
     setPhone("");
     setOrganization("");
+    setDesignation("");
     setMessage("");
     setWebsiteUrl("");
     setIsSubmitting(false);
@@ -114,7 +116,7 @@ export default function ProgramSelectorDialog() {
 
       if (!selectorTrigger) return;
       event.preventDefault();
-      
+
       const pdfUrl = selectorTrigger.dataset.pdfUrl;
       const pdfTitle = selectorTrigger.dataset.pdfTitle;
       const audience = selectorTrigger.dataset.audience as "school" | "college" | "corporate" | "individual" | undefined;
@@ -186,6 +188,7 @@ export default function ProgramSelectorDialog() {
           email: email.trim(),
           phone: phone.trim(),
           organization: organization.trim(),
+          designation: designation.trim(),
           message: message.trim(),
           programType: selectedProgram?.title || gatedTitle || "General",
           source: gatedPdfUrl ? "Gated PDF Download" : "Website Modal Form",
@@ -431,18 +434,33 @@ export default function ProgramSelectorDialog() {
                     </div>
                   </div>
 
-                  <div>
-                    <label htmlFor="lead-org" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-400 mb-1">
-                      Organization / Institution Name
-                    </label>
-                    <input
-                      id="lead-org"
-                      type="text"
-                      placeholder="e.g. ABC International School / TechCorp"
-                      value={organization}
-                      onChange={(e) => handleFieldChange(setOrganization, e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-neutral-900 text-slate-950 dark:text-white text-sm focus:outline-none focus:border-accent"
-                    />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label htmlFor="lead-designation" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-400 mb-1">
+                        Designation / Role
+                      </label>
+                      <input
+                        id="lead-designation"
+                        type="text"
+                        placeholder="e.g. Dean, HOD, HR Lead"
+                        value={designation}
+                        onChange={(e) => handleFieldChange(setDesignation, e.target.value)}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-neutral-900 text-slate-950 dark:text-white text-sm focus:outline-none focus:border-accent"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="lead-org" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-400 mb-1">
+                        Organization / Institution
+                      </label>
+                      <input
+                        id="lead-org"
+                        type="text"
+                        placeholder="e.g. ABC College / TechCorp"
+                        value={organization}
+                        onChange={(e) => handleFieldChange(setOrganization, e.target.value)}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-neutral-900 text-slate-950 dark:text-white text-sm focus:outline-none focus:border-accent"
+                      />
+                    </div>
                   </div>
 
                   <div>

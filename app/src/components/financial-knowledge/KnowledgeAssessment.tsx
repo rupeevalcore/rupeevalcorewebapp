@@ -1,18 +1,18 @@
 "use client";
 
-import React, { useState } from "react";
-import { 
-  LifeStageId, 
-  Question, 
-  KnowledgeLevel, 
-  CategoryResult, 
-  LearningRecommendation 
+import React, { useState, useEffect } from "react";
+import {
+  LifeStageId,
+  Question,
+  KnowledgeLevel,
+  CategoryResult,
+  LearningRecommendation
 } from "@/lib/financial-knowledge/types";
 import { QUESTIONS, LIFE_STAGES } from "@/lib/financial-knowledge/questions";
-import { 
-  getKnowledgeLevel, 
-  calculateCategoryBreakdown, 
-  getLearningRecommendations 
+import {
+  getKnowledgeLevel,
+  calculateCategoryBreakdown,
+  getLearningRecommendations
 } from "@/lib/financial-knowledge/scoring";
 
 import LifeStageSelector from "./LifeStageSelector";
@@ -22,12 +22,62 @@ import KnowledgeResult from "./KnowledgeResult";
 
 type AssessmentStep = "select-stage" | "in-quiz" | "result";
 
+
+const STORAGE_KEY = "rupeevalcore_assessment_session";
+
 export default function KnowledgeAssessment() {
   const [step, setStep] = useState<AssessmentStep>("select-stage");
   const [selectedStage, setSelectedStage] = useState<LifeStageId | null>(null);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState<number>(0);
   const [userAnswers, setUserAnswers] = useState<Record<string, number>>({});
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
+
+  // Restore state from sessionStorage on client mount
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      const saved = sessionStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && parsed.selectedStage && parsed.userAnswers) {
+          setSelectedStage(parsed.selectedStage);
+          setCurrentQuestionIndex(parsed.currentQuestionIndex || 0);
+          setUserAnswers(parsed.userAnswers);
+          setStep("in-quiz");
+        }
+      }
+    } catch {
+      // Ignore read errors
+    }
+  }, []);
+
+  // Sync state to sessionStorage while in quiz
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      if (step === "in-quiz" && selectedStage) {
+        sessionStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            selectedStage,
+            currentQuestionIndex,
+            userAnswers,
+          })
+        );
+      }
+    } catch {
+      // Ignore write errors
+    }
+  }, [step, selectedStage, currentQuestionIndex, userAnswers]);
+
+  const clearSessionState = () => {
+    if (typeof window === "undefined") return;
+    try {
+      sessionStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore remove errors
+    }
+  };
 
   const activeQuestions: Question[] = selectedStage ? QUESTIONS[selectedStage] : [];
   const currentQuestion: Question | undefined = activeQuestions[currentQuestionIndex];
@@ -39,6 +89,7 @@ export default function KnowledgeAssessment() {
 
   const handleStartQuiz = () => {
     if (!selectedStage) return;
+    clearSessionState();
     setCurrentQuestionIndex(0);
     setUserAnswers({});
     setSelectedOption(null);
@@ -65,12 +116,14 @@ export default function KnowledgeAssessment() {
       setSelectedOption(newAnswers[nextQ?.id] ?? null);
       window.scrollTo({ top: 100, behavior: "smooth" });
     } else {
+      clearSessionState();
       setStep("result");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
   const handleRestart = () => {
+    clearSessionState();
     setSelectedStage(null);
     setCurrentQuestionIndex(0);
     setUserAnswers({});

@@ -69,8 +69,8 @@ export const BROCHURES: Record<BrochureKey, BrochureConfig> = {
   },
   "finance-colleges": {
     key: "finance-colleges",
-    title: "Financial Literacy for Colleges — Programme Proposal",
-    downloadLabel: "Download College Programme Proposal",
+    title: "2026–2027 College Institutional Program Deck",
+    downloadLabel: "Download 2026–2027 Institutional Program Deck",
     pdfPath: "/downloads/finance-colleges.pdf",
     formUrl:
       process.env.NEXT_PUBLIC_COLLEGES_FORM_URL ||

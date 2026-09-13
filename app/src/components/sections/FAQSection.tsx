@@ -21,7 +21,7 @@ const allFaqs = [
   },
   {
     q: "How do the school programs align with the curriculum?",
-    a: "Our modules align with the NEP 2020 guidelines emphasizing life skills and financial literacy. We teach practical concepts like banking, saving, and basic economics in an age-appropriate, gamified format.",
+    a: "Our modules are designed to support student financial capability and life-skills development. We teach practical concepts like banking, saving, first-salary budgeting, and basic financial decision-making in an engaging, age-appropriate format.",
     context: ["schools"]
   },
   {

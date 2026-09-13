@@ -91,7 +91,7 @@ export default function RootLayout({
           <main id="main-content" className="min-h-screen pt-16 pb-20 md:pb-0 relative z-10">
             {children}
           </main>
-          
+
           {/* Mobile Sticky CTA */}
           <div className="fixed bottom-0 left-0 right-0 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] bg-background/95 backdrop-blur-lg border-t border-border/50 z-50 md:hidden animate-in slide-in-from-bottom-full shadow-[0_-10px_40px_rgba(0,0,0,0.1)]">
             <div className="flex items-center gap-2 max-w-md mx-auto">
@@ -115,7 +115,7 @@ export default function RootLayout({
           <LeadCaptureRoot />
           <Toaster theme="system" position="bottom-right" />
         </ThemeProvider>
-        
+
         {gaId ? (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
@@ -143,40 +143,89 @@ export default function RootLayout({
             `}
           </Script>
         ) : null}
-        
+
         <script type="application/ld+json"
           dangerouslySetInnerHTML={{__html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "EducationalOrganization",
-            "@id": "https://www.rupeevalcore.in/#organization",
-            "name": "RupeeValcore",
-            "url": "https://www.rupeevalcore.in",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://www.rupeevalcore.in/icon.png",
-              "width": 512,
-              "height": 512
-            },
-            "description": "RupeeValcore provides practical financial literacy workshops for schools, colleges, corporates and individuals in Chennai, Tamil Nadu. MSME registered. Education-only, no products sold.",
-            "telephone": "+918248589694",
-            "email": "contactrupeevalcore@gmail.com",
-            "contactPoint": {
-              "@type": "ContactPoint",
-              "telephone": "+918248589694",
-              "contactType": "customer service",
-              "areaServed": "IN",
-              "availableLanguage": ["English", "Tamil"]
-            },
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": "Chennai",
-              "addressRegion": "Tamil Nadu",
-              "addressCountry": "IN"
-            },
-            "areaServed": ["Chennai", "Tamil Nadu", "India"],
-            "sameAs": [
-              "https://www.instagram.com/rupeevalcore_"
-            ]
+                    "@context": "https://schema.org",
+                    "@type": "EducationalOrganization",
+                    "@id": "https://www.rupeevalcore.in/#organization",
+                    "name": "RupeeValcore",
+                    "url": "https://www.rupeevalcore.in",
+                    "logo": {
+                              "@type": "ImageObject",
+                              "url": "https://www.rupeevalcore.in/icon.png",
+                              "width": 512,
+                              "height": 512
+                    },
+                    "description": "RupeeValcore provides practical financial literacy workshops for schools, colleges, corporates and individuals in Chennai, Tamil Nadu. MSME registered enterprise. Education-first, no financial products sold.",
+                    "telephone": "+918248589694",
+                    "email": "contactrupeevalcore@gmail.com",
+                    "contactPoint": {
+                              "@type": "ContactPoint",
+                              "telephone": "+918248589694",
+                              "contactType": "customer service",
+                              "areaServed": "IN",
+                              "availableLanguage": [
+                                        "English",
+                                        "Tamil"
+                              ]
+                    },
+                    "address": {
+                              "@type": "PostalAddress",
+                              "addressLocality": "Chennai",
+                              "addressRegion": "Tamil Nadu",
+                              "addressCountry": "IN"
+                    },
+                    "areaServed": [
+                              "Chennai",
+                              "Tamil Nadu",
+                              "India"
+                    ],
+                    "sameAs": [
+                              "https://www.instagram.com/rupeevalcore_"
+                    ],
+                    "hasOfferCatalog": {
+                              "@type": "OfferCatalog",
+                              "name": "RupeeValcore Financial Literacy Offerings",
+                              "itemListElement": [
+                                        {
+                                                  "@type": "Course",
+                                                  "name": "Financial Literacy Workshops for College Students",
+                                                  "description": "Placement-focused financial capability workshops for graduating college students covering salary slips, banking, income tax basics, and fraud awareness.",
+                                                  "provider": {
+                                                            "@id": "https://www.rupeevalcore.in/#organization"
+                                                  },
+                                                  "url": "https://www.rupeevalcore.in/colleges"
+                                        },
+                                        {
+                                                  "@type": "Course",
+                                                  "name": "Corporate Financial Wellness Programs",
+                                                  "description": "Unbiased financial education workshops for corporate workforces covering salary management, tax regimes, and long-term financial confidence.",
+                                                  "provider": {
+                                                            "@id": "https://www.rupeevalcore.in/#organization"
+                                                  },
+                                                  "url": "https://www.rupeevalcore.in/corporate-financial-wellness"
+                                        },
+                                        {
+                                                  "@type": "Course",
+                                                  "name": "Financial Literacy Programs for School Students",
+                                                  "description": "Foundational money management, savings habits, and economic awareness workshops for students from Grades 6 to 12.",
+                                                  "provider": {
+                                                            "@id": "https://www.rupeevalcore.in/#organization"
+                                                  },
+                                                  "url": "https://www.rupeevalcore.in/schools"
+                                        },
+                                        {
+                                                  "@type": "Course",
+                                                  "name": "Personal Finance Education & Mentoring",
+                                                  "description": "One-to-one and couple financial education sessions covering cash flow budgeting, risk protection, and growth asset principles without product selling.",
+                                                  "provider": {
+                                                            "@id": "https://www.rupeevalcore.in/#organization"
+                                                  },
+                                                  "url": "https://www.rupeevalcore.in/individual-learning"
+                                        }
+                              ]
+                    }
           })}}
         />
       </body>

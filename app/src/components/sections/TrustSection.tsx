@@ -1,98 +1,130 @@
-import { ShieldCheck, BookOpen, MapPin, Building2 } from "lucide-react";
-import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
+import { ShieldCheck, BookOpen, Building2, Award, CheckCircle2, Sparkles } from "lucide-react";
 import { SectionContainer } from "@/components/ui/SectionContainer";
 
-const stats = [
-  { label: "Schools", value: 2, suffix: "", variant: "schools" as const },
-  { label: "Colleges", value: 2, suffix: "", variant: "colleges" as const },
-  { label: "Organizations", value: 3, suffix: "", variant: "corporate" as const },
-  { label: "Individual Sessions", value: 25, suffix: "+", variant: "individuals" as const },
+const capabilityPillars = [
+  {
+    icon: Building2,
+    title: "Institution-Focused Learning",
+    description: "Structured financial literacy workshops designed specifically for school, college, and corporate cohorts.",
+  },
+  {
+    icon: BookOpen,
+    title: "Practical Money Skills",
+    description: "Real-world curriculum covering cash flow, first salary management, emergency funds, debt safety, and taxation.",
+  },
+  {
+    icon: Award,
+    title: "NISM Series-XII Certified",
+    description: "Founder-led workshops delivered by NISM Series-XII certified educator with structured pedagogy.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "MSME Registered Enterprise",
+    description: "Officially registered Udyam enterprise adhering to transparent, professional, and ethical education standards.",
+  },
 ];
 
-const visionStats = [
-  { label: "Schools", value: 50, suffix: "+" },
-  { label: "Colleges", value: 50, suffix: "+" },
-  { label: "Workplaces", value: 50, suffix: "+" },
-];
-
-const trustCards = [
-  { icon: ShieldCheck, title: "MSME Registered Business" },
-  { icon: BookOpen, title: "Financial Education Specialists" },
-  { icon: MapPin, title: "Chennai Based + Online Delivery" },
-  { icon: Building2, title: "Institution Focused Programs" },
+const institutionalStandards = [
+  {
+    title: "100% Unbiased & Education-First",
+    description: "Strictly educational. We do not distribute financial products, sell mutual funds, or push insurance policies.",
+  },
+  {
+    title: "Student & Workforce Life Skills",
+    description: "Curriculum designed to support student capability enhancement and practical employee financial wellness.",
+  },
+  {
+    title: "Cohort-Specific Interactive Format",
+    description: "Hands-on salary-slip analyses, debt-trap drills, case studies, and structured open Q&A sessions.",
+  },
+  {
+    title: "Chennai Based + Online Delivery",
+    description: "In-person workshops across Chennai and Tamil Nadu, plus live interactive online sessions across India.",
+  },
 ];
 
 export default function TrustSection() {
   return (
     <section id="trust" className="section-padding relative overflow-hidden bg-transparent">
       <SectionContainer>
-        
-        {/* New Premium Trust Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-24 border-b border-border/50 mb-24">
-          {trustCards.map((card, i) => (
-            <div key={i} className="glass p-6 rounded-2xl flex flex-col items-start gap-4">
-              <div className="h-12 w-12 rounded-xl bg-accent/10 text-accent flex items-center justify-center">
-                <card.icon size={24} strokeWidth={1.5} />
+        {/* Capability Overview Grid */}
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-mono font-semibold uppercase tracking-wider mb-4">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Institutional Education Standards</span>
+          </div>
+          <h2 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl text-foreground tracking-tight mb-4">
+            Built on Integrity, Pedagogy & Practical Capability
+          </h2>
+          <p className="text-muted-foreground text-base sm:text-lg leading-relaxed">
+            RupeeValcore delivers unbiased financial education tailored for academic institutions, workplaces, and individuals without commercial conflicts of interest.
+          </p>
+        </div>
+
+        {/* 4 Core Pillars */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+          {capabilityPillars.map((pillar, i) => (
+            <div
+              key={i}
+              className="glass p-6 sm:p-7 rounded-2xl flex flex-col justify-between border border-white/5 hover:border-accent/30 transition-all group"
+            >
+              <div>
+                <div className="h-12 w-12 rounded-xl bg-accent/10 text-accent flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                  <pillar.icon size={24} strokeWidth={1.75} />
+                </div>
+                <h3 className="font-heading font-bold text-foreground text-lg mb-2.5 leading-snug">
+                  {pillar.title}
+                </h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  {pillar.description}
+                </p>
               </div>
-              <span className="font-heading font-semibold tracking-tight text-foreground text-lg leading-tight">
-                {card.title}
-              </span>
             </div>
           ))}
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-          
-          {/* Current Impact */}
-          <div className="space-y-10">
-            <div>
-              <h2 className="font-heading font-bold text-foreground mb-4">
-                Our Current Impact
-              </h2>
-              <p className="text-muted-foreground text-lg max-w-md leading-relaxed">
-                We are actively partnering with institutions across Chennai to bring practical financial education to those who need it most.
-              </p>
-            </div>
-            
-            <div className="grid grid-cols-2 gap-6">
-              {stats.map((stat, i) => (
-                <div
-                  key={i}
-                  className="glass p-6 rounded-2xl relative overflow-hidden group"
-                  style={{ transitionDelay: `${i * 30}ms` }}
-                >
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-0" />
-                  <div className="relative z-10">
-                    <div className="text-4xl font-black font-heading text-foreground mb-1">
-                      <AnimatedCounter target={stat.value} suffix={stat.suffix} duration={1600} />
-                    </div>
-                    <div className="text-sm font-medium text-accent tracking-wide uppercase">{stat.label}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+        {/* Institutional Commitment Panel */}
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center glass p-8 sm:p-12 md:p-14 rounded-3xl border border-white/10 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-[400px] h-[300px] bg-accent/5 blur-[120px] pointer-events-none -z-10" aria-hidden="true" />
 
-          {/* Future Vision */}
-          <div className="relative">
-            <div className="absolute -inset-4 bg-gradient-to-b from-primary/10 to-background rounded-3xl blur-xl" />
-            <div className="relative glass p-10 md:p-12 rounded-3xl border border-accent/10">
-              <h3 className="font-heading font-bold text-2xl text-foreground mb-2">Our Vision</h3>
-              <p className="text-muted-foreground mb-10">Building a financially literate India, one institution at a time.</p>
-              
-              <div className="space-y-8">
-                {visionStats.map((stat, i) => (
-                  <div key={i} className="flex items-center justify-between border-b border-border/50 pb-6 last:border-0 last:pb-0">
-                    <span className="text-xl font-heading text-foreground">{stat.label}</span>
-                    <span className="text-3xl font-black font-heading text-accent">
-                      <AnimatedCounter target={stat.value} suffix={stat.suffix} duration={1800} />
-                    </span>
-                  </div>
-                ))}
+          <div className="lg:col-span-5 space-y-5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-accent/15 text-accent text-xs font-semibold tracking-wider uppercase">
+              Our Charter
+            </div>
+            <h3 className="font-heading font-black text-2xl sm:text-3xl md:text-4xl text-foreground tracking-tight leading-tight">
+              An Objective, Non-Commercial Learning Model
+            </h3>
+            <p className="text-muted-foreground text-base leading-relaxed">
+              Financial education fails when it is used as a lead generator for commission products. RupeeValcore was founded to provide transparent, verifiable education that builds genuine financial autonomy.
+            </p>
+            <div className="pt-2">
+              <div className="inline-flex items-center gap-2.5 text-xs font-mono font-medium text-accent border border-accent/30 rounded-lg px-3.5 py-2 bg-accent/5">
+                <CheckCircle2 className="w-4 h-4 text-accent shrink-0" />
+                <span>Government MSME Registered • NISM Certified Faculty</span>
               </div>
             </div>
           </div>
 
+          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+            {institutionalStandards.map((std, i) => (
+              <div
+                key={i}
+                className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/15 transition-colors"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+                  <div>
+                    <h4 className="font-heading font-bold text-foreground text-sm sm:text-base mb-1.5">
+                      {std.title}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                      {std.description}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </SectionContainer>
     </section>

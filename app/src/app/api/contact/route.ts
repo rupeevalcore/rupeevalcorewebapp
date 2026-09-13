@@ -52,6 +52,7 @@ export async function POST(request: Request) {
       email,
       phone,
       organization,
+      designation,
       programType,
       message,
       source,
@@ -74,6 +75,7 @@ export async function POST(request: Request) {
     const trimmedEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
     const trimmedPhone = typeof phone === "string" ? phone.trim() : "";
     const trimmedOrg = typeof organization === "string" ? organization.trim() : "";
+    const trimmedDesignation = typeof designation === "string" ? designation.trim() : "";
     const trimmedProgram = typeof programType === "string" ? programType.trim() : "General";
     const trimmedMessage = typeof message === "string" ? message.trim() : "";
 
@@ -143,10 +145,11 @@ export async function POST(request: Request) {
         <h2 style="color: #071A35; border-bottom: 2px solid #C4922A; padding-bottom: 12px; margin-top: 0;">New RupeeValcore Website Lead</h2>
         <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
           <tr><td style="padding: 8px 0; font-weight: bold; width: 140px; color: #475569;">Name:</td><td style="padding: 8px 0;">${trimmedName}</td></tr>
+          <tr><td style="padding: 8px 0; font-weight: bold; color: #475569;">Designation / Role:</td><td style="padding: 8px 0;">${trimmedDesignation || "Not provided"}</td></tr>
+          <tr><td style="padding: 8px 0; font-weight: bold; color: #475569;">Institution / Org:</td><td style="padding: 8px 0;">${trimmedOrg || "N/A"}</td></tr>
           <tr><td style="padding: 8px 0; font-weight: bold; color: #475569;">Email:</td><td style="padding: 8px 0;">${trimmedEmail || "Not provided"}</td></tr>
           <tr><td style="padding: 8px 0; font-weight: bold; color: #475569;">Phone:</td><td style="padding: 8px 0;">${trimmedPhone || "Not provided"}</td></tr>
           <tr><td style="padding: 8px 0; font-weight: bold; color: #475569;">Program / Segment:</td><td style="padding: 8px 0;">${trimmedProgram}</td></tr>
-          <tr><td style="padding: 8px 0; font-weight: bold; color: #475569;">Organization:</td><td style="padding: 8px 0;">${trimmedOrg || "N/A"}</td></tr>
           <tr><td style="padding: 8px 0; font-weight: bold; color: #475569;">Lead Context:</td><td style="padding: 8px 0;">${source || "Website Modal Form"}</td></tr>
           ${gatedPdfUrl ? `<tr><td style="padding: 8px 0; font-weight: bold; color: #475569;">Requested PDF:</td><td style="padding: 8px 0;"><a href="${gatedPdfUrl}">${gatedPdfUrl}</a></td></tr>` : ""}
         </table>
