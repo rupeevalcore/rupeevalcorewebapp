@@ -96,10 +96,10 @@ export default function TestimonialsSection({ context = "all", testimonials: cus
         <div className="flex flex-col md:flex-row gap-12 items-end justify-between mb-16">
           <div className="max-w-xl">
             <h2 className="font-heading font-black text-4xl md:text-5xl text-foreground mb-6">
-              Hear from our learners
+              Learning Perspectives & Cohort Feedback
             </h2>
             <p className="text-lg text-muted-foreground">
-              Real stories from individuals and institutions who have experienced our practical financial education workshops.
+              Representative feedback scenarios and learning perspectives from our workshop cohorts across schools, colleges, workplaces, and individual learners. Verified institutional references are provided during program consultation.
             </p>
           </div>
         </div>

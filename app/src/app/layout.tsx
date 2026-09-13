@@ -7,6 +7,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PageProgress from "@/components/layout/PageProgress";
 import WhatsAppFAB from "@/components/layout/WhatsAppFAB";
+import GlobalBackground from "@/components/layout/GlobalBackground";
 import LeadCaptureRoot from "@/components/lead/LeadCaptureRoot";
 import { Phone, Mail } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
@@ -79,6 +80,7 @@ export default function RootLayout({
           enableSystem={true}
           disableTransitionOnChange
         >
+          <GlobalBackground />
           <a href="#main-content" className="skip-link relative z-50">
             Skip to content
           </a>

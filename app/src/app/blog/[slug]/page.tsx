@@ -61,11 +61,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: "article",
       publishedTime: article.publishedDate,
       modifiedTime: article.updatedDate ?? article.publishedDate,
+      images: [
+        {
+          url: "/icon.png",
+          width: 512,
+          height: 512,
+          alt: article.title,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: article.metaTitle,
       description: article.metaDescription,
+      images: ["/icon.png"],
     },
     alternates: { canonical: article.canonicalUrl },
     other: {

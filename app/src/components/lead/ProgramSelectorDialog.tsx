@@ -71,6 +71,7 @@ export default function ProgramSelectorDialog() {
   const [phone, setPhone] = useState("");
   const [organization, setOrganization] = useState("");
   const [message, setMessage] = useState("");
+  const [websiteUrl, setWebsiteUrl] = useState("");
   
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -86,6 +87,7 @@ export default function ProgramSelectorDialog() {
     setPhone("");
     setOrganization("");
     setMessage("");
+    setWebsiteUrl("");
     setIsSubmitting(false);
     setErrorMsg(null);
     setHasStartedForm(false);
@@ -188,6 +190,7 @@ export default function ProgramSelectorDialog() {
           programType: selectedProgram?.title || gatedTitle || "General",
           source: gatedPdfUrl ? "Gated PDF Download" : "Website Modal Form",
           gatedPdfUrl: gatedPdfUrl || undefined,
+          website_url: websiteUrl || undefined,
         }),
       });
 
@@ -364,6 +367,20 @@ export default function ProgramSelectorDialog() {
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-3.5">
+                  {/* Honeypot Spam Protection */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="lead-website-url">Website</label>
+                    <input
+                      id="lead-website-url"
+                      type="text"
+                      name="website_url"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={websiteUrl}
+                      onChange={(e) => setWebsiteUrl(e.target.value)}
+                    />
+                  </div>
+
                   {errorMsg && (
                     <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-500 text-xs font-medium">
                       {errorMsg}
@@ -371,10 +388,11 @@ export default function ProgramSelectorDialog() {
                   )}
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-400 mb-1">
+                    <label htmlFor="lead-name" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-400 mb-1">
                       Full Name <span className="text-red-500">*</span>
                     </label>
                     <input
+                      id="lead-name"
                       type="text"
                       required
                       placeholder="e.g. Rajesh Kumar"
@@ -386,10 +404,11 @@ export default function ProgramSelectorDialog() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-400 mb-1">
+                      <label htmlFor="lead-email" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-400 mb-1">
                         Email Address
                       </label>
                       <input
+                        id="lead-email"
                         type="email"
                         placeholder="name@institution.com"
                         value={email}
@@ -398,10 +417,11 @@ export default function ProgramSelectorDialog() {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-400 mb-1">
+                      <label htmlFor="lead-phone" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-400 mb-1">
                         Phone / WhatsApp
                       </label>
                       <input
+                        id="lead-phone"
                         type="tel"
                         placeholder="+91 98765 43210"
                         value={phone}
@@ -412,10 +432,11 @@ export default function ProgramSelectorDialog() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-400 mb-1">
+                    <label htmlFor="lead-org" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-400 mb-1">
                       Organization / Institution Name
                     </label>
                     <input
+                      id="lead-org"
                       type="text"
                       placeholder="e.g. ABC International School / TechCorp"
                       value={organization}
@@ -425,10 +446,11 @@ export default function ProgramSelectorDialog() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-400 mb-1">
+                    <label htmlFor="lead-message" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-400 mb-1">
                       Message / Requirements (Optional)
                     </label>
                     <textarea
+                      id="lead-message"
                       rows={2}
                       placeholder="Number of participants, preferred dates, or specific questions..."
                       value={message}

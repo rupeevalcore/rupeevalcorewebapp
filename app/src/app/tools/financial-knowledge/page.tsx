@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 
 export default function FinancialKnowledgePage() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="min-h-screen bg-transparent text-foreground">
       {/* Breadcrumb Navigation */}
       <div className="pt-24 pb-2 container-rv">
         <Breadcrumbs
