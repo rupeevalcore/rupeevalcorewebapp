@@ -34,31 +34,38 @@ function checkRateLimit(ip: string): boolean {
 /**
  * Validate authentic magic bytes to prevent renamed malicious payloads
  */
+/**
+ * Validate authentic magic bytes to prevent renamed malicious payloads.
+ * Supports PDF (within first 1024 bytes per ISO spec), DOCX (PK ZIP), and DOC (OLE2).
+ */
 function validateFileMagicBytes(buffer: Buffer, extension: string): boolean {
-  if (buffer.length < 4) return false;
+  if (!buffer || buffer.length < 4) return false;
 
   if (extension === "pdf") {
-    // PDF magic bytes: %PDF- (0x25, 0x50, 0x44, 0x46, 0x2D)
-    return (
-      buffer[0] === 0x25 &&
-      buffer[1] === 0x50 &&
-      buffer[2] === 0x44 &&
-      buffer[3] === 0x46
-    );
+    // PDF magic bytes: %PDF- (0x25, 0x50, 0x44, 0x46)
+    // Per ISO 32000-1 §7.5.2, %PDF- can appear anywhere within the first 1024 bytes (e.g. after UTF-8 BOM or whitespace)
+    const headerSlice = buffer.subarray(0, Math.min(buffer.length, 1024));
+    return headerSlice.indexOf(Buffer.from("%PDF-")) !== -1;
   }
 
   if (extension === "docx") {
-    // DOCX (ZIP archive): PK.. (0x50, 0x4B, 0x03, 0x04)
-    return (
-      buffer[0] === 0x50 &&
-      buffer[1] === 0x4B &&
-      (buffer[2] === 0x03 || buffer[2] === 0x05 || buffer[2] === 0x07) &&
-      (buffer[3] === 0x04 || buffer[3] === 0x06 || buffer[3] === 0x08)
-    );
+    // DOCX is a ZIP container: starts with 'PK' (0x50, 0x4B) followed by record markers
+    const headerSlice = buffer.subarray(0, Math.min(buffer.length, 64));
+    for (let i = 0; i <= headerSlice.length - 4; i++) {
+      if (
+        headerSlice[i] === 0x50 &&
+        headerSlice[i + 1] === 0x4b &&
+        (headerSlice[i + 2] === 0x03 || headerSlice[i + 2] === 0x05 || headerSlice[i + 2] === 0x07) &&
+        (headerSlice[i + 3] === 0x04 || headerSlice[i + 3] === 0x06 || headerSlice[i + 3] === 0x08)
+      ) {
+        return true;
+      }
+    }
+    return false;
   }
 
   if (extension === "doc") {
-    // Legacy DOC (Compound File / OLE2): 0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1
+    // Legacy DOC (Compound File Binary / OLE2): D0 CF 11 E0 A1 B1 1A E1
     if (buffer.length >= 8) {
       return (
         buffer[0] === 0xd0 &&
@@ -130,16 +137,19 @@ export async function POST(request: Request) {
 
     // 3. Strict Server-Side Validation
     if (!name || name.length < 2) {
+      console.warn("[CAREERS] Application validation failed: Name is too short or missing.");
       return NextResponse.json({ error: "Please enter your full name." }, { status: 400 });
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!email || !emailRegex.test(email)) {
+      console.warn("[CAREERS] Application validation failed: Invalid email format.");
       return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
     }
 
     const cleanedPhone = phone.replace(/[^0-9]/g, "");
     if (!cleanedPhone || cleanedPhone.length < 8 || cleanedPhone.length > 15) {
+      console.warn("[CAREERS] Application validation failed: Invalid phone digits length.");
       return NextResponse.json({ error: "Please enter a valid phone or WhatsApp number." }, { status: 400 });
     }
 
@@ -167,10 +177,12 @@ export async function POST(request: Request) {
 
     // 4. Resume File Validation
     if (!resumeFile || typeof resumeFile === "string" || resumeFile.size === 0) {
+      console.warn("[CAREERS] Resume validation failed: No resume file payload.");
       return NextResponse.json({ error: "Please upload your resume." }, { status: 400 });
     }
 
     if (resumeFile.size > MAX_FILE_SIZE) {
+      console.warn(`[CAREERS] Resume validation failed: File size (${(resumeFile.size / (1024 * 1024)).toFixed(1)} MB) exceeds 10 MB limit.`);
       return NextResponse.json(
         { error: "Resume file size exceeds the 10 MB limit. Please compress or optimize your document." },
         { status: 400 }
@@ -202,6 +214,7 @@ export async function POST(request: Request) {
 
     // Validate magic bytes against claimed extension
     if (!validateFileMagicBytes(fileBuffer, rawExt)) {
+      console.warn(`[CAREERS] Resume validation failed: File signature does not match claimed extension .${rawExt}`);
       return NextResponse.json(
         { error: "The file content does not match an authentic PDF or Word document." },
         { status: 400 }
@@ -296,90 +309,112 @@ export async function POST(request: Request) {
     // OPTION A: Resend API (Primary)
     if (resendApiKey) {
       console.log(`[CAREERS] Attempting transmission via Resend API to ${recipientEmail}...`);
-      const resendResponse = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${resendApiKey}`,
-        },
-        body: JSON.stringify({
-          from: senderEmail,
-          to: [recipientEmail],
-          reply_to: email,
+      try {
+        const resendResponse = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${resendApiKey}`,
+          },
+          body: JSON.stringify({
+            from: senderEmail,
+            to: [recipientEmail],
+            reply_to: email,
+            subject: emailSubject,
+            html: emailHtml,
+            attachments: [
+              {
+                filename: attachmentFilename,
+                content: base64Attachment,
+              },
+            ],
+          }),
+        });
+
+        if (resendResponse.ok) {
+          const resendData = await resendResponse.json();
+          emailSent = true;
+          messageId = resendData?.id || "resend-ok";
+          console.log(`[CAREERS] Email provider accepted request via Resend. Message ID: ${messageId}`);
+        } else {
+          const errorText = await resendResponse.text();
+          console.error(`[CAREERS] Resend request failed: HTTP ${resendResponse.status}`, errorText);
+          if (resendResponse.status === 403 && errorText.includes("validation_error")) {
+            console.error(`[CAREERS] Email provider rejected request: Resend unverified domain restriction. Note: Resend onboarding@resend.dev can only deliver to the account owner email address until a domain is verified at resend.com/domains.`);
+          }
+          // If SMTP fallback is not available, return response immediately
+          if (!gmailAppPassword && !smtpPass) {
+            return NextResponse.json(
+              { error: "Unable to submit your application right now. Please try again or reach us via WhatsApp or email." },
+              { status: 502 }
+            );
+          }
+        }
+      } catch (resendErr) {
+        console.error("[CAREERS] Resend request failed with network/fetch error:", resendErr);
+        if (!gmailAppPassword && !smtpPass) {
+          return NextResponse.json(
+            { error: "Unable to submit your application right now. Please try again." },
+            { status: 502 }
+          );
+        }
+      }
+    }
+
+    // OPTION B: Direct SMTP / Gmail (Fallback if Resend failed or if Gmail App Password configured)
+    if (!emailSent && (gmailAppPassword || smtpPass)) {
+      console.log(`[CAREERS] Attempting transmission via SMTP/Gmail to ${recipientEmail}...`);
+      try {
+        const smtpHost = process.env.SMTP_HOST || "smtp.gmail.com";
+        const smtpPort = Number(process.env.SMTP_PORT || 465);
+        const smtpUser = process.env.SMTP_USER || recipientEmail;
+        const smtpPassword = gmailAppPassword || smtpPass || "";
+
+        const transporter = nodemailer.createTransport({
+          host: smtpHost,
+          port: smtpPort,
+          secure: smtpPort === 465,
+          auth: {
+            user: smtpUser,
+            pass: smtpPassword,
+          },
+        });
+
+        const mailOptions = {
+          from: `"RupeeValcore Careers" <${smtpUser}>`,
+          to: recipientEmail,
+          replyTo: email,
           subject: emailSubject,
           html: emailHtml,
           attachments: [
             {
               filename: attachmentFilename,
-              content: base64Attachment,
+              content: fileBuffer,
             },
           ],
-        }),
-      });
+        };
 
-      if (!resendResponse.ok) {
-        const errorText = await resendResponse.text();
-        console.error("[CAREERS] Resend transmission failed:", resendResponse.status, errorText);
+        const info = await transporter.sendMail(mailOptions);
+        emailSent = true;
+        messageId = info.messageId || "smtp-ok";
+        console.log(`[CAREERS] Email delivered successfully via SMTP. Message ID: ${messageId}`);
+      } catch (smtpErr) {
+        console.error("[CAREERS] SMTP transmission failed:", smtpErr);
+      }
+    }
+
+    // Provider Validation & Failure Handling
+    if (!emailSent) {
+      if (!resendApiKey && !gmailAppPassword && !smtpPass) {
+        console.error("[CAREERS] Missing environment configuration: No email credentials configured (neither RESEND_API_KEY nor GMAIL_APP_PASSWORD found in .env.local).");
         return NextResponse.json(
-          { error: "Unable to submit your application right now. Please try again." },
-          { status: 502 }
+          { error: "Unable to submit your application right now. Please try again or contact us through WhatsApp or email." },
+          { status: 503 }
         );
       }
-
-      const resendData = await resendResponse.json();
-      emailSent = true;
-      messageId = resendData?.id || "resend-ok";
-      console.log(`[CAREERS] Email delivered successfully via Resend. Message ID: ${messageId}`);
-    }
-    // OPTION B: Direct SMTP / Gmail (Fallback if Gmail App Password configured)
-    else if (gmailAppPassword || smtpPass) {
-      console.log(`[CAREERS] Attempting transmission via SMTP/Gmail to ${recipientEmail}...`);
-      const smtpHost = process.env.SMTP_HOST || "smtp.gmail.com";
-      const smtpPort = Number(process.env.SMTP_PORT || 465);
-      const smtpUser = process.env.SMTP_USER || recipientEmail;
-      const smtpPassword = gmailAppPassword || smtpPass || "";
-
-      const transporter = nodemailer.createTransport({
-        host: smtpHost,
-        port: smtpPort,
-        secure: smtpPort === 465,
-        auth: {
-          user: smtpUser,
-          pass: smtpPassword,
-        },
-      });
-
-      const mailOptions = {
-        from: `"RupeeValcore Careers" <${smtpUser}>`,
-        to: recipientEmail,
-        replyTo: email,
-        subject: emailSubject,
-        html: emailHtml,
-        attachments: [
-          {
-            filename: attachmentFilename,
-            content: fileBuffer,
-          },
-        ],
-      };
-
-      const info = await transporter.sendMail(mailOptions);
-      emailSent = true;
-      messageId = info.messageId || "smtp-ok";
-      console.log(`[CAREERS] Email delivered successfully via SMTP. Message ID: ${messageId}`);
-    }
-    // STRICT FAILSAFE: Neither Resend nor SMTP configured
-    else {
-      console.error("[CAREERS] Email dispatch failed: No email credentials configured (neither RESEND_API_KEY nor GMAIL_APP_PASSWORD found in .env.local).");
+      console.error("[CAREERS] Email transmission failed across all configured providers.");
       return NextResponse.json(
-        { error: "Unable to submit your application right now. Please try again or contact us through WhatsApp or email." },
-        { status: 503 }
-      );
-    }
-
-    if (!emailSent) {
-      return NextResponse.json(
-        { error: "Unable to submit your application right now. Please try again." },
+        { error: "Unable to submit your application right now. Please try again or reach us via WhatsApp or email." },
         { status: 502 }
       );
     }
@@ -391,7 +426,7 @@ export async function POST(request: Request) {
       messageId,
     });
   } catch (err: unknown) {
-    console.error("[CAREERS] Unexpected processing error:", err);
+    console.error("[CAREERS] Unexpected server error:", err);
     return NextResponse.json(
       { error: "Unable to submit your application right now. Please try again." },
       { status: 500 }

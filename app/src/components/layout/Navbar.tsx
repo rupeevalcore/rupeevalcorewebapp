@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { Menu, X, Phone, Briefcase } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
@@ -97,14 +98,15 @@ export default function Navbar() {
 
         <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 mx-auto max-w-[1440px] flex h-16 items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="group flex items-center gap-3 shrink-0" aria-label="RupeeValcore home">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-[#050B18] font-heading font-black text-base shadow-glow group-hover:shadow-glow-lg transition-shadow">
-              ₹
-            </div>
-            <div className="hidden sm:flex flex-col leading-none">
-              <span className="font-heading font-bold text-foreground text-base tracking-tight">RupeeValcore</span>
-              <span className="text-[10px] text-muted-foreground tracking-widest uppercase font-medium">Finance Education</span>
-            </div>
+          <Link href="/" className="group flex items-center shrink-0" aria-label="RupeeValcore home">
+            <Image
+              src="/brand/rupeevalcore-logo.png"
+              alt="RupeeValcore - Finance Made Simple. Life Made Smarter."
+              width={1024}
+              height={682}
+              priority
+              className="h-10 sm:h-11 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+            />
           </Link>
 
           {/* Desktop Nav: Home -> Schools -> Colleges -> Corporates -> Individuals -> AI Division -> Careers */}

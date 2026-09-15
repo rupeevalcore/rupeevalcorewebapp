@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Mail, Phone } from 'lucide-react';
 import { FaWhatsapp, FaInstagram, FaLinkedinIn, FaYoutube } from 'react-icons/fa';
 import { EMAIL, WHATSAPP_URL, INSTAGRAM, PHONE_NUMBER, PHONE_DISPLAY } from '@/lib/utils';
@@ -47,14 +48,15 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
           {/* Brand Col */}
           <div className="lg:col-span-2 space-y-6">
-            <Link href="/" className="group flex items-center gap-3 w-fit" aria-label="RupeeValcore home">
-              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-accent text-[#050B18] font-heading font-black text-lg shadow-glow transition-transform duration-200 group-hover:scale-105">
-                ₹
-              </div>
-              <div className="flex flex-col leading-none">
-                <span className="font-heading font-bold text-white text-xl tracking-tight">RupeeValcore</span>
-                <span className="text-[11px] text-slate-400 tracking-widest uppercase font-semibold mt-1">Financial Education</span>
-              </div>
+            {/* Logo */}
+            <Link href="/" className="group flex items-center w-fit" aria-label="RupeeValcore home">
+              <Image
+                src="/brand/rupeevalcore-logo.png"
+                alt="RupeeValcore - Finance Made Simple. Life Made Smarter."
+                width={1024}
+                height={682}
+                className="h-14 sm:h-16 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+              />
             </Link>
 
             <p className="text-slate-400 max-w-sm text-base leading-relaxed">
