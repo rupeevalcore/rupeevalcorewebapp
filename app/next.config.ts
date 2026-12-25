@@ -13,6 +13,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // Redirect outdated proposal/CV paths to current, public-safe content.
+      // Remove remaining legacy public proposals and empty brochure stubs.
+      { source: '/proposals/school-proposal.pdf', destination: '/downloads/overviews/finance-schools.pdf', permanent: false },
+      { source: '/proposals/college-proposal.pdf', destination: '/downloads/overviews/finance-colleges.pdf', permanent: false },
+      { source: '/proposals/corporate-proposal.pdf', destination: '/downloads/overviews/finance-corporate.pdf', permanent: false },
+      { source: '/AI_for_Schools.pdf', destination: '/downloads/overviews/ai-schools.pdf', permanent: false },
+      { source: '/AI_for_Colleges.pdf', destination: '/downloads/overviews/ai-colleges.pdf', permanent: false },
       { source: '/downloads/School_Financial_Literacy_Programme.pdf', destination: '/downloads/overviews/finance-schools.pdf', permanent: false },
       { source: '/downloads/finance-schools.pdf', destination: '/downloads/overviews/finance-schools.pdf', permanent: false },
       { source: '/downloads/College_Financial_Literacy_Programme.pdf', destination: '/downloads/overviews/finance-colleges.pdf', permanent: false },
