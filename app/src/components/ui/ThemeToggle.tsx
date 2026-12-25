@@ -13,7 +13,7 @@ export function ThemeToggle() {
   }, []);
 
   if (!mounted) {
-    return <div className="w-10 h-10 rounded-full border border-white/10 bg-white/5 opacity-50" />;
+    return <div className="w-11 h-11 rounded-full border border-white/10 bg-white/5 opacity-50" />;
   }
 
   const isDark = resolvedTheme === "dark";
@@ -21,7 +21,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="relative flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className="relative flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       style={{
         background: "var(--toggle-bg)",
         border: "1px solid var(--toggle-border)",

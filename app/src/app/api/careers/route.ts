@@ -2,17 +2,11 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
 import { assertRequest, readLimited, makeLimiter, InputError, escapeHtml, validEmail } from "@/lib/request-safety";
+import { hasAcceptedPdfSignature } from "@/lib/resume-safety";
 const checkRateLimit=makeLimiter(5,60);
 const MAX_FILE_SIZE = 4 * 1024 * 1024;
 const MAX_REQUEST_SIZE = MAX_FILE_SIZE + 128 * 1024;
 const ALLOWED_EXTENSIONS = ["pdf"];
-// A signature/structure check, not a malware scanner. Treat downloaded resumes as untrusted.
-function validateFileMagicBytes(buffer:Buffer, extension:string):boolean {
- if(extension!=="pdf"||buffer.length<20)return false;
- if(!/^%PDF-\d\.\d/.test(buffer.subarray(0,16).toString("ascii")))return false;
- const raw=buffer.toString("latin1");
- return /%%EOF\s*$/.test(raw)&&!/(?:\/JavaScript|\/JS\b|\/Launch\b|\/EmbeddedFile\b|\/RichMedia\b|\/OpenAction\b)/.test(raw);
-}
 /**
  * Sanitize filename for safe email attachment delivery
  */
@@ -34,7 +28,7 @@ function sanitizeAttachmentFilename(candidateName: string, originalName: string,
 export async function POST(request: Request) {
   try {
     assertRequest(request,"multipart/form-data");
-    if(!checkRateLimit(request))return NextResponse.json({error:"Too many application attempts. Please try again later."},{status:429});
+    if(!checkRateLimit(request))return NextResponse.json({error:"Too many application attempts. Please try again later."},{status:429,headers:{"Retry-After":"600","Cache-Control":"no-store"}});
     const bytes=await readLimited(request,MAX_REQUEST_SIZE);
     const formData=await new Response(bytes,{headers:{"Content-Type":request.headers.get("content-type")!}}).formData();
     // Honeypot spam trap check
@@ -123,10 +117,10 @@ export async function POST(request: Request) {
     const fileBuffer = Buffer.from(arrayBuffer);
 
     // Validate magic bytes against claimed extension
-    if (!validateFileMagicBytes(fileBuffer, rawExt)) {
+    if (!hasAcceptedPdfSignature(fileBuffer, rawExt)) {
       console.warn(`[CAREERS] Resume validation failed: File signature does not match claimed extension .${rawExt}`);
       return NextResponse.json(
-        { error: "The file is not an accepted PDF resume. Please export a clean PDF without embedded files or active content." },
+        { error: "The file is not an accepted PDF resume. Please export a standard, unencrypted PDF without embedded files or active content." },
         { status: 400 }
       );
     }
@@ -199,7 +193,7 @@ export async function POST(request: Request) {
 
         <div style="border-top: 1px solid #E2E8F0; padding-top: 16px; font-size: 12px; color: #94A3B8;">
           <p style="margin: 0 0 4px 0;">This email was sent automatically with the candidate's resume attached directly from the RupeeValcore recruitment portal.</p>
-          <p style="margin: 0;">No permanent resume storage was used; the attachment was processed strictly in transient server memory.</p>
+          <p style="margin: 0;">The website processed this attachment in transient server memory. It is an untrusted candidate-supplied PDF and has not been malware scanned. Review it only through your organization’s approved security process.</p>
         </div>
       </div>
     `;
@@ -313,7 +307,7 @@ export async function POST(request: Request) {
         const info = await transporter.sendMail(mailOptions);
         emailSent = true;
         messageId = info.messageId || "smtp-ok";
-        console.log(`[CAREERS] Email delivered successfully via SMTP. Message ID: ${messageId}`);
+        console.log(`[CAREERS] SMTP provider accepted the message. Message ID: ${messageId}`);
       } catch (smtpErr) {
         void smtpErr; console.error("[CAREERS] SMTP transmission failed.");
       }
@@ -335,7 +329,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // 8. Success response: ONLY after confirmed server transmission
+    // 8. Success response: only after the configured mail provider accepts the message. Final inbox delivery is not verified.
     return NextResponse.json({
       success: true,
       message: "Your application has been received successfully.",

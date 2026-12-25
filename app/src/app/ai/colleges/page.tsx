@@ -10,10 +10,11 @@ export const metadata: Metadata = {
     title: "AI Education for Colleges | RupeeValcore",
     description: "Placement-focused AI upskilling for college students. 15+ live tools, Vibe Coding, NAAC/NBA accreditation evidence. Chennai and online.",
     url: "https://www.rupeevalcore.in/ai/colleges",
-    images: [{ url: "https://www.rupeevalcore.in/og-colleges.jpg", width: 1200, height: 630, alt: "AI for Colleges" }],
     locale: "en_IN",
     type: "website",
+    images: [{ url: "/social-share.jpg", width: 1200, height: 630, alt: "RupeeValcore: practical financial and AI education" }],
   },
+  twitter: { card: "summary_large_image", title: "AI Workshops for College Students in Chennai | RupeeValcore", description: "Placement-focused AI upskilling for college students. 15+ live tools, Vibe Coding, NAAC/NBA accreditation evidence. Chennai and online.", images: ["/social-share.jpg"] },
   alternates: { canonical: "https://www.rupeevalcore.in/ai/colleges" },
 };
 

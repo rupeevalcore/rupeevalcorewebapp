@@ -13,7 +13,9 @@ export const metadata: Metadata = {
     siteName: "RupeeValcore",
     locale: "en_IN",
     type: "website",
+    images: [{ url: "/social-share.jpg", width: 1200, height: 630, alt: "RupeeValcore: practical financial and AI education" }],
   },
+  twitter: { card: "summary_large_image", title: "Personal Finance Education in Chennai | RupeeValcore", description: "One-to-one financial education for individuals and families in Chennai. Tax, investment and insurance concepts. Education only; no product sales or investment advice.", images: ["/social-share.jpg"] },
   alternates: { canonical: "https://www.rupeevalcore.in/individual-learning" },
 };
 

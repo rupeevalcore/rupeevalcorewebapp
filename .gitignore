@@ -58,3 +58,12 @@ logs/
 /docs/strategy/
 /docs/pricing/
 /docs/internal/
+
+# Local development artefacts and legacy exports
+local-dev-*.log
+modal-before-fix.png
+program-selector-modal-visible.png
+/docs/raw_website_content.md
+/docs/old_website_content.md
+/docs/content-source.md
+/docs/release-preparation-report.md

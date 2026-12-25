@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { blogArticles } from "@/lib/blog-content";
 
 const primaryPages = [
   { route: "/programmes", priority: 0.9 as const, changeFrequency: "monthly" as const },
@@ -10,7 +11,6 @@ const primaryPages = [
   { route: "/corporate-financial-wellness", priority: 0.9 as const, changeFrequency: "monthly" as const },
   { route: "/individual-learning", priority: 0.9 as const, changeFrequency: "monthly" as const },
   { route: "/careers", priority: 0.8 as const, changeFrequency: "weekly" as const },
-  { route: "/financial-literacy", priority: 0.7 as const, changeFrequency: "monthly" as const },
 ];
 
 const aiPages = [
@@ -29,29 +29,24 @@ const blogPages = [
 ];
 
 const toolPages = [
+  { route: "/sample-lessons", priority: 0.8 as const, changeFrequency: "monthly" as const },
   { route: "/tools/financial-knowledge", priority: 0.8 as const, changeFrequency: "weekly" as const },
-];
-
-const legalPages = [
-  { route: "/privacy", priority: 0.3 as const, changeFrequency: "yearly" as const },
-  { route: "/terms", priority: 0.3 as const, changeFrequency: "yearly" as const },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.rupeevalcore.in";
-  const currentDate = new Date();
 
   const allPages = [
     ...primaryPages,
     ...aiPages,
     ...blogPages,
     ...toolPages,
-    ...legalPages,
   ];
 
   return allPages.map(({ route, priority, changeFrequency }) => ({
     url: `${baseUrl}${route}`,
-    lastModified: currentDate,
+    // Only publish known content update dates; deployment time is not a content revision.
+    ...(route.startsWith("/blog/") ? { lastModified: blogArticles.find(a => route === "/blog/" + a.slug)?.updatedDate ?? blogArticles.find(a => route === "/blog/" + a.slug)?.publishedDate } : {}),
     changeFrequency,
     priority,
   }));

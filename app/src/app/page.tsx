@@ -18,11 +18,13 @@ export const metadata: Metadata = {
     siteName: "RupeeValcore",
     locale: "en_IN",
     type: "website",
+    images: [{ url: "/social-share.jpg", width: 1200, height: 630, alt: "RupeeValcore: practical financial and AI education" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Financial Literacy Workshops in Chennai | RupeeValcore",
     description: "Practical financial literacy workshops for schools, colleges, companies and individuals in Chennai.",
+    images: ["/social-share.jpg"],
   },
   alternates: {
     canonical: "https://www.rupeevalcore.in",

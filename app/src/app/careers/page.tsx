@@ -21,20 +21,13 @@ export const metadata: Metadata = {
     siteName: "RupeeValcore",
     locale: "en_IN",
     type: "website",
-    images: [
-      {
-        url: "/icon.png",
-        width: 512,
-        height: 512,
-        alt: "RupeeValcore Careers",
-      },
-    ],
+    images: [{ url: "/social-share.jpg", width: 1200, height: 630, alt: "RupeeValcore: practical financial and AI education" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Careers & Opportunities | Finance Trainers & Interns | RupeeValcore",
     description: "Explore careers at RupeeValcore in Chennai. Hiring Finance Trainers and Financial Literacy Interns.",
-    images: ["/icon.png"],
+    images: ["/social-share.jpg"],
   },
 };
 

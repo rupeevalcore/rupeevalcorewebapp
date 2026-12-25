@@ -10,10 +10,11 @@ export const metadata: Metadata = {
     title: "AI Education for Schools | RupeeValcore",
     description: "Equip school students to become responsible, capable AI users. Hands-on tools, Vibe Coding, ethics & safety. Chennai and online.",
     url: "https://www.rupeevalcore.in/ai/schools",
-    images: [{ url: "https://www.rupeevalcore.in/og-schools.jpg", width: 1200, height: 630, alt: "AI for Schools" }],
     locale: "en_IN",
     type: "website",
+    images: [{ url: "/social-share.jpg", width: 1200, height: 630, alt: "RupeeValcore: practical financial and AI education" }],
   },
+  twitter: { card: "summary_large_image", title: "AI Workshops for School Students in Chennai | RupeeValcore", description: "Equip school students to become responsible, capable AI users. Hands-on tools, Vibe Coding, ethics & safety. Chennai and online.", images: ["/social-share.jpg"] },
   alternates: { canonical: "https://www.rupeevalcore.in/ai/schools" },
 };
 

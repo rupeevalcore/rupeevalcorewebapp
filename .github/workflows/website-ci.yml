@@ -1,0 +1,43 @@
+name: Website checks
+on:
+  push:
+    paths:
+      - 'app/**'
+      - '.github/workflows/website-ci.yml'
+  pull_request:
+    paths:
+      - 'app/**'
+      - '.github/workflows/website-ci.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: node --experimental-transform-types --test tests/security.test.mjs
+      - run: npm run build
+        env:
+          ENQUIRY_WRITE_ENABLED: 'false'
+      - name: Check built pages and legacy PDF redirects
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3099 > /tmp/rvc-ci.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3099/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node tests/website-smoke.mjs
+        env:
+          ENQUIRY_WRITE_ENABLED: 'false'

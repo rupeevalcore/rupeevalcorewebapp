@@ -519,7 +519,7 @@ export default function CareersPage() {
           <div className="grid sm:grid-cols-2 gap-6">
             <div className="p-6 rounded-2xl border border-border/80 bg-card flex flex-col justify-between text-left">
               <div>
-                <div className="w-10 h-10 rounded-xl bg-[#25D366]/10 text-[#25D366] flex items-center justify-center mb-4">
+                <div className="w-10 h-10 rounded-xl bg-[#25D366]/10 text-emerald-800 dark:text-emerald-300 flex items-center justify-center mb-4">
                   <FaWhatsapp className="w-5 h-5" />
                 </div>
                 <h3 className="font-heading font-bold text-lg text-foreground mb-1">
@@ -534,7 +534,7 @@ export default function CareersPage() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3 rounded-xl border border-[#25D366]/30 bg-[#25D366]/5 hover:bg-[#25D366]/10 text-xs sm:text-sm font-bold text-[#25D366] text-center transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 rounded-xl border border-[#25D366]/30 bg-[#25D366]/5 hover:bg-[#25D366]/10 text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300 text-center transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Apply via WhatsApp &rarr;</span>
               </a>

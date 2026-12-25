@@ -38,6 +38,7 @@ export default function LifeStageSelector({
               key={stage.id}
               type="button"
               onClick={() => onSelectStage(stage.id)}
+              aria-pressed={isSelected}
               className={`p-6 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between group relative outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 isSelected
                   ? "bg-accent/[0.08] border-accent shadow-lg shadow-accent/5 ring-1 ring-accent/40"
@@ -60,7 +61,7 @@ export default function LifeStageSelector({
                   </div>
                 </div>
 
-                <div className="text-xs font-semibold text-accent/80 mb-2">
+                <div className="text-xs font-semibold text-foreground mb-2">
                   {stage.subtitle}
                 </div>
 

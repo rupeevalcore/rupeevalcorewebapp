@@ -89,11 +89,11 @@ export default function KnowledgeResult({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {categoryBreakdown.map((cat) => {
-            let statusBadge = "bg-emerald-500/10 text-emerald-300 border-emerald-500/20";
+            let statusBadge = "bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border-emerald-500/20";
             if (cat.status === "Developing") {
-              statusBadge = "bg-yellow-500/10 text-yellow-300 border-yellow-500/20";
+              statusBadge = "bg-yellow-500/10 text-yellow-800 dark:text-yellow-300 border-yellow-500/20";
             } else if (cat.status === "Explore") {
-              statusBadge = "bg-amber-500/10 text-amber-300 border-amber-500/20";
+              statusBadge = "bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/20";
             }
 
             return (
@@ -128,6 +128,7 @@ export default function KnowledgeResult({
         <button
           type="button"
           onClick={() => setShowReview(!showReview)}
+          aria-expanded={showReview}
           className="w-full flex items-center justify-between text-left cursor-pointer group"
         >
           <div>
@@ -165,8 +166,8 @@ export default function KnowledgeResult({
                     <span
                       className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
                         isCorrect
-                          ? "bg-emerald-500/10 text-emerald-400"
-                          : "bg-amber-500/10 text-amber-400"
+                          ? "bg-emerald-500/10 text-emerald-800 dark:text-emerald-400"
+                          : "bg-amber-500/10 text-amber-800 dark:text-amber-400"
                       }`}
                     >
                       {isCorrect ? "Correct" : "Needs Review"}
@@ -184,9 +185,9 @@ export default function KnowledgeResult({
 
                       let style = "border-white/5 bg-background/20 text-muted-foreground";
                       if (isTheCorrectAnswer) {
-                        style = "border-emerald-500/40 bg-emerald-500/10 text-emerald-200 font-medium";
+                        style = "border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 font-medium";
                       } else if (isUserChoice && !isCorrect) {
-                        style = "border-amber-500/40 bg-amber-500/10 text-amber-200 font-medium";
+                        style = "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200 font-medium";
                       }
 
                       return (
@@ -196,12 +197,12 @@ export default function KnowledgeResult({
                         >
                           <span>{opt}</span>
                           {isTheCorrectAnswer && (
-                            <span className="text-[10px] uppercase font-bold text-emerald-400 bg-emerald-500/20 px-2 py-0.5 rounded">
+                            <span className="text-[10px] uppercase font-bold text-emerald-800 dark:text-emerald-400 bg-emerald-500/20 px-2 py-0.5 rounded">
                               Correct
                             </span>
                           )}
                           {isUserChoice && !isCorrect && (
-                            <span className="text-[10px] uppercase font-bold text-amber-400 bg-amber-500/20 px-2 py-0.5 rounded">
+                            <span className="text-[10px] uppercase font-bold text-amber-800 dark:text-amber-400 bg-amber-500/20 px-2 py-0.5 rounded">
                               Your Answer
                             </span>
                           )}

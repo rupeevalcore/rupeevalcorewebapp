@@ -22,32 +22,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: "Article Not Found | RupeeValcore" };
   }
 
-  const articleSchema = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: article.title,
-    description: article.metaDescription,
-    author: {
-      "@type": "Organization",
-      name: "RupeeValcore Education Team",
-      url: "https://www.rupeevalcore.in",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "RupeeValcore",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://www.rupeevalcore.in/icon.png",
-      },
-    },
-    datePublished: article.publishedDate,
-    dateModified: article.updatedDate ?? article.publishedDate,
-    url: article.canonicalUrl,
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": article.canonicalUrl,
-    },
-  };
 
   return {
     title: article.metaTitle,
@@ -63,10 +37,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       modifiedTime: article.updatedDate ?? article.publishedDate,
       images: [
         {
-          url: "/icon.png",
-          width: 512,
-          height: 512,
-          alt: article.title,
+          url: "/social-share.jpg",
+          width: 1200,
+          height: 630,
+          alt: "RupeeValcore learning resources",
         },
       ],
     },
@@ -74,12 +48,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: "summary_large_image",
       title: article.metaTitle,
       description: article.metaDescription,
-      images: ["/icon.png"],
+      images: ["/social-share.jpg"],
     },
     alternates: { canonical: article.canonicalUrl },
-    other: {
-      "application/ld+json": JSON.stringify(articleSchema),
-    },
   };
 }
 

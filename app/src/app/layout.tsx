@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import Script from "next/script";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "sonner";
 import Navbar from "@/components/layout/Navbar";
@@ -15,11 +14,11 @@ import { WHATSAPP_URL } from "@/lib/utils";
 import "./globals.css";
 
 const inter = localFont({
-  src: [{ path: "./fonts/dm-sans-regular.woff", weight: "400", style: "normal" }, { path: "./fonts/dm-sans-bold.woff", weight: "700", style: "normal" }],
+  src: [{ path: "./fonts/dm-sans-regular.woff2", weight: "400", style: "normal" }, { path: "./fonts/dm-sans-bold.woff2", weight: "700", style: "normal" }],
   variable: "--font-inter",
   display: "swap",
 });
-const editorial = localFont({ src: "./fonts/playfair-regular.woff", variable: "--font-editorial", weight: "400", display: "swap" });
+const editorial = localFont({ src: "./fonts/playfair-regular.woff2", variable: "--font-editorial", weight: "400", display: "swap" });
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f7f6f1" }, { media: "(prefers-color-scheme: dark)", color: "#0c151f" }] };
 
@@ -42,9 +41,11 @@ export const metadata: Metadata = {
     siteName: "RupeeValcore",
     locale: "en_IN",
     type: "website",
+    images: [{ url: "/social-share.jpg", width: 1200, height: 630, alt: "RupeeValcore: practical financial and AI education" }],
   },
   twitter: {
     card: "summary_large_image",
+    images: ["/social-share.jpg"],
     title: "Financial Literacy Workshops in Chennai | RupeeValcore",
     description: "Practical financial literacy workshops in Chennai for schools, colleges, companies and individuals.",
   },
@@ -62,9 +63,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const gaId = process.env.NEXT_PUBLIC_GA_ID;
-  const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID;
-
   return (
     <html lang="en-IN" suppressHydrationWarning>
       <body className={`${inter.variable} ${editorial.variable} antialiased font-sans bg-background text-foreground selection:bg-accent/30 selection:text-foreground`}>
@@ -86,7 +84,7 @@ export default function RootLayout({
             {children}
           </main>
 
-          <div className="p4-mobile-bottom"><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp RupeeValcore"><FaWhatsapp size={19}/> WhatsApp</a><button type="button" data-program-selector="true">Request proposal <ArrowUpRight size={17} aria-hidden="true"/></button></div>
+          <nav className="p4-mobile-bottom" aria-label="Quick actions"><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp RupeeValcore"><FaWhatsapp size={19}/> WhatsApp</a><button type="button" data-program-selector="true">Request proposal <ArrowUpRight size={17} aria-hidden="true"/></button></nav>
 
           <Footer />
           <WhatsAppFAB />
@@ -94,33 +92,7 @@ export default function RootLayout({
           <Toaster theme="system" position="bottom-right" />
         </ThemeProvider>
 
-        {gaId ? (
-          <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
-            <Script id="google-analytics" strategy="afterInteractive">
-              {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${gaId}', {
-                  page_path: window.location.pathname,
-                });
-              `}
-            </Script>
-          </>
-        ) : null}
-
-        {clarityId ? (
-          <Script id="microsoft-clarity" strategy="afterInteractive">
-            {`
-              (function(c,l,a,r,i,t,y){
-                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-              })(window, document, "clarity", "script", "${clarityId}");
-            `}
-          </Script>
-        ) : null}
+        {/* Optional behavioural analytics are intentionally disabled. The site includes learning materials for minors and enquiry / recruitment forms. Reintroduce only after a consent, data-minimisation and audience-safety review. */}
 
         <script type="application/ld+json"
           dangerouslySetInnerHTML={{__html: JSON.stringify({
@@ -160,6 +132,7 @@ export default function RootLayout({
                               "India"
                     ],
                     "sameAs": [
+                              "https://www.google.com/maps/search/?api=1&query=RupeeValcore&query_place_id=ChIJr68mrirtmUcR6IdjoxABmJI",
                               "https://www.instagram.com/rupeevalcore_"
                     ],
                     "hasOfferCatalog": {

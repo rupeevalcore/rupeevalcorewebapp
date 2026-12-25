@@ -16,8 +16,8 @@ export const KNOWLEDGE_LEVELS: KnowledgeLevel[] = [
     maxScore: 3,
     headline: "You're beginning your financial learning journey.",
     description: "You have taken the first step toward financial awareness. Focusing on foundational budgeting, daily saving habits, and safety rules will build immediate confidence.",
-    colorClass: "text-amber-400",
-    badgeClass: "bg-amber-500/10 text-amber-300 border-amber-500/20",
+    colorClass: "text-amber-800 dark:text-amber-400",
+    badgeClass: "bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/20",
   },
   {
     id: "building",
@@ -26,8 +26,8 @@ export const KNOWLEDGE_LEVELS: KnowledgeLevel[] = [
     maxScore: 6,
     headline: "You understand several important financial concepts, with some areas worth exploring further.",
     description: "You have a practical grasp of everyday money concepts. Deepening your understanding of inflation, compounding, and risk management will elevate your financial decision-making.",
-    colorClass: "text-yellow-400",
-    badgeClass: "bg-yellow-500/10 text-yellow-300 border-yellow-500/20",
+    colorClass: "text-yellow-800 dark:text-yellow-400",
+    badgeClass: "bg-yellow-500/10 text-yellow-800 dark:text-yellow-300 border-yellow-500/20",
   },
   {
     id: "confident",
@@ -36,8 +36,8 @@ export const KNOWLEDGE_LEVELS: KnowledgeLevel[] = [
     maxScore: 8,
     headline: "You have a solid foundation in several core financial concepts.",
     description: "You consistently make informed, structured financial choices and understand key money dynamics. Continuing to refine long-term goal planning and asset protection will keep you resilient.",
-    colorClass: "text-sapphire-400",
-    badgeClass: "bg-sapphire-500/10 text-sapphire-300 border-sapphire-500/20",
+    colorClass: "text-blue-800 dark:text-blue-300",
+    badgeClass: "bg-blue-500/10 text-blue-800 dark:text-blue-300 border-blue-500/20",
   },
   {
     id: "strong-foundation",
@@ -46,8 +46,8 @@ export const KNOWLEDGE_LEVELS: KnowledgeLevel[] = [
     maxScore: 10,
     headline: "You demonstrate strong financial-literacy fundamentals.",
     description: "You show a clear, holistic understanding of money principles, compounding, risk awareness, and financial security across real-life situations.",
-    colorClass: "text-emerald-400",
-    badgeClass: "bg-emerald-500/10 text-emerald-300 border-emerald-500/20",
+    colorClass: "text-emerald-800 dark:text-emerald-400",
+    badgeClass: "bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border-emerald-500/20",
   },
 ];
 

@@ -32,7 +32,7 @@ export default function GoogleReviews() {
     </div>
     <ul className="p45-review-grid">
       {selected.map(review => <li key={review.name} className="p45-review-card">
-        <div className="p45-review-stars" aria-label="5 out of 5 stars">{[1,2,3,4,5].map(i => <Star key={i} className="p45-star" fill="currentColor" size={15} aria-hidden="true"/>)}</div>
+        <div className="p45-review-stars" role="img" aria-label="5 out of 5 stars">{[1,2,3,4,5].map(i => <Star key={i} className="p45-star" fill="currentColor" size={15} aria-hidden="true"/>)}</div>
         <blockquote><p>“{review.excerpt}”</p></blockquote>
         <p className="p45-review-summary">{review.detail}</p>
         <div className="p45-review-by"><strong>{review.name}</strong><span>Google reviewer</span></div>

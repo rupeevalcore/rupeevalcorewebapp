@@ -13,7 +13,7 @@ export async function GET() {
  return NextResponse.json({available},{headers:{"Cache-Control":"no-store"}});
 }
 export async function POST(request: Request) {
-  const fail = (error: string, status: number) => NextResponse.json({success:false,error},{status});
+  const fail = (error: string, status: number) => NextResponse.json({success:false,error},{status,...(status===429?{headers:{"Retry-After":"600","Cache-Control":"no-store"}}:{})});
   try {
     assertRequest(request,"application/json");
     if(!allowed(request)) return fail("Please wait a few minutes before submitting another enquiry.",429);

@@ -1,3 +1,5 @@
+import { isIP } from "node:net";
+
 /** Simple, bounded protection per server instance. Production must also rate-limit at the edge. */
 export function makeLimiter(maxPerClient:number, maxGlobal:number, windowMs=600_000) {
  let global = { count:0, expires:0 };
@@ -6,7 +8,14 @@ export function makeLimiter(maxPerClient:number, maxGlobal:number, windowMs=600_
    const now=Date.now();
    if(now>=global.expires){global={count:0,expires:now+windowMs};for(const [k,v] of records)if(v.expires<=now)records.delete(k);}
    if(global.count>=maxGlobal)return false;
-   const ip=(request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()||"unknown").slice(0,120);
+   // Vercel supplies its original forwarded address even if another proxy
+   // rewrites x-forwarded-for. Local dev uses forwarded-for only for its
+   // trusted test/proxy setup. Neither is authentication.
+   const forwarded=process.env.VERCEL==="1"
+     ? request.headers.get("x-vercel-forwarded-for")||request.headers.get("x-forwarded-for")
+     : request.headers.get("x-forwarded-for");
+   const address=(forwarded?.split(",")[0]?.trim()||"").toLowerCase();
+   const ip=isIP(address) ? address : "unknown";
    let record=records.get(ip);
    if(!record || record.expires<=now){
      if(records.size>=1000){for(const [k,v] of records)if(v.expires<=now)records.delete(k);if(records.size>=1000)return false;}

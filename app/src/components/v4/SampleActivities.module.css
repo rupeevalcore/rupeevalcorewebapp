@@ -1,0 +1,26 @@
+.grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px; }
+.card, .tamil, .preview {border:1px solid var(--p4-line);background:var(--p4-panel);border-radius:12px;padding:clamp(18px,3vw,30px);min-width:0;}
+.card {display:flex;flex-direction:column;gap:12px;}
+.meta {display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--p4-quiet);font-size:.8rem;font-weight:700;}
+.card h3,.tamil h3,.preview h3 {font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.12;}
+.card p,.tamil p,.preview p {color:var(--p4-sub);line-height:1.65;font-size:1rem;}
+.card .question {color:var(--p4-ink);font-weight:650;}
+.answer {border-block:1px solid var(--p4-line);padding:2px 0;}
+.answer summary {cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--p4-quiet);font-weight:650;min-height:48px;}
+.answer summary::-webkit-details-marker {display:none;}
+.answer summary span {font-size:1.4rem;line-height:1;transition:transform .15s;}
+.answer[open] summary span {transform:rotate(45deg);}
+.answer p {padding:0 0 12px;}
+.card a {margin-top:auto;min-height:44px;display:inline-flex;align-items:center;align-self:flex-start;}
+.discussion {font-size:.92rem;}
+.tamil {margin-top:16px;display:grid;gap:14px;}
+.kicker {font-size:.82rem!important;font-weight:700;color:var(--p4-quiet)!important;letter-spacing:.02em;}
+.disclaimer {font-size:.85rem;color:var(--p4-sub);margin-top:20px;line-height:1.5;}
+.preview {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;}
+.preview h3 {margin-block:13px;}
+.preview .answer {margin-top:20px;}
+.previewAction {border-left:1px solid var(--p4-line);padding-left:30px;align-self:center;display:grid;gap:13px;}
+.previewAction strong {font-size:1.25rem;line-height:1.3;}
+.previewAction a {justify-self:start;}
+@media(max-width:760px){.grid,.preview{grid-template-columns:1fr;gap:15px}.previewAction{border-left:none;border-top:1px solid var(--p4-line);padding:20px 0 0;}.previewAction a{width:100%;}}
+@media(prefers-reduced-motion:reduce){.answer summary span{transition:none;}}
