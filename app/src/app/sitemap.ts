@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
 
 const primaryPages = [
+  { route: "/programmes", priority: 0.9 as const, changeFrequency: "monthly" as const },
+  { route: "/about", priority: 0.8 as const, changeFrequency: "monthly" as const },
+  { route: "/contact", priority: 0.8 as const, changeFrequency: "monthly" as const },
   { route: "", priority: 1.0 as const, changeFrequency: "weekly" as const },
   { route: "/schools", priority: 0.9 as const, changeFrequency: "monthly" as const },
   { route: "/colleges", priority: 0.9 as const, changeFrequency: "monthly" as const },

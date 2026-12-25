@@ -49,6 +49,7 @@ export default function QuestionCard({
               key={idx}
               type="button"
               onClick={() => onSelectOption(idx)}
+              aria-pressed={isSelected}
               className={`w-full p-4 sm:p-5 rounded-2xl border text-left transition-all duration-150 cursor-pointer flex items-start gap-4 outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 isSelected
                   ? "bg-accent/[0.08] border-accent shadow-md shadow-accent/5 ring-1 ring-accent/40"

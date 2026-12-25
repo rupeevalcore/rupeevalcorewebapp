@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   experimental: {
     optimizePackageImports: ["framer-motion"],
   },
@@ -11,6 +12,21 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Redirect outdated proposal/CV paths to current, public-safe content.
+      { source: '/downloads/School_Financial_Literacy_Programme.pdf', destination: '/downloads/overviews/finance-schools.pdf', permanent: false },
+      { source: '/downloads/finance-schools.pdf', destination: '/downloads/overviews/finance-schools.pdf', permanent: false },
+      { source: '/downloads/College_Financial_Literacy_Programme.pdf', destination: '/downloads/overviews/finance-colleges.pdf', permanent: false },
+      { source: '/downloads/finance-colleges.pdf', destination: '/downloads/overviews/finance-colleges.pdf', permanent: false },
+      { source: '/downloads/Corporate_Financial_Wellness_Programme.pdf', destination: '/downloads/overviews/finance-corporate.pdf', permanent: false },
+      { source: '/downloads/finance-corporate.pdf', destination: '/downloads/overviews/finance-corporate.pdf', permanent: false },
+      { source: '/downloads/Individual_Financial_Literacy_Programme.pdf', destination: '/downloads/overviews/finance-individual.pdf', permanent: false },
+      { source: '/downloads/AI_for_Schools.pdf', destination: '/downloads/overviews/ai-schools.pdf', permanent: false },
+      { source: '/downloads/ai-schools.pdf', destination: '/downloads/overviews/ai-schools.pdf', permanent: false },
+      { source: '/downloads/AI_for_Colleges.pdf', destination: '/downloads/overviews/ai-colleges.pdf', permanent: false },
+      { source: '/downloads/ai-colleges.pdf', destination: '/downloads/overviews/ai-colleges.pdf', permanent: false },
+      { source: '/downloads/AI_Orientation_Programme.pdf', destination: '/ai', permanent: false },
+      { source: '/downloads/Company_Overview_Short.pdf', destination: '/about', permanent: false },
+      { source: '/downloads/Founder_Profile.pdf', destination: '/about', permanent: false },
       // Permanent 301: apex domain → www (code-level safety net)
       // NOTE: also set this in Vercel dashboard → Domains → rupeevalcore.in → Redirect to www.rupeevalcore.in
       {
@@ -48,10 +64,11 @@ const nextConfig: NextConfig = {
           },
           {
             key: 'Content-Security-Policy',
-            value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://www.clarity.ms https://c.clarity.ms https://c.bing.com;",
+            value: "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://www.clarity.ms https://c.clarity.ms https://c.bing.com;",
           },
         ],
       },
+      { source: '/api/:path*', headers: [{ key: 'Cache-Control', value: 'no-store, max-age=0' }] },
     ];
   },
   productionBrowserSourceMaps: false,

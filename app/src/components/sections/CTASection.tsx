@@ -47,6 +47,7 @@ export default function CTASection({
             {primaryHref ? (
               <a
                 href={primaryHref}
+                data-program-selector="true"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-analytics-event={primaryAnalyticsEvent}

@@ -1,88 +1,18 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
-// In-memory rate limiting: Max 10 submissions per IP every 10 minutes
-const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
-const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
-const MAX_REQUESTS_PER_WINDOW = process.env.NODE_ENV === "development" ? 50 : 10;
-
-const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
-const ALLOWED_EXTENSIONS = ["pdf", "doc", "docx"];
-const DISALLOWED_EXTENSIONS = [
-  "exe", "js", "ts", "html", "htm", "php", "sh", "bat", "cmd",
-  "zip", "rar", "tar", "gz", "vbs", "py", "jar", "msi", "bin",
-  "apk", "com", "scr", "pif"
-];
-
-function checkRateLimit(ip: string): boolean {
-  const now = Date.now();
-  const record = rateLimitMap.get(ip);
-
-  if (!record || now > record.resetTime) {
-    rateLimitMap.set(ip, { count: 1, resetTime: now + RATE_LIMIT_WINDOW_MS });
-    return true;
-  }
-
-  if (record.count >= MAX_REQUESTS_PER_WINDOW) {
-    return false;
-  }
-
-  record.count += 1;
-  return true;
+import { assertRequest, readLimited, makeLimiter, InputError, escapeHtml, validEmail } from "@/lib/request-safety";
+const checkRateLimit=makeLimiter(5,60);
+const MAX_FILE_SIZE = 4 * 1024 * 1024;
+const MAX_REQUEST_SIZE = MAX_FILE_SIZE + 128 * 1024;
+const ALLOWED_EXTENSIONS = ["pdf"];
+// A signature/structure check, not a malware scanner. Treat downloaded resumes as untrusted.
+function validateFileMagicBytes(buffer:Buffer, extension:string):boolean {
+ if(extension!=="pdf"||buffer.length<20)return false;
+ if(!/^%PDF-\d\.\d/.test(buffer.subarray(0,16).toString("ascii")))return false;
+ const raw=buffer.toString("latin1");
+ return /%%EOF\s*$/.test(raw)&&!/(?:\/JavaScript|\/JS\b|\/Launch\b|\/EmbeddedFile\b|\/RichMedia\b|\/OpenAction\b)/.test(raw);
 }
-
-/**
- * Validate authentic magic bytes to prevent renamed malicious payloads
- */
-/**
- * Validate authentic magic bytes to prevent renamed malicious payloads.
- * Supports PDF (within first 1024 bytes per ISO spec), DOCX (PK ZIP), and DOC (OLE2).
- */
-function validateFileMagicBytes(buffer: Buffer, extension: string): boolean {
-  if (!buffer || buffer.length < 4) return false;
-
-  if (extension === "pdf") {
-    // PDF magic bytes: %PDF- (0x25, 0x50, 0x44, 0x46)
-    // Per ISO 32000-1 §7.5.2, %PDF- can appear anywhere within the first 1024 bytes (e.g. after UTF-8 BOM or whitespace)
-    const headerSlice = buffer.subarray(0, Math.min(buffer.length, 1024));
-    return headerSlice.indexOf(Buffer.from("%PDF-")) !== -1;
-  }
-
-  if (extension === "docx") {
-    // DOCX is a ZIP container: starts with 'PK' (0x50, 0x4B) followed by record markers
-    const headerSlice = buffer.subarray(0, Math.min(buffer.length, 64));
-    for (let i = 0; i <= headerSlice.length - 4; i++) {
-      if (
-        headerSlice[i] === 0x50 &&
-        headerSlice[i + 1] === 0x4b &&
-        (headerSlice[i + 2] === 0x03 || headerSlice[i + 2] === 0x05 || headerSlice[i + 2] === 0x07) &&
-        (headerSlice[i + 3] === 0x04 || headerSlice[i + 3] === 0x06 || headerSlice[i + 3] === 0x08)
-      ) {
-        return true;
-      }
-    }
-    return false;
-  }
-
-  if (extension === "doc") {
-    // Legacy DOC (Compound File Binary / OLE2): D0 CF 11 E0 A1 B1 1A E1
-    if (buffer.length >= 8) {
-      return (
-        buffer[0] === 0xd0 &&
-        buffer[1] === 0xcf &&
-        buffer[2] === 0x11 &&
-        buffer[3] === 0xe0 &&
-        buffer[4] === 0xa1 &&
-        buffer[5] === 0xb1 &&
-        buffer[6] === 0x1a &&
-        buffer[7] === 0xe1
-      );
-    }
-  }
-
-  return false;
-}
-
 /**
  * Sanitize filename for safe email attachment delivery
  */
@@ -103,37 +33,30 @@ function sanitizeAttachmentFilename(candidateName: string, originalName: string,
 
 export async function POST(request: Request) {
   try {
-    // 1. IP Rate Limiting
-    const forwardedFor = request.headers.get("x-forwarded-for");
-    const clientIp = forwardedFor ? forwardedFor.split(",")[0].trim() : "127.0.0.1";
-
-    if (!checkRateLimit(clientIp)) {
-      return NextResponse.json(
-        { error: "Too many application attempts. Please wait a few minutes before trying again." },
-        { status: 429 }
-      );
-    }
-
-    // 2. Parse Multipart Form Data
-    const formData = await request.formData();
-
+    assertRequest(request,"multipart/form-data");
+    if(!checkRateLimit(request))return NextResponse.json({error:"Too many application attempts. Please try again later."},{status:429});
+    const bytes=await readLimited(request,MAX_REQUEST_SIZE);
+    const formData=await new Response(bytes,{headers:{"Content-Type":request.headers.get("content-type")!}}).formData();
     // Honeypot spam trap check
     const honeypot = formData.get("website_url");
     if (honeypot && typeof honeypot === "string" && honeypot.trim().length > 0) {
-      console.warn(`[CAREERS] Honeypot triggered from IP: ${clientIp}`);
+      console.warn("[CAREERS] Honeypot triggered.");
       // Return 200 to silent-drop bot submission without giving clues
       return NextResponse.json({ success: true, message: "Application submitted successfully." });
     }
 
-    const name = String(formData.get("name") || "").trim();
-    const email = String(formData.get("email") || "").trim().toLowerCase();
-    const phone = String(formData.get("phone") || "").trim();
-    const role = String(formData.get("role") || "").trim();
-    const education = String(formData.get("education") || "").trim();
-    const experience = String(formData.get("experience") || "").trim();
-    const location = String(formData.get("location") || "").trim();
-    const introduction = String(formData.get("introduction") || "").trim();
-    const resumeFile = formData.get("resume") as File | null;
+    const field=(key:string,max:number)=>{
+      const entries=formData.getAll(key);
+      if(entries.length>1)throw new InputError(400,"Duplicate application field.");
+      const value=entries[0];
+      if(value===undefined)return "";
+      if(typeof value!=="string"||value.length>max||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value))throw new InputError(400,"Invalid application field.");
+      return value.trim();
+    };
+    const name=field("name",100),email=field("email",254).toLowerCase(),phone=field("phone",25),role=field("role",80),education=field("education",180),experience=field("experience",80),location=field("location",150),introduction=field("introduction",2000);
+    if(field("consent",5)!=="true")throw new InputError(400,"Please consent to recruitment processing before submitting.");
+    if(formData.getAll("resume").length!==1)throw new InputError(400,"Please select one resume.");
+    const resumeFile=formData.get("resume") as File|null;
 
     // 3. Strict Server-Side Validation
     if (!name || name.length < 2) {
@@ -141,14 +64,13 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Please enter your full name." }, { status: 400 });
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email || !emailRegex.test(email)) {
+    if (!email || !validEmail(email)) {
       console.warn("[CAREERS] Application validation failed: Invalid email format.");
       return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
     }
 
     const cleanedPhone = phone.replace(/[^0-9]/g, "");
-    if (!cleanedPhone || cleanedPhone.length < 8 || cleanedPhone.length > 15) {
+    if (!/^[+\d() .-]+$/.test(phone)|| !cleanedPhone || cleanedPhone.length < 8 || cleanedPhone.length > 15) {
       console.warn("[CAREERS] Application validation failed: Invalid phone digits length.");
       return NextResponse.json({ error: "Please enter a valid phone or WhatsApp number." }, { status: 400 });
     }
@@ -157,8 +79,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Please select an application role." }, { status: 400 });
     }
 
-    const validRoles = ["Finance Trainer", "Finance Intern", "Financial Literacy Intern"];
-    const isRoleValid = validRoles.some((r) => role.toLowerCase().includes(r.toLowerCase()));
+    const validRoles = ["Finance Trainer","Finance / Financial Literacy Intern","Finance Intern","Financial Literacy Intern"];
+    const isRoleValid = validRoles.includes(role);
     if (!isRoleValid) {
       return NextResponse.json({ error: "Please select an approved role option." }, { status: 400 });
     }
@@ -167,7 +89,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Please provide your education or qualification." }, { status: 400 });
     }
 
-    if (!experience) {
+    if (!["Fresher","0–1 year","1–2 years","Other relevant experience"].includes(experience)) {
       return NextResponse.json({ error: "Please select your experience level." }, { status: 400 });
     }
 
@@ -182,9 +104,9 @@ export async function POST(request: Request) {
     }
 
     if (resumeFile.size > MAX_FILE_SIZE) {
-      console.warn(`[CAREERS] Resume validation failed: File size (${(resumeFile.size / (1024 * 1024)).toFixed(1)} MB) exceeds 10 MB limit.`);
+      console.warn(`[CAREERS] Resume validation failed: File size (${(resumeFile.size / (1024 * 1024)).toFixed(1)} MB) exceeds 4 MB limit.`);
       return NextResponse.json(
-        { error: "Resume file size exceeds the 10 MB limit. Please compress or optimize your document." },
+        { error: "Resume file size exceeds the 4 MB limit. Please compress or optimize your document." },
         { status: 400 }
       );
     }
@@ -193,21 +115,9 @@ export async function POST(request: Request) {
     const extensionParts = originalFilename.split(".");
     const rawExt = extensionParts.length > 1 ? extensionParts.pop()?.toLowerCase() || "" : "";
 
-    // Reject explicitly forbidden extensions
-    if (DISALLOWED_EXTENSIONS.includes(rawExt)) {
-      return NextResponse.json(
-        { error: "Unsupported file type. Please upload a PDF, DOC, or DOCX document." },
-        { status: 400 }
-      );
+    if(!ALLOWED_EXTENSIONS.includes(rawExt)||!["","application/pdf","application/octet-stream"].includes(resumeFile.type)){
+      return NextResponse.json({error:"Please upload a PDF resume."},{status:400});
     }
-
-    if (!ALLOWED_EXTENSIONS.includes(rawExt)) {
-      return NextResponse.json(
-        { error: "Please upload your resume in PDF, DOC, or DOCX format." },
-        { status: 400 }
-      );
-    }
-
     // Read file array buffer in memory
     const arrayBuffer = await resumeFile.arrayBuffer();
     const fileBuffer = Buffer.from(arrayBuffer);
@@ -216,7 +126,7 @@ export async function POST(request: Request) {
     if (!validateFileMagicBytes(fileBuffer, rawExt)) {
       console.warn(`[CAREERS] Resume validation failed: File signature does not match claimed extension .${rawExt}`);
       return NextResponse.json(
-        { error: "The file content does not match an authentic PDF or Word document." },
+        { error: "The file is not an accepted PDF resume. Please export a clean PDF without embedded files or active content." },
         { status: 400 }
       );
     }
@@ -232,7 +142,7 @@ export async function POST(request: Request) {
     }
 
     // Subject requirement: New Careers Application – Finance Trainer – [Candidate Name]
-    const emailSubject = `New Careers Application – ${formattedRoleTitle} – ${name}`;
+    const emailSubject = `New Careers Application – ${formattedRoleTitle} – ${name.replace(/[\r\n]/g," ")}`;
 
     const emailHtml = `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; padding: 24px; color: #1E293B; line-height: 1.6; max-width: 640px; margin: 0 auto; border: 1px solid #E2E8F0; border-radius: 12px; background-color: #FFFFFF;">
@@ -244,35 +154,35 @@ export async function POST(request: Request) {
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px;">
           <tr>
             <td style="padding: 10px 0; color: #64748B; width: 170px; font-weight: 600; border-bottom: 1px solid #F1F5F9;">Selected Job Role:</td>
-            <td style="padding: 10px 0; color: #071A35; font-weight: 700; font-size: 15px; border-bottom: 1px solid #F1F5F9;">${role}</td>
+            <td style="padding: 10px 0; color: #071A35; font-weight: 700; font-size: 15px; border-bottom: 1px solid #F1F5F9;">${escapeHtml(role)}</td>
           </tr>
           <tr>
             <td style="padding: 10px 0; color: #64748B; font-weight: 600; border-bottom: 1px solid #F1F5F9;">Candidate Full Name:</td>
-            <td style="padding: 10px 0; color: #0F172A; font-weight: 700; font-size: 15px; border-bottom: 1px solid #F1F5F9;">${name}</td>
+            <td style="padding: 10px 0; color: #0F172A; font-weight: 700; font-size: 15px; border-bottom: 1px solid #F1F5F9;">${escapeHtml(name)}</td>
           </tr>
           <tr>
             <td style="padding: 10px 0; color: #64748B; font-weight: 600; border-bottom: 1px solid #F1F5F9;">Email Address:</td>
-            <td style="padding: 10px 0; color: #0F172A; border-bottom: 1px solid #F1F5F9;"><a href="mailto:${email}" style="color: #0284C7; text-decoration: none; font-weight: 600;">${email}</a></td>
+            <td style="padding: 10px 0; color: #0F172A; border-bottom: 1px solid #F1F5F9;"><a href="mailto:${escapeHtml(email)}" style="color: #0284C7; text-decoration: none; font-weight: 600;">${escapeHtml(email)}</a></td>
           </tr>
           <tr>
             <td style="padding: 10px 0; color: #64748B; font-weight: 600; border-bottom: 1px solid #F1F5F9;">Phone / WhatsApp:</td>
-            <td style="padding: 10px 0; color: #0F172A; border-bottom: 1px solid #F1F5F9;"><a href="tel:${phone}" style="color: #0F172A; text-decoration: none; font-weight: 600;">${phone}</a></td>
+            <td style="padding: 10px 0; color: #0F172A; border-bottom: 1px solid #F1F5F9;"><a href="tel:${escapeHtml(phone)}" style="color: #0F172A; text-decoration: none; font-weight: 600;">${escapeHtml(phone)}</a></td>
           </tr>
           <tr>
             <td style="padding: 10px 0; color: #64748B; font-weight: 600; border-bottom: 1px solid #F1F5F9;">Current Location:</td>
-            <td style="padding: 10px 0; color: #0F172A; border-bottom: 1px solid #F1F5F9;">${location}</td>
+            <td style="padding: 10px 0; color: #0F172A; border-bottom: 1px solid #F1F5F9;">${escapeHtml(location)}</td>
           </tr>
           <tr>
             <td style="padding: 10px 0; color: #64748B; font-weight: 600; border-bottom: 1px solid #F1F5F9;">Education &amp; Qualifications:</td>
-            <td style="padding: 10px 0; color: #0F172A; border-bottom: 1px solid #F1F5F9;">${education}</td>
+            <td style="padding: 10px 0; color: #0F172A; border-bottom: 1px solid #F1F5F9;">${escapeHtml(education)}</td>
           </tr>
           <tr>
             <td style="padding: 10px 0; color: #64748B; font-weight: 600; border-bottom: 1px solid #F1F5F9;">Relevant Experience:</td>
-            <td style="padding: 10px 0; color: #0F172A; border-bottom: 1px solid #F1F5F9;">${experience}</td>
+            <td style="padding: 10px 0; color: #0F172A; border-bottom: 1px solid #F1F5F9;">${escapeHtml(experience)}</td>
           </tr>
           <tr>
             <td style="padding: 10px 0; color: #64748B; font-weight: 600;">Resume Attachment:</td>
-            <td style="padding: 10px 0; color: #059669; font-weight: 700;">📎 ${attachmentFilename} (${(resumeFile.size / 1024).toFixed(1)} KB)</td>
+            <td style="padding: 10px 0; color: #059669; font-weight: 700;">📎 ${escapeHtml(attachmentFilename)} (${(resumeFile.size / 1024).toFixed(1)} KB)</td>
           </tr>
         </table>
 
@@ -281,7 +191,7 @@ export async function POST(request: Request) {
             ? `
         <div style="background-color: #F8FAFC; border-left: 4px solid #C4922A; padding: 16px; border-radius: 6px; margin-bottom: 24px;">
           <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: #64748B; margin-bottom: 6px; letter-spacing: 0.5px;">Short Introduction / Why RupeeValcore:</div>
-          <div style="font-size: 14px; color: #334155; line-height: 1.6; white-space: pre-wrap;">${introduction.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</div>
+          <div style="font-size: 14px; color: #334155; line-height: 1.6; white-space: pre-wrap;">${escapeHtml(introduction)}</div>
         </div>
         `
             : ""
@@ -301,17 +211,19 @@ export async function POST(request: Request) {
     const gmailAppPassword = process.env.GMAIL_APP_PASSWORD ? process.env.GMAIL_APP_PASSWORD.trim() : null;
     const smtpPass = process.env.SMTP_PASS ? process.env.SMTP_PASS.trim() : null;
 
-    console.log(`[CAREERS] Processing application for "${formattedRoleTitle}" with attachment "${attachmentFilename}" (${(resumeFile.size / 1024).toFixed(1)} KB) to ${recipientEmail}`);
+    console.log("[CAREERS] Valid application received.");
 
     let emailSent = false;
     let messageId = "";
 
     // OPTION A: Resend API (Primary)
     if (resendApiKey) {
-      console.log(`[CAREERS] Attempting transmission via Resend API to ${recipientEmail}...`);
+      console.log("[CAREERS] Attempting Resend.");
       try {
         const resendResponse = await fetch("https://api.resend.com/emails", {
           method: "POST",
+          signal: AbortSignal.timeout(15000),
+          redirect: "error",
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${resendApiKey}`,
@@ -338,7 +250,7 @@ export async function POST(request: Request) {
           console.log(`[CAREERS] Email provider accepted request via Resend. Message ID: ${messageId}`);
         } else {
           const errorText = await resendResponse.text();
-          console.error(`[CAREERS] Resend request failed: HTTP ${resendResponse.status}`, errorText);
+          console.error(`[CAREERS] Resend request failed: HTTP ${resendResponse.status}`);
           if (resendResponse.status === 403 && errorText.includes("validation_error")) {
             console.error(`[CAREERS] Email provider rejected request: Resend unverified domain restriction. Note: Resend onboarding@resend.dev can only deliver to the account owner email address until a domain is verified at resend.com/domains.`);
           }
@@ -351,7 +263,7 @@ export async function POST(request: Request) {
           }
         }
       } catch (resendErr) {
-        console.error("[CAREERS] Resend request failed with network/fetch error:", resendErr);
+        void resendErr; console.error("[CAREERS] Resend request failed.");
         if (!gmailAppPassword && !smtpPass) {
           return NextResponse.json(
             { error: "Unable to submit your application right now. Please try again." },
@@ -363,7 +275,7 @@ export async function POST(request: Request) {
 
     // OPTION B: Direct SMTP / Gmail (Fallback if Resend failed or if Gmail App Password configured)
     if (!emailSent && (gmailAppPassword || smtpPass)) {
-      console.log(`[CAREERS] Attempting transmission via SMTP/Gmail to ${recipientEmail}...`);
+      console.log("[CAREERS] Attempting SMTP.");
       try {
         const smtpHost = process.env.SMTP_HOST || "smtp.gmail.com";
         const smtpPort = Number(process.env.SMTP_PORT || 465);
@@ -374,6 +286,10 @@ export async function POST(request: Request) {
           host: smtpHost,
           port: smtpPort,
           secure: smtpPort === 465,
+          requireTLS: true,
+          connectionTimeout: 10_000,
+          greetingTimeout: 10_000,
+          socketTimeout: 15_000,
           auth: {
             user: smtpUser,
             pass: smtpPassword,
@@ -399,7 +315,7 @@ export async function POST(request: Request) {
         messageId = info.messageId || "smtp-ok";
         console.log(`[CAREERS] Email delivered successfully via SMTP. Message ID: ${messageId}`);
       } catch (smtpErr) {
-        console.error("[CAREERS] SMTP transmission failed:", smtpErr);
+        void smtpErr; console.error("[CAREERS] SMTP transmission failed.");
       }
     }
 
@@ -426,7 +342,8 @@ export async function POST(request: Request) {
       messageId,
     });
   } catch (err: unknown) {
-    console.error("[CAREERS] Unexpected server error:", err);
+    if(err instanceof InputError)return NextResponse.json({error:err.message},{status:err.status});
+    console.error("[CAREERS] Unexpected server error.");
     return NextResponse.json(
       { error: "Unable to submit your application right now. Please try again." },
       { status: 500 }

@@ -190,7 +190,7 @@ export default function CapabilityPipelineVisual() {
             <ShieldCheck className="w-4 h-4 text-emerald-500" />
             <span className="font-medium">100% Non-Commercial Education</span>
           </div>
-          <span className="font-mono text-[11px] text-accent">NISM Series-XII Certified</span>
+          <span className="font-mono text-[11px] text-accent">NISM Series XII: Securities Markets Foundation</span>
         </div>
       </div>
     </div>

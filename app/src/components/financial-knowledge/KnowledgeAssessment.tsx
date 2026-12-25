@@ -39,12 +39,14 @@ export default function KnowledgeAssessment() {
       const saved = sessionStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (parsed && parsed.selectedStage && parsed.userAnswers) {
-          setSelectedStage(parsed.selectedStage);
-          setCurrentQuestionIndex(parsed.currentQuestionIndex || 0);
-          setUserAnswers(parsed.userAnswers);
-          setStep("in-quiz");
-        }
+        const stage=LIFE_STAGES.find(item=>item.id===parsed?.selectedStage);
+        const index=parsed?.currentQuestionIndex;
+        if(stage&&Number.isInteger(index)&&index>=0&&index<QUESTIONS[stage.id].length&&parsed?.userAnswers&&typeof parsed.userAnswers==="object"&&!Array.isArray(parsed.userAnswers)){
+          const validAnswers:Record<string,number>={};
+          for(const q of QUESTIONS[stage.id]){const value=parsed.userAnswers[q.id];if(Number.isInteger(value)&&value>=0&&value<q.options.length)validAnswers[q.id]=value;}
+          setSelectedStage(stage.id);setCurrentQuestionIndex(index);setUserAnswers(validAnswers);
+          setSelectedOption(validAnswers[QUESTIONS[stage.id][index].id]??null);setStep("in-quiz");
+        }else sessionStorage.removeItem(STORAGE_KEY);
       }
     } catch {
       // Ignore read errors

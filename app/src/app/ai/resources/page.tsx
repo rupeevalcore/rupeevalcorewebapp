@@ -1,13 +1,7 @@
 import type { Metadata } from "next";
-import PageHero from "@/components/layout/PageHero";
-import CTASection from "@/components/sections/CTASection";
-import { ContextualDownload } from "@/components/ui/ContextualDownload";
-import { SectionContainer } from "@/components/ui/SectionContainer";
-import { getBrochure } from "@/lib/brochures";
-
-const schoolBrochure = getBrochure("ai-schools");
-const collegeBrochure = getBrochure("ai-colleges");
-
+import Link from "next/link";
+import { aiTracks } from "@/components/v4/content";
+import {PageIntro,DownloadLink} from "@/components/v4/Shared";
 export const metadata: Metadata = {
   title: "AI Education Proposals & Resources for Schools and Colleges | RupeeValcore",
   description: "Download AI literacy programme proposals for schools and colleges from RupeeValcore. Curriculum overviews, brochures, and resources for institutions looking to introduce AI education.",
@@ -20,47 +14,4 @@ export const metadata: Metadata = {
   },
   alternates: { canonical: "https://www.rupeevalcore.in/ai/resources" },
 };
-
-export default function AIResourcesPage() {
-  return (
-    <>
-      <PageHero 
-        badge="AI Resources"
-        title="AI Learning Resources & Proposals" 
-        description="Downloadable materials and proposals for implementing AI education in your institution."
-        themeColor="purple"
-      />
-      
-      <section className="section-padding bg-background/50">
-        <SectionContainer className="max-w-4xl">
-          <div className="grid md:grid-cols-2 gap-8 mb-16">
-            <div className="glass p-8 rounded-3xl border border-white/10 flex flex-col justify-between">
-              <div>
-                <h3 className="font-heading font-bold text-2xl mb-4 text-foreground">For Schools</h3>
-                <p className="text-muted-foreground text-sm mb-6">Download our comprehensive proposal detailing the AI curriculum structure for school students (Grades 6–12).</p>
-              </div>
-              <ContextualDownload
-                title={schoolBrochure.title}
-                brochureKey={schoolBrochure.key}
-                audience="AI Schools"
-              />
-            </div>
-            <div className="glass p-8 rounded-3xl border border-white/10 flex flex-col justify-between">
-              <div>
-                <h3 className="font-heading font-bold text-2xl mb-4 text-foreground">For Colleges</h3>
-                <p className="text-muted-foreground text-sm mb-6">Download the advanced AI workshop proposal designed for college students, placement cells, and IQAC clearance.</p>
-              </div>
-              <ContextualDownload
-                title={collegeBrochure.title}
-                brochureKey={collegeBrochure.key}
-                audience="AI Colleges"
-              />
-            </div>
-          </div>
-        </SectionContainer>
-      </section>
-
-      <CTASection />
-    </>
-  );
-}
+export default function Page(){return <div className="p4-page"><PageIntro label="AI resources" title="Programme information, all in one place." desc="Download the relevant brochure and use it to plan a conversation with your institution."/><section className="p4-shell p4-block p4-resource-list">{aiTracks.map(t=><article key={t.key}><div><h2>{t.label}</h2><p>{t.description}</p><Link className="p4-link" href={t.route}>View programme →</Link></div><DownloadLink track={t}/></article>)}</section></div>}

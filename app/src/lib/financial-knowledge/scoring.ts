@@ -139,7 +139,7 @@ export function getLearningRecommendations(
     },
     "Emergency Fund": {
       topic: "Building an Emergency Reserve",
-      description: "How to structure 3–6 months of essential liquidity in safe, accessible instruments.",
+      description: "Explore the purpose, accessibility and illustrative sizing of emergency reserves.",
       href: "/blog/what-is-employee-financial-wellness",
     },
     "Financial Safety": {
@@ -149,12 +149,12 @@ export function getLearningRecommendations(
     },
     "Investing Basics": {
       topic: "Asset Allocation Principles",
-      description: "Learn how to balance growth assets and stability assets across time horizons.",
+      description: "Learn what asset classes, diversification and time horizons mean, without suggesting any investment allocation.",
       href: "/individual-learning",
     },
     "Financial Goals": {
-      topic: "Goal-Based Financial Planning",
-      description: "Map milestones to structured timelines and realistic savings targets.",
+      topic: "Financial Goals & Time Horizons",
+      description: "Learn how hypothetical goals and time horizons can be compared.",
       href: "/individual-learning",
     },
     "Risk Awareness": {
@@ -164,7 +164,7 @@ export function getLearningRecommendations(
     },
     Protection: {
       topic: "Financial Protection & Insurance Basics",
-      description: "Understand the role of pure term protection and independent health cover.",
+      description: "Learn the general purpose and limitations of life and health insurance.",
       href: "/corporate-financial-wellness",
     },
   };

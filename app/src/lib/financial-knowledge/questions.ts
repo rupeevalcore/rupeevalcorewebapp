@@ -218,7 +218,7 @@ export const QUESTIONS: Record<LifeStageId, Question[]> = {
       id: "col-02",
       lifeStage: "college",
       category: "Compounding",
-      question: "Why does starting to invest ₹2,000/month at age 21 often yield much more wealth by age 50 than starting with ₹5,000/month at age 35?",
+      question: "In a hypothetical example with the same constant positive compounding rate, what advantage does starting to save at age 21 instead of 35 provide by age 50?",
       options: [
         "Because bank interest rates are higher for younger people",
         "Because the compound interest has 14 extra years to generate returns on previous returns",
@@ -226,7 +226,7 @@ export const QUESTIONS: Record<LifeStageId, Question[]> = {
         "Because taxes are completely zero in your twenties"
       ],
       correctAnswer: 1,
-      explanation: "Time is the most powerful ingredient in compounding. Returns generated in early years start generating their own returns, creating exponential growth over long periods.",
+      explanation: "Compounding means growth may itself generate growth over time. Actual investment returns can vary and losses are possible; this example assumes a constant positive rate.",
       difficulty: "intermediate",
     },
     {
@@ -248,7 +248,7 @@ export const QUESTIONS: Record<LifeStageId, Question[]> = {
       id: "col-04",
       lifeStage: "college",
       category: "Inflation",
-      question: "If the annual inflation rate in India is 6%, and your money is kept in a regular savings account earning 3% interest, what is happening to your purchasing power?",
+      question: "If we hypothetically assume annual inflation of 6%, and your money is kept in a regular savings account earning 3% interest, what is happening to your purchasing power?",
       options: [
         "Your purchasing power is growing by 3% every year",
         "Your purchasing power is decreasing by approximately 3% in real terms every year",
@@ -256,7 +256,7 @@ export const QUESTIONS: Record<LifeStageId, Question[]> = {
         "Your purchasing power doubles every 3 years"
       ],
       correctAnswer: 1,
-      explanation: "Real return = Interest rate (3%) minus Inflation (6%) = -3%. Because prices rise faster than your savings interest, your money buys less over time.",
+      explanation: "In this hypothetical scenario, the approximate real return is 3% − 6% = −3% (before tax). Because prices rise faster than your savings interest, your money buys less over time.",
       difficulty: "intermediate",
     },
     {
@@ -301,7 +301,7 @@ export const QUESTIONS: Record<LifeStageId, Question[]> = {
         "Converting all your cash into foreign currency"
       ],
       correctAnswer: 1,
-      explanation: "Diversification ('not putting all your eggs in one basket') ensures that if one company or sector underperforms, the overall health of your portfolio is protected by others.",
+      explanation: "Diversification spreads exposure and may reduce concentration risk, but does not prevent losses or guarantee returns.",
       difficulty: "basic",
     },
     {
@@ -346,7 +346,7 @@ export const QUESTIONS: Record<LifeStageId, Question[]> = {
         "The safest investments always produce the highest returns"
       ],
       correctAnswer: 1,
-      explanation: "Risk and return are fundamentally linked. Guaranteed safety (like savings accounts) offers modest returns, while higher-growth assets involve market volatility and risk of capital fluctuation.",
+      explanation: "Higher potential returns are generally associated with greater risk. No investment is free from all forms of risk and returns can vary.",
       difficulty: "basic",
     },
   ],
@@ -374,15 +374,15 @@ export const QUESTIONS: Record<LifeStageId, Question[]> = {
       id: "prof-02",
       lifeStage: "professional",
       category: "Emergency Fund",
-      question: "Where should an emergency fund for a working professional ideally be parked?",
+      question: "Which feature is important for a hypothetical emergency reserve?",
       options: [
         "In high-risk penny stocks or cryptocurrency for maximum profit",
-        "In easily accessible, liquid, and safe instruments (like liquid mutual funds, high-yield savings, or sweep-in FDs)",
+        "Readily accessible funds, with attention to risk, withdrawal conditions and fees",
         "Locked in a 10-year real estate property that cannot be sold quickly",
         "In physical gold jewelry kept in a bank locker"
       ],
       correctAnswer: 1,
-      explanation: "The purpose of an emergency fund is liquidity and capital preservation, not high returns. It must be accessible within 24 hours without penalty during emergencies.",
+      explanation: "The purpose of an emergency fund is liquidity and capital preservation, not high returns. An emergency reserve is intended to be readily accessible; access, fees and protections depend on the chosen arrangement.",
       difficulty: "intermediate",
     },
     {
@@ -392,19 +392,19 @@ export const QUESTIONS: Record<LifeStageId, Question[]> = {
       question: "What is the primary purpose of a Pure Term Life Insurance policy for an earning professional with financial dependents?",
       options: [
         "To get a guaranteed cash maturity bonus after 20 years",
-        "To provide a large, tax-free financial safety net to your dependents if you pass away prematurely, at an affordable premium",
+        "To provide specified financial protection to eligible beneficiaries if the insured person dies during the policy term, subject to policy conditions",
         "To trade in the stock market on your behalf",
         "To get a loan against your salary"
       ],
       correctAnswer: 1,
-      explanation: "Term insurance provides high financial protection (sum assured) for a low cost, replacing your economic value for dependent family members without mixing insurance with investment.",
+      explanation: "Term life insurance is intended to provide a specified death benefit during the policy term subject to the contract, premiums, exclusions and claim rules. Tax treatment varies.",
       difficulty: "intermediate",
     },
     {
       id: "prof-04",
       lifeStage: "professional",
       category: "Compounding",
-      question: "Using the Rule of 72, if an investment earns an average annual return of 12%, approximately how many years will it take for your invested capital to double?",
+      question: "Using the Rule of 72, if a fictional example assumes a constant annual growth rate of 12%, approximately how many years will it take for your invested capital to double?",
       options: [
         "About 3 years",
         "About 6 years (72 ÷ 12)",
@@ -412,7 +412,7 @@ export const QUESTIONS: Record<LifeStageId, Question[]> = {
         "About 24 years"
       ],
       correctAnswer: 1,
-      explanation: "The Rule of 72 is a quick mental math shortcut: 72 divided by the expected annual rate of return (12%) equals approximately 6 years for money to double.",
+      explanation: "The Rule of 72 is a quick mental math shortcut: 72 divided by a hypothetical constant growth rate of 12% gives about six years, before costs and taxes. This is arithmetic, not a forecast or expected market return.",
       difficulty: "intermediate",
     },
     {
@@ -434,7 +434,7 @@ export const QUESTIONS: Record<LifeStageId, Question[]> = {
       id: "prof-06",
       lifeStage: "professional",
       category: "Inflation",
-      question: "If healthcare inflation in India averages 10%–12% per year, what happens to a ₹5 Lakh health insurance cover over a 15-year career if it is never reviewed or increased?",
+      question: "If we assume hypothetical healthcare cost inflation of 10%–12% per year, what happens to a ₹5 Lakh health insurance cover over a 15-year career if it is never reviewed or increased?",
       options: [
         "Its real coverage value expands due to government subsidies",
         "Its real purchasing power against medical treatments will be severely diminished, making hospital bills difficult to absorb",
@@ -442,7 +442,7 @@ export const QUESTIONS: Record<LifeStageId, Question[]> = {
         "It automatically upgrades to ₹50 Lakhs"
       ],
       correctAnswer: 1,
-      explanation: "Medical inflation increases treatment costs significantly over time. Regular review of health coverage and super top-up policies is necessary to maintain adequate protection.",
+      explanation: "Medical inflation increases treatment costs significantly over time. This example illustrates how unchanged coverage can buy less over time. Coverage decisions depend on personal needs and policy terms.",
       difficulty: "intermediate",
     },
     {
@@ -487,22 +487,22 @@ export const QUESTIONS: Record<LifeStageId, Question[]> = {
         "Because currency notes expire automatically after 5 years"
       ],
       correctAnswer: 1,
-      explanation: "While cash feels safe because its nominal number doesn't drop, its real purchasing power drops every year due to inflation. Long-term goals require inflation-beating growth.",
+      explanation: "While cash feels safe because its nominal number doesn't drop, its real purchasing power drops every year due to inflation. This helps explain why learners need to understand purchasing power and inflation risk.",
       difficulty: "intermediate",
     },
     {
       id: "prof-10",
       lifeStage: "professional",
       category: "Risk Awareness",
-      question: "What is the recommended rule of thumb regarding the percentage of monthly income spent on total loan EMIs (Debt-to-Income ratio)?",
+      question: "In a hypothetical budgeting exercise, which example illustrates a lower loan-payment burden relative to take-home income?",
       options: [
-        "Total EMIs should ideally be kept below 35%–40% of net monthly income to prevent financial stress",
+        "Total EMIs below 35%–40% of net monthly income in this example",
         "Total EMIs should ideally be 80% to 90% of income",
         "You should borrow as much as the bank is willing to approve regardless of income",
         "EMIs should only be paid once every two years"
       ],
       correctAnswer: 0,
-      explanation: "Keeping total monthly loan EMIs under 35%–40% of net take-home salary leaves enough room for emergency savings, insurance, living expenses, and investments.",
+      explanation: "Lower repayment burdens can leave more room for other expenses; these illustrative percentages are not a universal borrowing or lending rule.",
       difficulty: "basic",
     },
   ],
@@ -530,7 +530,7 @@ export const QUESTIONS: Record<LifeStageId, Question[]> = {
       id: "fam-02",
       lifeStage: "family",
       category: "Emergency Fund",
-      question: "For a family with dependent children and home loan EMIs, what size emergency fund is generally recommended?",
+      question: "In a fictional exercise, which option represents a substantial cushion against several months of household expenses?",
       options: [
         "1 week of grocery money",
         "6 to 12 months of mandatory household living expenses and EMI commitments",
@@ -538,7 +538,7 @@ export const QUESTIONS: Record<LifeStageId, Question[]> = {
         "No emergency fund is needed if you have a credit card"
       ],
       correctAnswer: 1,
-      explanation: "Families with dependents and fixed EMI obligations face higher disruption risk from unexpected income loss or medical events, making a 6–12 month cushion prudent.",
+      explanation: "The 6–12 month example demonstrates a larger reserve; suitable amounts depend on circumstances, expenses and access to funds.",
       difficulty: "intermediate",
     },
     {
@@ -553,7 +553,7 @@ export const QUESTIONS: Record<LifeStageId, Question[]> = {
         "An irrelevant timeline that should only be planned 6 months before college"
       ],
       correctAnswer: 1,
-      explanation: "A 15-year timeframe is a long-term goal. It allows families to use compounding and equity-oriented growth in early years, gradually transitioning to capital preservation as college approaches.",
+      explanation: "A 15-year timeframe is a long-term goal. It illustrates a longer time horizon and the relevance of compounding, inflation and uncertainty. No asset allocation is suggested.",
       difficulty: "intermediate",
     },
     {
@@ -568,14 +568,14 @@ export const QUESTIONS: Record<LifeStageId, Question[]> = {
         "Because employer insurance cannot cover dental checkups"
       ],
       correctAnswer: 1,
-      explanation: "Corporate health cover is tied to your job. Having an independent family floater policy ensures uninterrupted coverage during job transitions or unexpected career breaks.",
+      explanation: "Corporate health cover is tied to your job. Employer cover may end on leaving a job. Separate insurance has its own conditions and exclusions; this illustrates the importance of understanding coverage limits and continuity.",
       difficulty: "intermediate",
     },
     {
       id: "fam-05",
       lifeStage: "family",
       category: "Inflation",
-      question: "Higher education costs in India typically experience an inflation rate of 8%–10% annually. If a college degree costs ₹10 Lakhs today, approximately what will it cost in 15 years at 10% inflation?",
+      question: "If a fictional college degree costs ₹10 lakhs today, approximately what will it cost in 15 years if annual inflation is assumed to be 10%?",
       options: [
         "About ₹12 Lakhs",
         "About ₹15 Lakhs",
@@ -598,7 +598,7 @@ export const QUESTIONS: Record<LifeStageId, Question[]> = {
         "A witness needed to open an online payment app"
       ],
       correctAnswer: 1,
-      explanation: "Nominations ensure that your family can access your financial assets without lengthy court procedures or bureaucratic friction in times of grief.",
+      explanation: "A nomination can help an institution identify a recipient or claimant; ownership and succession rights depend on the product and applicable law.",
       difficulty: "basic",
     },
     {
@@ -650,15 +650,15 @@ export const QUESTIONS: Record<LifeStageId, Question[]> = {
       id: "fam-10",
       lifeStage: "family",
       category: "Investing Basics",
-      question: "When investing for multiple family goals with different timelines (e.g. vacation in 1 yr, car in 3 yrs, child college in 12 yrs), how should you approach them?",
+      question: "Why do hypothetical financial goals with different timelines (e.g. vacation in 1 year, car in 3 years, education in 12 years) illustrate different time horizons?",
       options: [
         "Put all money into a single 1-year deposit and repeat every year",
-        "Map each goal to a separate timeline and choose suitable asset classes matching the duration of each goal (Goal-Based Investing)",
+        "Recognise that each goal has its own timeframe and liquidity considerations",
         "Borrow for all goals regardless of timeline",
         "Only invest for the furthest goal and ignore the near-term goals"
       ],
       correctAnswer: 1,
-      explanation: "Goal-based investing separates short-term needs (requiring safety and liquidity) from long-term aspirations (which can endure market cycles for higher growth).",
+      explanation: "Different time horizons illustrate different liquidity and uncertainty considerations. The example does not recommend any investment or allocation.",
       difficulty: "intermediate",
     },
   ],
@@ -731,30 +731,30 @@ export const QUESTIONS: Record<LifeStageId, Question[]> = {
       id: "lat-05",
       lifeStage: "later-life",
       category: "Investing Basics",
-      question: "Why is putting 100% of retirement savings into pure equity (stock market) generally considered too volatile for someone entering retirement?",
+      question: "In a hypothetical retirement example, what risk can arise when withdrawals coincide with a sharp market downturn?",
       options: [
         "Because senior citizens are legally barred from owning stocks in India",
-        "Because sharp short-term market downturns could force withdrawals at heavy losses (Sequence of Returns Risk), damaging the portfolio's longevity",
+        "Withdrawals during downturns may magnify losses and shorten the lifespan of the funds (sequence-of-returns risk)",
         "Because stock markets never give returns over 5 years",
         "Because equity investments do not allow bank transfers"
       ],
       correctAnswer: 1,
-      explanation: "When you are actively withdrawing monthly income, a major market crash can rapidly deplete equity portfolios. A balanced mix of stable debt instruments and growth assets is essential.",
+      explanation: "When you are actively withdrawing monthly income, a major market crash can rapidly deplete equity portfolios. This is sequence-of-returns risk, and does not imply a suitable allocation for any individual.",
       difficulty: "advanced",
     },
     {
       id: "lat-06",
       lifeStage: "later-life",
       category: "Investing Basics",
-      question: "On the other hand, why is keeping 100% of a 30-year retirement fund in low-interest fixed deposits also a hidden risk?",
+      question: "In a hypothetical long-term retirement example, what happens if the rate of deposit interest after taxes is lower than inflation?",
       options: [
         "Because fixed deposits are not legal in India",
-        "Because after factoring in annual inflation and income taxes, fixed deposit returns may barely preserve real purchasing power over 3 decades",
+        "Purchasing power falls if the post-tax interest rate stays below inflation",
         "Because fixed deposits can only be held for 6 months",
         "Because banks confiscate deposits when people turn 70"
       ],
       correctAnswer: 1,
-      explanation: "Fixed deposits offer capital stability, but post-tax real returns are often near zero or negative compared to lifestyle and healthcare inflation over long multi-decade retirements.",
+      explanation: "If post-tax interest is below inflation, purchasing power falls. This is an illustrative comparison, not a recommendation for or against fixed deposits.",
       difficulty: "intermediate",
     },
     {
@@ -769,7 +769,7 @@ export const QUESTIONS: Record<LifeStageId, Question[]> = {
         "An insurance contract that guarantees stock market returns"
       ],
       correctAnswer: 1,
-      explanation: "A clear, valid Will ensures your wishes are respected and that your life savings pass smoothly to your loved ones without costly legal friction.",
+      explanation: "A valid will records wishes about estate distribution. Legal procedures and succession rules vary; consult a qualified legal professional when needed.",
       difficulty: "basic",
     },
     {

@@ -38,7 +38,7 @@ export const BROCHURES: Record<BrochureKey, BrochureConfig> = {
     key: "ai-schools",
     title: "AI for Schools — Programme Brochure",
     downloadLabel: "Download AI Schools Brochure",
-    pdfPath: "/downloads/ai-schools.pdf",
+    pdfPath: "/downloads/overviews/ai-schools.pdf",
     formUrl:
       process.env.NEXT_PUBLIC_AI_SCHOOLS_FORM_URL ||
       "https://forms.gle/GKQUyGusYSZwLP3XA",
@@ -49,7 +49,7 @@ export const BROCHURES: Record<BrochureKey, BrochureConfig> = {
     key: "ai-colleges",
     title: "AI for Colleges — Programme Brochure",
     downloadLabel: "Download AI Colleges Brochure",
-    pdfPath: "/downloads/ai-colleges.pdf",
+    pdfPath: "/downloads/overviews/ai-colleges.pdf",
     formUrl:
       process.env.NEXT_PUBLIC_AI_COLLEGES_FORM_URL ||
       "https://forms.gle/qVdiLYFCyVat9NZ79",
@@ -60,7 +60,7 @@ export const BROCHURES: Record<BrochureKey, BrochureConfig> = {
     key: "finance-schools",
     title: "Financial Literacy for Schools — Programme Proposal",
     downloadLabel: "Download School Programme Proposal",
-    pdfPath: "/downloads/finance-schools.pdf",
+    pdfPath: "/downloads/overviews/finance-schools.pdf",
     formUrl:
       process.env.NEXT_PUBLIC_SCHOOLS_FORM_URL ||
       "https://forms.gle/GKQUyGusYSZwLP3XA",
@@ -71,7 +71,7 @@ export const BROCHURES: Record<BrochureKey, BrochureConfig> = {
     key: "finance-colleges",
     title: "2026–2027 College Institutional Program Deck",
     downloadLabel: "Download 2026–2027 Institutional Program Deck",
-    pdfPath: "/downloads/finance-colleges.pdf",
+    pdfPath: "/downloads/overviews/finance-colleges.pdf",
     formUrl:
       process.env.NEXT_PUBLIC_COLLEGES_FORM_URL ||
       "https://forms.gle/qVdiLYFCyVat9NZ79",
@@ -82,7 +82,7 @@ export const BROCHURES: Record<BrochureKey, BrochureConfig> = {
     key: "finance-corporate",
     title: "Corporate Financial Wellness — Programme Proposal",
     downloadLabel: "Download Corporate Programme Proposal",
-    pdfPath: "/downloads/finance-corporate.pdf",
+    pdfPath: "/downloads/overviews/finance-corporate.pdf",
     formUrl:
       process.env.NEXT_PUBLIC_CORPORATE_FORM_URL ||
       "https://forms.gle/gTrhfkwr7p7H1Kza9",
@@ -93,10 +93,10 @@ export const BROCHURES: Record<BrochureKey, BrochureConfig> = {
     key: "finance-individual",
     title: "Individual & Family Financial Mentoring — Programme Overview",
     downloadLabel: "Download Individual Mentoring Overview",
-    pdfPath: "/downloads/Individual_Financial_Literacy_Programme.pdf",
+    pdfPath: "/downloads/overviews/finance-individual.pdf",
     formUrl:
       process.env.NEXT_PUBLIC_INDIVIDUAL_FORM_URL ||
-      "https://forms.gle/GKQUyGusYSZwLP3XA",
+      "https://forms.gle/eS5pRBLXrrwTF1np7",
     category: "Finance · Individual",
     pageRoute: "/individual-learning",
   },

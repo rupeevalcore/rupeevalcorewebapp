@@ -1,9 +1,7 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useRef } from "react";
 import {
-  Briefcase,
-  GraduationCap,
   UploadCloud,
   FileText,
   X,
@@ -11,13 +9,11 @@ import {
   AlertCircle,
   Loader2,
   ShieldCheck,
-  HeartHandshake,
   ArrowRight,
   Mail,
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { SectionContainer } from "@/components/ui/SectionContainer";
-import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import { EMAIL, WHATSAPP_URL } from "@/lib/utils";
 
 const OPEN_ROLES = [
@@ -31,7 +27,7 @@ const OPEN_ROLES = [
     keyResponsibilities: [
       "Facilitate active learning modules: budgeting, salary slips, taxes, and debt-trap prevention.",
       "Engage cohorts with hands-on simulations, cash-flow drills, and safe Q&A sessions.",
-      "Strictly adhere to RupeeValcore's non-advisory charter (zero product selling, zero stock tips).",
+      "Teach general concepts only: no product sales, commissions, trading calls, specific investment recommendations, personal plans or return promises.",
       "Collect and report cohort feedback to continually enhance pedagogical outcomes.",
     ],
     idealProfile: [
@@ -63,8 +59,8 @@ const OPEN_ROLES = [
   },
 ];
 
-const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024;
-const ALLOWED_EXTENSIONS = ["pdf", "doc", "docx"];
+const MAX_FILE_SIZE_BYTES = 4 * 1024 * 1024;
+const ALLOWED_EXTENSIONS = ["pdf"];
 
 export default function CareersPage() {
   const [formData, setFormData] = useState({
@@ -81,6 +77,7 @@ export default function CareersPage() {
 
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
+  const [consent,setConsent]=useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -101,13 +98,13 @@ export default function CareersPage() {
     const ext = file.name.split(".").pop()?.toLowerCase() || "";
 
     if (!ALLOWED_EXTENSIONS.includes(ext)) {
-      setFileError("Please upload your resume in PDF, DOC, or DOCX format.");
+      setFileError("Please upload your resume in PDF format.");
       setSelectedFile(null);
       return;
     }
 
     if (file.size > MAX_FILE_SIZE_BYTES) {
-      setFileError("File size exceeds 10 MB. Please upload a smaller document.");
+      setFileError("File size exceeds 4 MB. Please upload a smaller document.");
       setSelectedFile(null);
       return;
     }
@@ -135,10 +132,11 @@ export default function CareersPage() {
     setErrorMessage(null);
 
     if (!selectedFile) {
-      setFileError("Please upload your resume in PDF, DOC, or DOCX format.");
+      setFileError("Please upload your resume in PDF format.");
       return;
     }
 
+    if(!consent){setErrorMessage("Please consent to recruitment processing.");return;}
     setIsSubmitting(true);
 
     try {
@@ -153,6 +151,7 @@ export default function CareersPage() {
       payload.append("introduction", formData.introduction);
       payload.append("website_url", formData.website_url);
       payload.append("resume", selectedFile);
+      payload.append("consent", String(consent));
 
       const response = await fetch("/api/careers", {
         method: "POST",
@@ -175,132 +174,28 @@ export default function CareersPage() {
   };
 
   return (
-    <div className="pt-24 pb-24">
+    <div className="p4-page p4-careers">
+      <div className="p4-shell p4-intro">
+        <p className="p4-eyebrow">Careers / RupeeValcore</p>
+        <h1>Help us teach a life skill.</h1>
+        <p>Join a team that makes financial education practical, approachable and unbiased. We welcome educators who care about students, workplaces and communities.</p>
+      </div>
       <SectionContainer className="max-w-[1240px] px-6 sm:px-8 lg:px-12">
-        <div className="mb-6">
-          <Breadcrumbs
-            items={[
-              { name: "Home", href: "/" },
-              { name: "Careers", href: "/careers" },
-            ]}
-          />
+        <div className="p4-block p4-career-roles">
+          <p className="p4-eyebrow">Open roles</p>
+          <h2>Find a role that fits.</h2>
+          {OPEN_ROLES.map(role => (
+            <details key={role.id} className="p4-career-role">
+              <summary><div><strong>{role.title}</strong><small>{role.commitment} · {role.badge}</small></div><span>+</span></summary>
+              <p>{role.summary}</p>
+              <div className="p4-career-details"><div><b>Responsibilities</b><ul>{role.keyResponsibilities.map(item=><li key={item}>{item}</li>)}</ul></div><div><b>Ideal profile</b><ul>{role.idealProfile.map(item=><li key={item}>{item}</li>)}</ul></div></div>
+              <a href="#apply" className="p4-button" onClick={()=>setFormData(prev=>({...prev,role:role.title}))}>Apply for this role <ArrowRight size={17}/></a>
+            </details>
+          ))}
         </div>
-
-        <div className="max-w-3xl mb-16 text-left">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-accent/25 bg-accent/5 text-accent text-xs font-heading font-semibold uppercase tracking-wider mb-5">
-            <Briefcase className="w-3.5 h-3.5 text-accent" />
-            <span>JOIN OUR MISSION &bull; TEACHING HOW MONEY WORKS</span>
-          </div>
-
-          <h1 className="font-heading font-black text-3xl sm:text-5xl md:text-6xl text-foreground tracking-tight leading-[1.1] mb-6">
-            Careers at{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-[#E5B558] to-accent">
-              RupeeValcore
-            </span>
-          </h1>
-
-          <p className="text-base sm:text-lg md:text-xl text-muted-foreground font-medium leading-relaxed mb-8">
-            We are building real-life financial capability for school students, college placement cohorts, and workplace teams across India. If you believe financial literacy should be practical, jargon-free, and 100% unbiased &mdash; we would love to work with you.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-6 text-xs sm:text-sm font-semibold text-muted-foreground pt-4 border-t border-border/40">
-            <div className="flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-500" />
-              <span>100% Non-Advisory Education</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <GraduationCap className="w-4 h-4 text-accent" />
-              <span>NISM Series-XII Aligned</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <HeartHandshake className="w-4 h-4 text-sapphire-500" />
-              <span>Direct Youth &amp; Community Impact</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Open Roles Section */}
-        <div className="mb-20">
-          <div className="max-w-3xl mb-8 text-left">
-            <h2 className="font-heading font-black text-2xl sm:text-3xl text-foreground mb-2">
-              Current Open Roles
-            </h2>
-            <p className="text-sm text-muted-foreground">
-              Select a position below or fill out the application form directly.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {OPEN_ROLES.map((role) => (
-              <div
-                key={role.id}
-                className="p-6 sm:p-8 rounded-3xl border border-border/80 bg-card flex flex-col justify-between text-left shadow-sm hover:border-accent/40 transition-all"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3 mb-3">
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-accent px-2.5 py-1 rounded bg-accent/10">
-                      {role.commitment}
-                    </span>
-                    <span className="text-xs text-muted-foreground font-medium">
-                      {role.badge}
-                    </span>
-                  </div>
-
-                  <h3 className="font-heading font-black text-xl sm:text-2xl text-foreground mb-3">
-                    {role.title}
-                  </h3>
-
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6 font-medium">
-                    {role.summary}
-                  </p>
-
-                  <div className="space-y-4 mb-6 pt-4 border-t border-border/50">
-                    <div>
-                      <div className="text-xs font-bold uppercase tracking-wider text-foreground mb-2">
-                        Key Responsibilities:
-                      </div>
-                      <ul className="space-y-1.5">
-                        {role.keyResponsibilities.map((item, idx) => (
-                          <li key={idx} className="flex items-start gap-2 text-xs text-muted-foreground">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-accent shrink-0 mt-0.5" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div>
-                      <div className="text-xs font-bold uppercase tracking-wider text-foreground mb-2">
-                        Ideal Profile:
-                      </div>
-                      <ul className="space-y-1.5">
-                        {role.idealProfile.map((item, idx) => (
-                          <li key={idx} className="flex items-start gap-2 text-xs text-muted-foreground">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <a
-                  href="#apply"
-                  onClick={() => setFormData((prev) => ({ ...prev, role: role.title }))}
-                  className="w-full py-3 rounded-xl border border-border bg-muted/40 hover:bg-card text-xs sm:text-sm font-bold text-foreground text-center transition-colors flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <span>Apply for this Role</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-accent" />
-                </a>
-              </div>
-            ))}
-          </div>
-        </div>
-
         {/* Application Form Section */}
         <div id="apply" className="scroll-mt-28 mb-20 max-w-3xl mx-auto text-left">
-          <div className="rounded-3xl border border-accent/30 bg-card p-6 sm:p-10 shadow-xl relative overflow-hidden">
+          <div className="p4-career-form border border-border bg-card p-6 sm:p-10 relative overflow-hidden">
             <div className="mb-8 border-b border-border/60 pb-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono font-bold uppercase tracking-wider bg-accent/10 text-accent mb-3">
                 Online Application
@@ -309,7 +204,7 @@ export default function CareersPage() {
                 Apply for a Role
               </h2>
               <p className="text-sm text-muted-foreground">
-                Complete the fields below and attach your resume. Your application is securely transmitted directly to our recruitment inbox without permanent cloud storage.
+                Complete the fields below and attach your resume. Your application will be sent to our recruitment inbox; please include only information relevant to the role.
               </p>
             </div>
 
@@ -500,19 +395,19 @@ export default function CareersPage() {
                   />
                 </div>
 
-                {/* Resume Upload Box (PDF, DOC, DOCX, Max 10 MB) */}
+                {/* Resume Upload Box (PDF, DOC, DOCX, Max 4 MB) */}
                 <div className="pt-2">
                   <div className="flex items-center justify-between mb-2">
                     <label htmlFor="resume" className="text-xs font-bold uppercase tracking-wider text-foreground">
                       Resume Required <span className="text-rose-500">*</span>
                     </label>
                     <span className="text-[11px] font-mono text-muted-foreground">
-                      PDF, DOC or DOCX (Max 10 MB)
+                      PDF (Max 4 MB)
                     </span>
                   </div>
 
                   <p className="text-xs text-muted-foreground mb-3">
-                    Please upload your latest resume in PDF, DOC or DOCX format.
+                    Please upload your latest resume in PDF format.
                   </p>
 
                   <input
@@ -520,7 +415,7 @@ export default function CareersPage() {
                     type="file"
                     id="resume"
                     name="resume"
-                    accept=".pdf,.doc,.docx"
+                    accept=".pdf,application/pdf"
                     onChange={handleFileChange}
                     className="hidden"
                   />
@@ -537,7 +432,7 @@ export default function CareersPage() {
                         Click to upload resume or drag &amp; drop
                       </div>
                       <div className="text-xs text-muted-foreground">
-                        Supported formats: PDF, DOC, DOCX up to 10 MB
+                        Supported formats: PDF up to 4 MB
                       </div>
                     </div>
                   ) : (
@@ -583,6 +478,7 @@ export default function CareersPage() {
                 )}
 
                 <div className="pt-4 border-t border-border/60">
+                  <label className="flex items-start gap-3 text-sm mb-4"><input type="checkbox" required checked={consent} onChange={e=>setConsent(e.target.checked)} className="mt-1 h-5 w-5 accent-[var(--p4-quiet)]"/><span>I agree that RupeeValcore may use my application and attached resume to assess my candidacy and contact me. Read the <a href="/privacy" className="underline" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span></label>
                   <button
                     type="submit"
                     disabled={isSubmitting}
@@ -601,7 +497,7 @@ export default function CareersPage() {
                     )}
                   </button>
                   <p className="text-[11px] text-muted-foreground text-center mt-3 font-medium">
-                    Your resume is transmitted strictly via email attachment with no permanent cloud file storage.
+                    Your PDF is sent to the recruitment inbox for hiring review. Do not include sensitive information unrelated to the role.
                   </p>
                 </div>
               </form>

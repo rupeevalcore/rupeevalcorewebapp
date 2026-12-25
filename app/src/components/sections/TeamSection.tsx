@@ -66,14 +66,14 @@ export default function TeamSection() {
             className="flex flex-col lg:pt-8"
           >
             <div className="mb-12">
-              <h2 className="font-heading font-bold text-sm tracking-widest uppercase text-accent mb-6">A Message from the Founder</h2>
+              <h2 className="font-heading font-bold text-sm tracking-widest uppercase text-accent mb-6">Our Founding Purpose</h2>
               
               <div className="border-l-4 border-accent pl-8 py-2 mb-10 relative">
                 {/* Decorative quote mark */}
                 <div className="absolute -top-6 -left-4 text-7xl font-serif text-accent/20 pointer-events-none leading-none">&ldquo;</div>
                 
                 <p className="text-foreground text-xl md:text-2xl leading-relaxed font-serif text-balance">
-                  &ldquo;Shanthi founded RupeeValcore with the objective of improving financial awareness among individuals who have not been exposed to basic money concepts.&rdquo;
+                  Shanthi founded RupeeValcore with the objective of improving financial awareness among individuals who have not been exposed to basic money concepts.
                 </p>
               </div>
             </div>
@@ -103,7 +103,7 @@ export default function TeamSection() {
           <div className="flex flex-col items-center justify-center mb-12 text-center">
             <h3 className="font-heading font-black text-3xl text-foreground tracking-tight mb-4">Leadership Team</h3>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Our core facilitation and operational team ensures every programme is delivered with absolute clarity and institutional standard.
+              Our core team coordinates and delivers financial education programmes.
             </p>
           </div>
           

@@ -14,8 +14,8 @@ const capabilityPillars = [
   },
   {
     icon: Award,
-    title: "NISM Series-XII Certified",
-    description: "Founder-led workshops delivered by NISM Series-XII certified educator with structured pedagogy.",
+    title: "NISM Series XII: Securities Markets Foundation",
+    description: "Workshops led by an educator with the NISM Series XII Securities Markets Foundation credential. This is not SEBI adviser registration.",
   },
   {
     icon: ShieldCheck,
@@ -100,7 +100,7 @@ export default function TrustSection() {
             <div className="pt-2">
               <div className="inline-flex items-center gap-2.5 text-xs font-mono font-medium text-accent border border-accent/30 rounded-lg px-3.5 py-2 bg-accent/5">
                 <CheckCircle2 className="w-4 h-4 text-accent shrink-0" />
-                <span>Government MSME Registered • NISM Certified Faculty</span>
+                <span>MSME registered • Trainer holds NISM Series XII foundation credential</span>
               </div>
             </div>
           </div>

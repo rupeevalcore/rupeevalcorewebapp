@@ -89,7 +89,7 @@ export default function HeroSection() {
               </div>
               <div className="flex items-center gap-2">
                 <GraduationCap className="w-4 h-4 text-accent shrink-0" />
-                <span>NISM Series-XII Certified.</span>
+                <span>NISM Series XII: Securities Markets Foundation.</span>
               </div>
               <div className="flex items-center gap-2">
                 <Users className="w-4 h-4 text-sapphire-500 shrink-0" />

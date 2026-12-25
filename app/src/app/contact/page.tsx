@@ -1,0 +1,5 @@
+import type { Metadata } from "next";
+import PremiumEnquiry from "@/components/lead/PremiumEnquiry";
+import { Eyebrow } from "@/components/v4/Shared";
+export const metadata:Metadata={title:"Contact RupeeValcore | Request a Programme",description:"Request financial literacy or AI education workshop information.",alternates:{canonical:"https://www.rupeevalcore.in/contact"}};
+export default function Page(){return <div className="p4-page"><section className="p4-shell p4-block p4-contact" id="enquiry"><div><Eyebrow>Get in touch</Eyebrow><h1>Let&apos;s plan your next learning experience.</h1><p>Tell us who the session is for and what you&apos;d like to cover. We&apos;ll discuss an appropriate programme.</p><div className="p4-contact-info"><span>Email</span><a href="mailto:contactrupeevalcore@gmail.com">contactrupeevalcore@gmail.com</a><span>Phone</span><a href="tel:+918248589694">+91 82485 89694</a><span>Location</span><b>Chennai · Online & in person</b></div></div><PremiumEnquiry compact/></section></div>}

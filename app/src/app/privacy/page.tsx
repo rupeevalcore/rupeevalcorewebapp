@@ -1,37 +1,11 @@
-import PageHero from "@/components/layout/PageHero";
 import type { Metadata } from "next";
-
-export const metadata: Metadata = {
-  title: "Privacy Policy | RupeeValcore",
-  description: "Privacy Policy for RupeeValcore",
-  robots: {
-    index: false,
-    follow: false,
-  },
-  alternates: { canonical: "https://www.rupeevalcore.in/privacy" },
-};
-
-export default function PrivacyPolicyPage() {
-  return (
-    <>
-      <PageHero 
-        title="Privacy Policy" 
-        description="Last updated: July 2026"
-        themeColor="emerald"
-      />
-      <div className="container-rv py-16 max-w-4xl prose prose-invert">
-        <h2>1. Information We Collect</h2>
-        <p>We only collect information necessary to process your inquiries and provide financial literacy programs. This may include your name, contact information, and institutional details.</p>
-        
-        <h2>2. How We Use Your Information</h2>
-        <p>Your information is solely used for communication regarding our workshops and educational programs. We do not sell or share your data with third-party marketers.</p>
-        
-        <h2>3. Data Protection</h2>
-        <p>We implement standard security measures to protect your information. Forms are securely processed through Google Workspace.</p>
-
-        <h2>4. Contact Us</h2>
-        <p>If you have any questions about this Privacy Policy, please contact us via the details provided in the footer.</p>
-      </div>
-    </>
-  );
-}
+import Link from "next/link";
+import { PageIntro } from "@/components/v4/Shared";
+export const metadata: Metadata={title:"Privacy Policy | RupeeValcore",description:"How RupeeValcore handles programme enquiries and recruitment applications.",robots:{index:false,follow:false},alternates:{canonical:"https://www.rupeevalcore.in/privacy"}};
+export default function PrivacyPolicyPage(){return <div className="p4-page"><PageIntro label="Legal · Updated 26 December 2026" title="Privacy policy." desc="We use the information you provide to respond to your education enquiries and recruitment applications."/><section className="p4-shell p4-block p44-legal">
+ <article><h2>1. Information we collect</h2><p>Programme enquiry information may include your name, contact information, institution or organisation, and optional programme requirements. Recruitment applications may include your contact details, experience, qualifications and resume. Please do not submit account credentials, bank or portfolio details, government identity numbers or unrelated sensitive information.</p></article>
+ <article><h2>2. How we use it</h2><p>We use enquiry details to discuss and arrange educational programmes, and recruitment details to assess applications and communicate with candidates. RupeeValcore does not sell personal information to financial product marketers.</p></article>
+ <article><h2>3. Processing and storage</h2><p>Enquiries may be processed through Google Workspace. Recruitment applications may be forwarded to our recruitment email inbox using email delivery providers. Hosting and optional analytics services may process technical information, such as browser or device details. We do not use your enquiry details to recommend investments or sell financial products.</p></article>
+ <article><h2>4. Learner privacy</h2><p>Institutional programmes should normally be arranged by an authorised adult or institutional representative. Do not enter identifiable information about children, student records or private financial information in the enquiry form.</p></article>
+ <article><h2>5. Questions and requests</h2><p>Contact us at <a href="mailto:contactrupeevalcore@gmail.com">contactrupeevalcore@gmail.com</a> to discuss access, correction or removal of your information, subject to applicable requirements. You can also use our <Link href="/contact">Contact page</Link>.</p></article>
+ </section></div>}

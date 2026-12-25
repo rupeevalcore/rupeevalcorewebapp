@@ -1,38 +1,5 @@
 import { Star, Quote } from "lucide-react";
 
-const allTestimonials = [
-  {
-    text: "The financial literacy workshop completely changed my perspective on managing my income. The sessions were practical and incredibly easy to understand.",
-    author: "Rajesh K.",
-    role: "IT Professional, Chennai",
-    context: "individual",
-  },
-  {
-    text: "Our students benefited immensely from the tailored program. They now understand basic banking and stock market concepts that aren't taught in the standard curriculum.",
-    author: "Priya S.",
-    role: "School Principal",
-    context: "schools",
-  },
-  {
-    text: "The one-on-one sessions helped me demystify mutual funds and tax planning. Highly recommend RupeeValcore for their unbiased, education-first approach.",
-    author: "Arun M.",
-    role: "Individual Learner",
-    context: "individual",
-  },
-  {
-    text: "A fantastic initiative for corporate wellness. Our employees feel much more confident about their financial decisions after the group workshops.",
-    author: "Deepika R.",
-    role: "HR Director",
-    context: "corporate",
-  },
-  {
-    text: "The placement readiness module gave our final year students a massive advantage. They now understand how to handle their first salary.",
-    author: "Dr. Venkat Raman",
-    role: "College Placement Officer",
-    context: "colleges",
-  }
-];
-
 export type Testimonial = {
   text: string;
   author: string;
@@ -82,10 +49,8 @@ function TestimonialCard({ t }: { t: Testimonial }) {
   );
 }
 
-export default function TestimonialsSection({ context = "all", testimonials: customTestimonials }: TestimonialsSectionProps) {
-  const testimonials = customTestimonials ? customTestimonials : (context === "all"
-    ? allTestimonials
-    : allTestimonials.filter(t => t.context === context));
+export default function TestimonialsSection({ testimonials: customTestimonials }: TestimonialsSectionProps) {
+  const testimonials = customTestimonials ?? [];
 
   if (testimonials.length === 0) return null;
 

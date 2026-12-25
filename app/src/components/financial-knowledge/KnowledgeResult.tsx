@@ -237,15 +237,15 @@ export default function KnowledgeResult({
           {score <= 4
             ? "First Salary & Financial Foundations"
             : score <= 7
-            ? "Core Financial Planning & Risk Protection"
-            : "Advanced Asset Allocation & Compounding Principles"}
+            ? "Money Foundations & Risk Awareness"
+            : "Investment Concepts & Compounding"}
         </h3>
         <p className="text-sm text-muted-foreground max-w-xl mx-auto mb-6 leading-relaxed">
           {score <= 4
             ? "Based on your current financial knowledge level, the First Salary & Financial Foundations module may be a suitable place to begin building budgeting discipline and cash flow awareness."
             : score <= 7
-            ? "Based on your current financial knowledge level, the Core Financial Planning & Risk Protection module may be a suitable place to strengthen term insurance, emergency funds, and mutual fund basics."
-            : "Based on your current financial knowledge level, the Advanced Asset Allocation & Compounding Principles module may be a suitable place to master index investing frameworks and long-term tax efficiency."}
+            ? "Based on your current financial knowledge level, the Money Foundations & Risk Awareness module may help you explore insurance concepts, emergency reserves and mutual fund fundamentals."
+            : "Based on your current financial knowledge level, the Investment Concepts & Compounding module may help you explore diversification, compounding and basic tax concepts using hypothetical examples."}
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -267,7 +267,7 @@ export default function KnowledgeResult({
         </div>
 
         <p className="text-[11px] text-muted-foreground mt-4">
-          Strictly educational orientation. RupeeValcore does not provide personalized investment advice or product recommendations.
+          These are suggested topics to study based only on quiz answers, not financial suitability or investment recommendations. No products sold.
         </p>
       </div>
 

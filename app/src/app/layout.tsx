@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Inter, IBM_Plex_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import Script from "next/script";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "sonner";
@@ -9,25 +9,19 @@ import PageProgress from "@/components/layout/PageProgress";
 import WhatsAppFAB from "@/components/layout/WhatsAppFAB";
 import GlobalBackground from "@/components/layout/GlobalBackground";
 import LeadCaptureRoot from "@/components/lead/LeadCaptureRoot";
-import { Phone, Mail } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
-import { PHONE_NUMBER, WHATSAPP_URL } from "@/lib/utils";
+import { ArrowUpRight } from "lucide-react";
+import { WHATSAPP_URL } from "@/lib/utils";
 import "./globals.css";
 
-const inter = Inter({
+const inter = localFont({
+  src: [{ path: "./fonts/dm-sans-regular.woff", weight: "400", style: "normal" }, { path: "./fonts/dm-sans-bold.woff", weight: "700", style: "normal" }],
   variable: "--font-inter",
-  subsets: ["latin"],
   display: "swap",
-  adjustFontFallback: true,
 });
+const editorial = localFont({ src: "./fonts/playfair-regular.woff", variable: "--font-editorial", weight: "400", display: "swap" });
 
-const ibmPlexSans = IBM_Plex_Sans({
-  weight: ["500", "600", "700"],
-  variable: "--font-ibm-plex-sans",
-  subsets: ["latin"],
-  display: "swap",
-  adjustFontFallback: true,
-});
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f7f6f1" }, { media: "(prefers-color-scheme: dark)", color: "#0c151f" }] };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.rupeevalcore.in"),
@@ -73,7 +67,7 @@ export default function RootLayout({
 
   return (
     <html lang="en-IN" suppressHydrationWarning>
-      <body className={`${inter.variable} ${ibmPlexSans.variable} antialiased font-sans bg-background text-foreground selection:bg-accent/30 selection:text-foreground page-transition`}>
+      <body className={`${inter.variable} ${editorial.variable} antialiased font-sans bg-background text-foreground selection:bg-accent/30 selection:text-foreground`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -81,7 +75,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <GlobalBackground />
-          <a href="#main-content" className="skip-link relative z-50">
+          <a href="#main-content" className="skip-link">
             Skip to content
           </a>
           <div className="relative z-50">
@@ -92,23 +86,7 @@ export default function RootLayout({
             {children}
           </main>
 
-          {/* Mobile Sticky CTA */}
-          <div className="fixed bottom-0 left-0 right-0 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] bg-background/95 backdrop-blur-lg border-t border-border/50 z-50 md:hidden animate-in slide-in-from-bottom-full shadow-[0_-10px_40px_rgba(0,0,0,0.1)]">
-            <div className="flex items-center gap-2 max-w-md mx-auto">
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-analytics-event="whatsapp_click" className="flex-1 py-3 px-1 flex flex-col items-center justify-center gap-1 rounded-xl bg-[#25D366] text-white font-heading font-bold hover:bg-[#20b858] transition-colors text-sm leading-none min-h-[48px]">
-                <FaWhatsapp size={18} />
-                <span>WhatsApp</span>
-              </a>
-              <a href={`tel:${PHONE_NUMBER}`} data-analytics-event="phone_tap" className="flex-1 py-3 px-1 flex flex-col items-center justify-center gap-1 rounded-xl bg-accent text-accent-foreground font-heading font-bold hover:bg-accent/90 transition-colors text-sm leading-none min-h-[48px]">
-                <Phone size={18} />
-                <span>Call</span>
-              </a>
-              <a href={`mailto:contactrupeevalcore@gmail.com`} className="flex-1 py-3 px-1 flex flex-col items-center justify-center gap-1 rounded-xl bg-muted text-foreground font-heading font-bold hover:bg-muted/80 transition-colors text-sm leading-none min-h-[48px]">
-                <Mail size={18} />
-                <span>Email</span>
-              </a>
-            </div>
-          </div>
+          <div className="p4-mobile-bottom"><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp RupeeValcore"><FaWhatsapp size={19}/> WhatsApp</a><button type="button" data-program-selector="true">Request proposal <ArrowUpRight size={17} aria-hidden="true"/></button></div>
 
           <Footer />
           <WhatsAppFAB />
@@ -209,7 +187,7 @@ export default function RootLayout({
                                         {
                                                   "@type": "Course",
                                                   "name": "Financial Literacy Programs for School Students",
-                                                  "description": "Foundational money management, savings habits, and economic awareness workshops for students from Grades 6 to 12.",
+                                                  "description": "Foundational money management, savings habits, and economic awareness workshops for students from Grades 3 to 12.",
                                                   "provider": {
                                                             "@id": "https://www.rupeevalcore.in/#organization"
                                                   },
@@ -217,8 +195,8 @@ export default function RootLayout({
                                         },
                                         {
                                                   "@type": "Course",
-                                                  "name": "Personal Finance Education & Mentoring",
-                                                  "description": "One-to-one and couple financial education sessions covering cash flow budgeting, risk protection, and growth asset principles without product selling.",
+                                                  "name": "Personal Finance Education",
+                                                  "description": "One-to-one and couple financial education sessions covering cash flow budgeting, risk protection, and investment fundamentals without sales, commissions or investment advice.",
                                                   "provider": {
                                                             "@id": "https://www.rupeevalcore.in/#organization"
                                                   },

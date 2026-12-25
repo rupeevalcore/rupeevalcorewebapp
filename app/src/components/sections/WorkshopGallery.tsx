@@ -17,7 +17,7 @@ const images = [
 ];
 
 const stats = [
-  { label: "500+ Students Engaged", icon: Users },
+  { label: "Institutional Workshop Participants", icon: Users },
   { label: "Interactive Learning Sessions", icon: Presentation },
   { label: "Financial Literacy Workshops", icon: Lightbulb },
   { label: "Live Q&A Discussions", icon: MessageSquare },

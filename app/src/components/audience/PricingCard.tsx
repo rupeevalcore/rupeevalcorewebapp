@@ -60,6 +60,7 @@ export default function PricingCard({
         
         <a 
           href={buttonLink}
+          data-program-selector="true"
           target="_blank"
           rel="noopener noreferrer"
           data-analytics-event={analyticsEvent}

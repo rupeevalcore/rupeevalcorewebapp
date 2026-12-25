@@ -1,48 +1,6 @@
-import PageHero from "@/components/layout/PageHero";
-import CurriculumSection from "@/components/sections/CurriculumSection";
-import CTASection from "@/components/sections/CTASection";
 import type { Metadata } from "next";
-
-export const metadata: Metadata = {
-  title: "Financial Literacy Program | RupeeValcore",
-  description: "Core financial literacy curriculum and workshop overview.",
-  robots: {
-    index: false,
-    follow: false,
-  },
-  alternates: { canonical: "https://www.rupeevalcore.in/financial-literacy" },
-};
-
-export default function FinancialLiteracyPage() {
-  return (
-    <>
-      <PageHero 
-        badge="Flagship Program"
-        title="Financial Literacy Program" 
-        description="Our core curriculum designed to build a strong foundation in personal finance, investment, and money management."
-      />
-      
-      <section className="section-padding bg-background/50">
-        <div className="container-rv max-w-4xl">
-          <div className="prose prose-invert prose-lg max-w-none">
-            <h2 className="font-heading font-bold text-3xl mb-6">Why Financial Literacy Matters</h2>
-            <p className="text-muted-foreground mb-8">
-              In today&apos;s complex economic landscape, understanding money is no longer optional—it&apos;s a critical life skill. Our program breaks down complex financial jargon into practical, actionable steps that anyone can follow. We cover everything from basic budgeting to advanced tax planning, ensuring you have the knowledge to make informed decisions.
-            </p>
-            
-            <h3 className="font-heading font-bold text-2xl mb-4 text-accent">Program Highlights</h3>
-            <ul className="list-disc pl-6 space-y-3 text-muted-foreground mb-12 marker:text-accent">
-              <li>No prior financial knowledge required</li>
-              <li>Unbiased education with zero product selling</li>
-              <li>Interactive modules with real-world case studies</li>
-              <li>Practical templates for budgeting and tracking</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <CurriculumSection />
-      <CTASection />
-    </>
-  );
-}
+import Link from "next/link";
+import {PageIntro, Eyebrow, BottomCTA} from "@/components/v4/Shared";
+export const metadata:Metadata={title:"Financial Literacy Curriculum | RupeeValcore",description:"Core financial literacy curriculum and workshop overview.",robots:{index:false,follow:false},alternates:{canonical:"https://www.rupeevalcore.in/financial-literacy"}};
+const topics=[["Money & budgeting","Needs and wants, income, spending, savings and budgeting exercises."],["Banking & digital money","Bank accounts, UPI, digital payments and fraud awareness."],["Credit & debt","Borrowing, EMIs, credit scores and the cost of debt."],["Risk & protection","Insurance concepts and recognising financial risks."],["Investing foundations","Risk and return, diversification, mutual funds and market basics."],["Future planning","Goals, tax awareness and retirement concepts."]];
+export default function Page(){return <div className="p4-page"><PageIntro label="Curriculum" title="The foundations of financial understanding." desc="These are the core areas that inform our programmes. Topic depth and delivery are adapted to the learner."/><section className="p4-shell p4-block"><div className="p4-outcomes">{topics.map(([t,d],i)=><details key={t} open={i===0}><summary><span>0{i+1}</span><strong>{t}</strong><span className="p4-plus">+</span></summary><p>{d}</p></details>)}</div><div className="p4-block"><Eyebrow>Next steps</Eyebrow><Link className="p4-button" href="/programmes">Explore audience programmes →</Link></div></section><BottomCTA/></div>}
