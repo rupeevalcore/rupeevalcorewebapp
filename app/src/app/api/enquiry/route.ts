@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createHmac } from "node:crypto";
-import { assertRequest, readLimited, makeLimiter, InputError, validEmail } from "@/lib/request-safety";
+import { assertRequest, readLimited, readResponseJson, makeLimiter, InputError, validEmail } from "@/lib/request-safety";
 
 export const runtime = "nodejs";
 const MAX_BODY_BYTES = 12000;
@@ -56,8 +56,8 @@ export async function POST(request: Request) {
         result=await fetch(redirect,{method:"GET",signal,redirect:"error",cache:"no-store"});
       }
       if(!result.ok) return fail("Could not save your enquiry. Please retry.",502);
-      const response=await result.json();
-      if(response.success!==true || response.reference!==reference) return fail("Could not confirm your enquiry was saved. Please retry.",502);
+      const response=await readResponseJson(result,16384);
+      if(!response || typeof response!=="object" || !("success" in response) || !("reference" in response) || response.success!==true || response.reference!==reference) return fail("Could not confirm your enquiry was saved. Please retry.",502);
     } catch {return fail("Could not confirm your enquiry was saved. Please retry.",502);}
     return NextResponse.json({success:true,reference});
   } catch(error) {if(error instanceof InputError)return fail(error.message,error.status);return fail("Could not process your enquiry. Please try again.",400);}

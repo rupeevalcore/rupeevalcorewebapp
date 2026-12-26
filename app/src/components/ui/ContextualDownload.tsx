@@ -1,5 +1,6 @@
 "use client";
 
+import { serializeJsonLd } from "@/lib/json-ld";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
 import { type BrochureKey, BROCHURES } from "@/lib/brochures";
@@ -27,7 +28,7 @@ export function ContextualDownload({ title, file, brochureKey, audience, classNa
   return (
     <div className={cn("flex flex-col", className)}>
       <script type="application/ld+json">
-        {JSON.stringify({
+        {serializeJsonLd({
           "@context": "https://schema.org",
           "@type": "DataDownload",
           "name": title,

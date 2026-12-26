@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { makeLimiter } from "../src/lib/request-safety.ts";
+import { makeLimiter, assertRequest, readLimited, readResponseJson, escapeHtml, validEmail, InputError } from "../src/lib/request-safety.ts";
 import { hasAcceptedPdfSignature } from "../src/lib/resume-safety.ts";
+import { serializeJsonLd } from "../src/lib/json-ld.ts";
 
 const request = (headers={}) => new Request("https://example.test/api", {headers});
 test("per-IP limit, separate visitors, and shared cap inside one instance", () => {
@@ -55,4 +56,38 @@ test("screening rejects visible disallowed PDF name objects including encoded fo
 });
 test("normal link name remains allowed; this does not establish PDF safety",()=>{
   assert.equal(hasAcceptedPdfSignature(pdf("<< /Type /Catalog /URI /Example >>"),"pdf"),true);
+});
+
+
+test("public POST APIs reject foreign browser origin or unexpected MIME type",()=>{
+ const make=(headers)=>new Request("https://www.rupeevalcore.in/api/enquiry",{method:"POST",headers,body:"{}"});
+ for(const h of [
+   {"origin":"https://example.invalid","content-type":"application/json"},
+   {"origin":"null","content-type":"application/json"},
+   {"sec-fetch-site":"cross-site","origin":"https://www.rupeevalcore.in","content-type":"application/json"}
+ ])assert.throws(()=>assertRequest(make(h),"application/json"), e=>e instanceof InputError&&e.status===403);
+ assert.throws(()=>assertRequest(make({"content-type":"text/plain"}),"application/json"),e=>e.status===415);
+ assert.doesNotThrow(()=>assertRequest(make({"content-type":"application/json; charset=utf-8","origin":"https://www.rupeevalcore.in","sec-fetch-site":"same-origin"}),"application/json"));
+});
+test("body and upstream response readers reject oversize and malformed lengths",async()=>{
+ const req=new Request("http://localhost/api",{method:"POST",headers:{"Content-Length":"4"},body:"four"});
+ await assert.rejects(readLimited(req,3),e=>e.status===413);
+ await assert.rejects(readLimited(new Response("four"),3),e=>e.status===413);
+ await assert.rejects(readLimited(new Response("abc",{headers:{"Content-Length":"NaN"}}),3),e=>e.status===413);
+ const valid=new Response('{"success":true}');
+ assert.deepEqual(await readResponseJson(valid,32),{success:true});
+ await assert.rejects(readResponseJson(new Response("a".repeat(129)),128),e=>e.status===413);
+ await assert.rejects(readResponseJson(new Response("not json"),128),SyntaxError);
+});
+test("email validation permits normal addresses but rejects URI and header syntax",()=>{
+ for(const value of ["qa@example.invalid","qa+test@example.invalid","qa.user@sub.example.invalid","test_123@example.invalid"])assert.equal(validEmail(value),true,value);
+ for(const value of ["qa?subject=test@example.invalid","qa%0A@example.invalid","qa#body@example.invalid","qa@example.invalid?x=1","qa,other@example.invalid","qa@example.invalid\r\n","qa..user@example.invalid",".qa@example.invalid","qa.@example.invalid","x@-example.invalid","x@example-.invalid","x@example..invalid","x@invalid","a".repeat(65)+"@example.invalid"])assert.equal(validEmail(value),false,value);
+});
+test("HTML fragments and schema script text cannot close the surrounding element",()=>{
+ const input='</script><img src=x onerror="example"> & quotes';
+ const escaped=escapeHtml(input);
+ assert(!escaped.includes("<")&&!escaped.includes(">")&&!escaped.includes('"'));
+ const schema=serializeJsonLd({name:input+"\u2028\u2029"});
+ assert(!schema.includes("<")&&!schema.includes(">")&&!schema.includes("&")&&!schema.includes("\u2028")&&!schema.includes("\u2029"));
+ assert.deepEqual(JSON.parse(schema),{name:input+"\u2028\u2029"});
 });

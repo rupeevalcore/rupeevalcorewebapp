@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/lib/json-ld";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { ThemeProvider } from "next-themes";
@@ -95,7 +96,7 @@ export default function RootLayout({
         {/* Optional behavioural analytics are intentionally disabled. The site includes learning materials for minors and enquiry / recruitment forms. Reintroduce only after a consent, data-minimisation and audience-safety review. */}
 
         <script type="application/ld+json"
-          dangerouslySetInnerHTML={{__html: JSON.stringify({
+          dangerouslySetInnerHTML={{__html: serializeJsonLd({
                     "@context": "https://schema.org",
                     "@type": "EducationalOrganization",
                     "@id": "https://www.rupeevalcore.in/#organization",

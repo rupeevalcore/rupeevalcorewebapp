@@ -160,7 +160,7 @@ export default function CareersPage() {
 
       const result = await response.json();
 
-      if (!response.ok) {
+      if (!response.ok || result.success !== true) {
         throw new Error(result.error || "Unable to submit your application right now. Please try again.");
       }
 

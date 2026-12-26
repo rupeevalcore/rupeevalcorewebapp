@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/lib/json-ld";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
@@ -36,7 +37,7 @@ export default function Breadcrumbs({ items, className = "" }: BreadcrumbsProps)
       {/* JSON-LD */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
       />
 
       {/* Visible breadcrumb nav */}

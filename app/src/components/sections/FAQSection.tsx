@@ -1,5 +1,6 @@
 "use client";
 
+import { serializeJsonLd } from "@/lib/json-ld";
 import * as Accordion from "@radix-ui/react-accordion";
 import { ChevronDown } from "lucide-react";
 
@@ -75,7 +76,7 @@ export default function FAQSection({ context = "all", faqs: customFaqs }: FAQSec
     <section id="faq" className="section-padding bg-transparent/50 relative">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
       />
       <SectionContainer className="max-w-4xl">
         <div className="text-center mb-16">

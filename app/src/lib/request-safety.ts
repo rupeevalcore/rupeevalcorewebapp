@@ -42,7 +42,7 @@ export function assertRequest(request:Request, contentType:string) {
  const type=request.headers.get("content-type")?.toLowerCase()||"";
  if(type.split(";")[0].trim()!==contentType)throw new InputError(415,"Unsupported request content type.");
 }
-export async function readLimited(request:Request,max:number):Promise<Uint8Array<ArrayBuffer>>{
+export async function readLimited(request:Pick<Request,"headers"|"body">,max:number):Promise<Uint8Array<ArrayBuffer>>{
  const length=request.headers.get("content-length");
  if(length!==null&&(!/^\d+$/.test(length)||Number(length)>max))throw new InputError(413,"Request too large.");
  if(!request.body)throw new InputError(400,"Missing request body.");
@@ -56,4 +56,16 @@ export async function readLimited(request:Request,max:number):Promise<Uint8Array
 export function escapeHtml(value:string) {
  return value.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]||c));
 }
-export function validEmail(value:string){return value.length<=254&&/^[^\s@<>"'(),;:]+@[^\s@<>"'(),;:]+\.[^\s@<>"'(),;:]+$/.test(value);}
+// Deliberately conservative email subset for untrusted contact fields.
+// Prevent header/URI delimiters while allowing normal plus-addressed mailboxes.
+export function validEmail(value:string) {
+ if(value.length>254)return false;
+ const parts=value.split("@");if(parts.length!==2)return false;
+ const [local,domain]=parts;
+ if(!local||local.length>64||!/^[A-Za-z0-9_+.-]+$/.test(local)||local.startsWith(".")||local.endsWith(".")||local.includes(".."))return false;
+ const labels=domain.split(".");
+ return labels.length>=2&&labels[labels.length-1].length>=2&&labels.every(label=>/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(label));
+}
+export async function readResponseJson(response:Response,max=65536):Promise<unknown>{
+ return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(await readLimited(response,max)));
+}

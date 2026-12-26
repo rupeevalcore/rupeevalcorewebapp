@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
-import { assertRequest, readLimited, makeLimiter, InputError, escapeHtml, validEmail } from "@/lib/request-safety";
+import { assertRequest, readLimited, readResponseJson, makeLimiter, InputError, escapeHtml, validEmail } from "@/lib/request-safety";
 import { hasAcceptedPdfSignature } from "@/lib/resume-safety";
 const checkRateLimit=makeLimiter(5,60);
 const MAX_FILE_SIZE = 4 * 1024 * 1024;
@@ -30,15 +30,9 @@ export async function POST(request: Request) {
     assertRequest(request,"multipart/form-data");
     if(!checkRateLimit(request))return NextResponse.json({error:"Too many application attempts. Please try again later."},{status:429,headers:{"Retry-After":"600","Cache-Control":"no-store"}});
     const bytes=await readLimited(request,MAX_REQUEST_SIZE);
-    const formData=await new Response(bytes,{headers:{"Content-Type":request.headers.get("content-type")!}}).formData();
-    // Honeypot spam trap check
-    const honeypot = formData.get("website_url");
-    if (honeypot && typeof honeypot === "string" && honeypot.trim().length > 0) {
-      console.warn("[CAREERS] Honeypot triggered.");
-      // Return 200 to silent-drop bot submission without giving clues
-      return NextResponse.json({ success: true, message: "Application submitted successfully." });
-    }
-
+    let formData:FormData;
+    try {formData=await new Response(bytes,{headers:{"Content-Type":request.headers.get("content-type")!}}).formData();}
+    catch {throw new InputError(400,"Invalid application form. Please try again.");}
     const field=(key:string,max:number)=>{
       const entries=formData.getAll(key);
       if(entries.length>1)throw new InputError(400,"Duplicate application field.");
@@ -47,6 +41,10 @@ export async function POST(request: Request) {
       if(typeof value!=="string"||value.length>max||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value))throw new InputError(400,"Invalid application field.");
       return value.trim();
     };
+    // Require a single text honeypot; do not accept a malformed duplicate/file.
+    if(field("website_url",200)) {
+      return NextResponse.json({success:true,message:"Application submitted successfully."});
+    }
     const name=field("name",100),email=field("email",254).toLowerCase(),phone=field("phone",25),role=field("role",80),education=field("education",180),experience=field("experience",80),location=field("location",150),introduction=field("introduction",2000);
     if(field("consent",5)!=="true")throw new InputError(400,"Please consent to recruitment processing before submitting.");
     if(formData.getAll("resume").length!==1)throw new InputError(400,"Please select one resume.");
@@ -156,11 +154,11 @@ export async function POST(request: Request) {
           </tr>
           <tr>
             <td style="padding: 10px 0; color: #64748B; font-weight: 600; border-bottom: 1px solid #F1F5F9;">Email Address:</td>
-            <td style="padding: 10px 0; color: #0F172A; border-bottom: 1px solid #F1F5F9;"><a href="mailto:${escapeHtml(email)}" style="color: #0284C7; text-decoration: none; font-weight: 600;">${escapeHtml(email)}</a></td>
+            <td style="padding: 10px 0; color: #0F172A; border-bottom: 1px solid #F1F5F9;"><a href="mailto:${encodeURIComponent(email).replace(/%40/g,"@")}" style="color: #0284C7; text-decoration: none; font-weight: 600;">${escapeHtml(email)}</a></td>
           </tr>
           <tr>
             <td style="padding: 10px 0; color: #64748B; font-weight: 600; border-bottom: 1px solid #F1F5F9;">Phone / WhatsApp:</td>
-            <td style="padding: 10px 0; color: #0F172A; border-bottom: 1px solid #F1F5F9;"><a href="tel:${escapeHtml(phone)}" style="color: #0F172A; text-decoration: none; font-weight: 600;">${escapeHtml(phone)}</a></td>
+            <td style="padding: 10px 0; color: #0F172A; border-bottom: 1px solid #F1F5F9;"><a href="tel:${phone.trim().startsWith("+")?"+":""}${cleanedPhone}" style="color: #0F172A; text-decoration: none; font-weight: 600;">${escapeHtml(phone)}</a></td>
           </tr>
           <tr>
             <td style="padding: 10px 0; color: #64748B; font-weight: 600; border-bottom: 1px solid #F1F5F9;">Current Location:</td>
@@ -238,12 +236,18 @@ export async function POST(request: Request) {
         });
 
         if (resendResponse.ok) {
-          const resendData = await resendResponse.json();
+          let resendData:unknown;
+          try {resendData=await readResponseJson(resendResponse);}catch {return NextResponse.json({error:"Could not confirm application submission. Please contact us to check."},{status:502});}
+          if(!resendData||typeof resendData!=="object"||!("id" in resendData)||typeof resendData.id!=="string"||!resendData.id||resendData.id.length>200){
+            // An ambiguous provider response may still mean acceptance. Do not
+            // automatically send a second copy or claim confirmed submission.
+            return NextResponse.json({error:"Could not confirm application submission. Please contact us to check."},{status:502});
+          }
           emailSent = true;
-          messageId = resendData?.id || "resend-ok";
+          messageId = resendData.id;
           console.log(`[CAREERS] Email provider accepted request via Resend. Message ID: ${messageId}`);
         } else {
-          const errorText = await resendResponse.text();
+          const errorText = new TextDecoder().decode(await readLimited(resendResponse,65536));
           console.error(`[CAREERS] Resend request failed: HTTP ${resendResponse.status}`);
           if (resendResponse.status === 403 && errorText.includes("validation_error")) {
             console.error(`[CAREERS] Email provider rejected request: Resend unverified domain restriction. Note: Resend onboarding@resend.dev can only deliver to the account owner email address until a domain is verified at resend.com/domains.`);
@@ -333,7 +337,6 @@ export async function POST(request: Request) {
     return NextResponse.json({
       success: true,
       message: "Your application has been received successfully.",
-      messageId,
     });
   } catch (err: unknown) {
     if(err instanceof InputError)return NextResponse.json({error:err.message},{status:err.status});
