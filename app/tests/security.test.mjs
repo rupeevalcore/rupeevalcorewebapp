@@ -91,3 +91,18 @@ test("HTML fragments and schema script text cannot close the surrounding element
  assert(!schema.includes("<")&&!schema.includes(">")&&!schema.includes("&")&&!schema.includes("\u2028")&&!schema.includes("\u2029"));
  assert.deepEqual(JSON.parse(schema),{name:input+"\u2028\u2029"});
 });
+
+test("signed webhook JSON uses identical ASCII bytes in UTF-8 and Latin-1", async () => {
+  const {serializeWebhookJson}=await import("../src/lib/webhook-json.ts");
+  const {createHmac}=await import("node:crypto");
+  const payload={name:"தமிழ் — Money 😀",group:"Assessment — Working Professional",message:"Line\nbackslash \\ quote \" and literal \\u2014",consent:true,contactConsent:false};
+  const data=serializeWebhookJson(payload), signed="1234567890123."+data;
+  assert.match(data,/\\u2014/);
+  assert.match(data,/\\ud83d\\ude00/);
+  assert.match(data,/^[\x00-\x7f]+$/);
+  assert.deepEqual(JSON.parse(data),payload);
+  assert.equal(createHmac("sha256","test-key").update(signed,"utf8").digest("hex"),createHmac("sha256","test-key").update(signed,"latin1").digest("hex"));
+  assert.notEqual(createHmac("sha256","test-key").update(JSON.stringify(payload),"utf8").digest("hex"),createHmac("sha256","test-key").update(JSON.stringify(payload),"latin1").digest("hex"));
+  const ascii={name:"QA TEST",message:"Line\n \\ quote \"",consent:true};
+  assert.equal(serializeWebhookJson(ascii),JSON.stringify(ascii));
+});

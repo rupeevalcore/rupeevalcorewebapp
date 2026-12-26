@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { serializeWebhookJson } from "@/lib/webhook-json";
 import { createHmac } from "node:crypto";
 import { assertRequest, readLimited, readResponseJson, makeLimiter, InputError, validEmail } from "@/lib/request-safety";
 
@@ -42,7 +43,7 @@ export async function POST(request: Request) {
     if(!endpoint || !secret || secret.length<32 || process.env.ENQUIRY_WRITE_ENABLED!=="true") return fail("Online submission is temporarily unavailable. Please use our existing enquiry form or contact us directly.",503);
     const url=new URL(endpoint);
     if(url.protocol!=="https:" || url.hostname!=="script.google.com" || url.username || url.password || (url.port && url.port!=="443") || !/^\/macros\/s\/[a-zA-Z0-9_-]+\/exec$/.test(url.pathname) || url.search || url.hash) return fail("The enquiry service is unavailable.",503);
-    const data=JSON.stringify(payload), timestamp=String(Date.now());
+    const data=serializeWebhookJson(payload), timestamp=String(Date.now());
     const signature=createHmac("sha256",secret).update(timestamp+"."+data).digest("hex");
     try {
       const signal=AbortSignal.timeout(15000);

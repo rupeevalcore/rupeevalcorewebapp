@@ -1,4 +1,5 @@
 import { createHmac } from "node:crypto";
+import { serializeWebhookJson } from "./webhook-json";
 import { readResponseJson } from "./request-safety";
 import { ASSESSMENT_SOURCE, ASSESSMENT_STAGE_LABELS, type AssessmentRole } from "./assessment-registration";
 import type { LifeStageId } from "./financial-knowledge/types";
@@ -22,7 +23,7 @@ export function assessmentSheetPayload(input:AssessmentInput) {
     consent:true,reference:input.reference,source:ASSESSMENT_SOURCE,respondentRole:input.respondentRole,contactConsent:input.contactConsent};
 }
 export async function saveAssessmentContact(config:{endpoint:URL,secret:string},input:AssessmentInput):Promise<boolean>{
-  const data=JSON.stringify(assessmentSheetPayload(input)),timestamp=String(Date.now());
+  const data=serializeWebhookJson(assessmentSheetPayload(input)),timestamp=String(Date.now());
   const signature=createHmac("sha256",config.secret).update(timestamp+"."+data).digest("hex");
   try{
     const signal=AbortSignal.timeout(15000);
