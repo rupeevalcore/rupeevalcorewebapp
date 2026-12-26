@@ -33,6 +33,9 @@ export type BrochureConfig = {
   pageRoute: string;
 };
 
+const DEFAULT_SCHOOL_FORM = "https://forms.gle/GKQUyGusYSZwLP3XA";
+const DEFAULT_COLLEGE_FORM = "https://forms.gle/qVdiLYFCyVat9NZ79";
+
 export const BROCHURES: Record<BrochureKey, BrochureConfig> = {
   "ai-schools": {
     key: "ai-schools",
@@ -41,7 +44,7 @@ export const BROCHURES: Record<BrochureKey, BrochureConfig> = {
     pdfPath: "/downloads/overviews/ai-schools.pdf",
     formUrl:
       process.env.NEXT_PUBLIC_AI_SCHOOLS_FORM_URL ||
-      "https://forms.gle/GKQUyGusYSZwLP3XA",
+      DEFAULT_SCHOOL_FORM,
     category: "AI · Schools",
     pageRoute: "/ai/schools",
   },
@@ -52,36 +55,36 @@ export const BROCHURES: Record<BrochureKey, BrochureConfig> = {
     pdfPath: "/downloads/overviews/ai-colleges.pdf",
     formUrl:
       process.env.NEXT_PUBLIC_AI_COLLEGES_FORM_URL ||
-      "https://forms.gle/qVdiLYFCyVat9NZ79",
+      DEFAULT_COLLEGE_FORM,
     category: "AI · Colleges",
     pageRoute: "/ai/colleges",
   },
   "finance-schools": {
     key: "finance-schools",
-    title: "Financial Literacy for Schools — Programme Proposal",
-    downloadLabel: "Download School Programme Proposal",
+    title: "Financial Literacy for Schools — Programme Overview",
+    downloadLabel: "Download School Programme Brochure",
     pdfPath: "/downloads/overviews/finance-schools.pdf",
     formUrl:
       process.env.NEXT_PUBLIC_SCHOOLS_FORM_URL ||
-      "https://forms.gle/GKQUyGusYSZwLP3XA",
+      DEFAULT_SCHOOL_FORM,
     category: "Finance · Schools",
     pageRoute: "/schools",
   },
   "finance-colleges": {
     key: "finance-colleges",
-    title: "2026–2027 College Institutional Program Deck",
-    downloadLabel: "Download 2026–2027 Institutional Program Deck",
+    title: "Financial Literacy for Colleges — Programme Overview",
+    downloadLabel: "Download College Programme Brochure",
     pdfPath: "/downloads/overviews/finance-colleges.pdf",
     formUrl:
       process.env.NEXT_PUBLIC_COLLEGES_FORM_URL ||
-      "https://forms.gle/qVdiLYFCyVat9NZ79",
+      DEFAULT_COLLEGE_FORM,
     category: "Finance · Colleges",
     pageRoute: "/colleges",
   },
   "finance-corporate": {
     key: "finance-corporate",
-    title: "Corporate Financial Wellness — Programme Proposal",
-    downloadLabel: "Download Corporate Programme Proposal",
+    title: "Corporate Financial Wellness — Programme Overview",
+    downloadLabel: "Download Corporate Programme Brochure",
     pdfPath: "/downloads/overviews/finance-corporate.pdf",
     formUrl:
       process.env.NEXT_PUBLIC_CORPORATE_FORM_URL ||
@@ -91,8 +94,8 @@ export const BROCHURES: Record<BrochureKey, BrochureConfig> = {
   },
   "finance-individual": {
     key: "finance-individual",
-    title: "Individual & Family Financial Mentoring — Programme Overview",
-    downloadLabel: "Download Individual Mentoring Overview",
+    title: "Individual & Family Financial Literacy — Programme Overview",
+    downloadLabel: "Download Individual & Family Programme Brochure",
     pdfPath: "/downloads/overviews/finance-individual.pdf",
     formUrl:
       process.env.NEXT_PUBLIC_INDIVIDUAL_FORM_URL ||
@@ -104,4 +107,14 @@ export const BROCHURES: Record<BrochureKey, BrochureConfig> = {
 
 export function getBrochure(key: BrochureKey): BrochureConfig {
   return BROCHURES[key];
+}
+
+
+/** The known fallback forms are for financial literacy, not AI. Only use an
+ * explicitly configured, distinct AI form; otherwise send the visitor to email. */
+export function hasDedicatedAIForm(key: "ai-schools" | "ai-colleges"): boolean {
+  const configured = key === "ai-schools" ? process.env.NEXT_PUBLIC_AI_SCHOOLS_FORM_URL : process.env.NEXT_PUBLIC_AI_COLLEGES_FORM_URL;
+  const financeKey = key === "ai-schools" ? "finance-schools" : "finance-colleges";
+  const knownDefault = key === "ai-schools" ? DEFAULT_SCHOOL_FORM : DEFAULT_COLLEGE_FORM;
+  return !!configured && configured !== knownDefault && configured !== BROCHURES[financeKey].formUrl;
 }

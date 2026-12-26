@@ -26,6 +26,7 @@ const nextConfig: NextConfig = {
       { source: '/downloads/Corporate_Financial_Wellness_Programme.pdf', destination: '/downloads/overviews/finance-corporate.pdf', permanent: false },
       { source: '/downloads/finance-corporate.pdf', destination: '/downloads/overviews/finance-corporate.pdf', permanent: false },
       { source: '/downloads/Individual_Financial_Literacy_Programme.pdf', destination: '/downloads/overviews/finance-individual.pdf', permanent: false },
+      { source: '/downloads/finance-individual.pdf', destination: '/downloads/overviews/finance-individual.pdf', permanent: false },
       { source: '/downloads/AI_for_Schools.pdf', destination: '/downloads/overviews/ai-schools.pdf', permanent: false },
       { source: '/downloads/ai-schools.pdf', destination: '/downloads/overviews/ai-schools.pdf', permanent: false },
       { source: '/downloads/AI_for_Colleges.pdf', destination: '/downloads/overviews/ai-colleges.pdf', permanent: false },

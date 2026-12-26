@@ -19,8 +19,9 @@ import LifeStageSelector from "./LifeStageSelector";
 import QuestionCard from "./QuestionCard";
 import ProgressIndicator from "./ProgressIndicator";
 import KnowledgeResult from "./KnowledgeResult";
+import AssessmentRegistration from "./AssessmentRegistration";
 
-type AssessmentStep = "select-stage" | "in-quiz" | "result";
+type AssessmentStep = "select-stage" | "registration" | "in-quiz" | "result";
 
 
 const STORAGE_KEY = "rupeevalcore_assessment_session";
@@ -31,6 +32,8 @@ export default function KnowledgeAssessment() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState<number>(0);
   const [userAnswers, setUserAnswers] = useState<Record<string, number>>({});
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
+  const [stageError,setStageError]=useState("");
+  const [registrationSaved,setRegistrationSaved]=useState<boolean|null>(null);
 
   // Restore state from sessionStorage on client mount
   useEffect(() => {
@@ -87,10 +90,17 @@ export default function KnowledgeAssessment() {
 
   const handleStageSelect = (stageId: LifeStageId) => {
     setSelectedStage(stageId);
+    setStageError("");
   };
 
-  const handleStartQuiz = () => {
+  const handleContinue = () => {
+    if (!selectedStage) {setStageError("Choose a learning stage to continue.");return;}
+    setStageError("");setStep("registration");window.scrollTo({top:0,behavior:"smooth"});
+  };
+
+  const handleStartQuiz = (saved:boolean) => {
     if (!selectedStage) return;
+    setRegistrationSaved(saved);
     clearSessionState();
     setCurrentQuestionIndex(0);
     setUserAnswers({});
@@ -126,7 +136,7 @@ export default function KnowledgeAssessment() {
 
   const handleRestart = () => {
     clearSessionState();
-    setSelectedStage(null);
+    setSelectedStage(null);setRegistrationSaved(null);setStageError("");
     setCurrentQuestionIndex(0);
     setUserAnswers({});
     setSelectedOption(null);
@@ -159,12 +169,17 @@ export default function KnowledgeAssessment() {
         <LifeStageSelector
           selectedStage={selectedStage}
           onSelectStage={handleStageSelect}
-          onStart={handleStartQuiz}
+          onStart={handleContinue}
+          error={stageError}
         />
       )}
 
+      {step==="registration" && selectedStage && <AssessmentRegistration stage={selectedStage} onBack={()=>setStep("select-stage")} onBegin={handleStartQuiz}/>}
+
       {step === "in-quiz" && currentQuestion && (
         <div className="max-w-3xl mx-auto">
+          {registrationSaved===true&&<p role="status" className="p44-form-notice mb-3">Registration confirmed. Your quiz answers stay in this browser.</p>}
+          {registrationSaved===false&&<p role="status" className="rv-form-note mb-3">Anonymous assessment · No registration details are required.</p>}
           <ProgressIndicator
             currentIndex={currentQuestionIndex}
             total={activeQuestions.length}

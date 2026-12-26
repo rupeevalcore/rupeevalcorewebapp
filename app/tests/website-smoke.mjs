@@ -35,6 +35,10 @@ for (const [old,dest] of Object.entries(legacy)) {
 const api=await fetch(base+'/api/enquiry');
 assert.equal(api.status,200);
 assert.deepEqual(await api.json(),{available:false});
+const assessment=await fetch(base+'/api/assessment');
+assert.equal(assessment.status,200);
+assert.deepEqual(await assessment.json(),{available:false});
+assert(assessment.headers.get('cache-control')?.includes('no-store'));
 const site=await fetch(base+'/sitemap.xml');
 assert.equal(site.status,200);
 const xml=await site.text();
