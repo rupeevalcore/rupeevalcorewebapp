@@ -6,9 +6,10 @@ import type { LifeStageId } from "@/lib/financial-knowledge/types";
 import { ASSESSMENT_STAGE_LABELS, type AssessmentRole } from "@/lib/assessment-registration";
 
 export default function AssessmentRegistration({stage,onBack,onBegin}:{
-  stage:LifeStageId;onBack:()=>void;onBegin:(saved:boolean)=>void;
+  stage:LifeStageId;onBack:()=>void;onBegin:(ticket:string)=>void;
 }){
   const [availability,setAvailability]=useState<boolean|null>(null);
+  const [availabilityCheck,setAvailabilityCheck]=useState(0);
   const [role,setRole]=useState<AssessmentRole|"">(stage==="school"?"guardian":"");
   const [name,setName]=useState(""),[email,setEmail]=useState(""),[phone,setPhone]=useState("");
   const [adultConfirmed,setAdultConfirmed]=useState(false),[consent,setConsent]=useState(false);
@@ -26,14 +27,14 @@ export default function AssessmentRegistration({stage,onBack,onBegin}:{
       .catch(()=>{if(active)setAvailability(false);})
       .finally(()=>clearTimeout(timer));
     return()=>{active=false;clearTimeout(timer);controller.abort();};
-  },[]);
+  },[availabilityCheck]);
   const resetReference=()=>{reference.current="";setError("");};
   const submit=async(event:React.FormEvent<HTMLFormElement>)=>{
     event.preventDefault();setError("");
     if(busy||availability!==true)return;
-    if(!role||!adultConfirmed||!consent){setError("Confirm your adult registration and consent to storage, or continue anonymously.");return;}
+    if(!role||!adultConfirmed||!consent){setError("Confirm your adult registration and consent to storage before starting.");return;}
     if(name.trim().length<2||(!email.trim()&&!phone.trim())){setError("Enter your own name and one contact method.");return;}
-    if(honeypot){setError("We could not verify registration. Continue anonymously if you prefer.");return;}
+    if(honeypot){setError("We could not verify registration. Please try again.");return;}
     setBusy(true);
     try{
       if(!reference.current)reference.current=crypto.randomUUID();
@@ -41,23 +42,23 @@ export default function AssessmentRegistration({stage,onBack,onBegin}:{
         body:JSON.stringify({stage,respondentRole:role,adultConfirmed,name: name.trim(),email:email.trim(),phone:phone.trim(),consent,contactConsent,reference:reference.current,website_url:honeypot}),
         signal:AbortSignal.timeout(20000)});
       const data=await response.json();
-      if(!response.ok||data.success!==true||data.reference!==reference.current){
+      if(!response.ok||data.success!==true||data.reference!==reference.current||typeof data.sessionTicket!=="string"||!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(data.sessionTicket)){
         if(response.status===503)setAvailability(false);
-        setError(typeof data.error==="string"?data.error:"We could not confirm that your contact details were saved. Retry or continue anonymously.");
+        setError(typeof data.error==="string"?data.error:"We could not confirm that your contact details were saved. Please retry using the same details.");
         return;
       }
-      // No contact data or registration reference is stored alongside quiz answers.
-      setName("");setEmail("");setPhone("");onBegin(true);
-    }catch{setError("We could not confirm that your contact details were saved. Retry or continue anonymously.");}
+      // The session ticket contains no contact details or registration reference.
+      setName("");setEmail("");setPhone("");onBegin(data.sessionTicket);
+    }catch{setError("We could not confirm that your contact details were saved. Please retry using the same details.");}
     finally{setBusy(false);}
   };
   return <div className="rv-enquiry max-w-3xl mx-auto">
     <div className="rv-kicker">Step 2 of 2 · Assessment registration</div>
     <h2 ref={heading} tabIndex={-1} className="rv-enquiry-title">Before you begin.</h2>
-    <p className="rv-enquiry-intro">Learning stage: <strong>{ASSESSMENT_STAGE_LABELS[stage]}</strong>. You can register with your own contact details before taking this free assessment.</p>
-    {stage==="school"?<p className="p44-form-notice">School students: please continue anonymously. Only an adult parent or guardian may register below using their own name and contact details.</p>:<p className="rv-form-note">If you are under 18, do not enter any personal information. Continue anonymously. A parent or guardian can register using their own details.</p>}
+    <p className="rv-enquiry-intro">Learning stage: <strong>{ASSESSMENT_STAGE_LABELS[stage]}</strong>. Registration is required to begin this free assessment. Please provide your name and one contact method.</p>
+    {stage==="school"?<p className="p44-form-notice">School students: ask an adult parent or guardian to register using their own name and contact details. Do not enter a child’s details.</p>:<p className="rv-form-note">If you are under 18, ask a parent or guardian to register using their own details. Do not enter your personal information.</p>}
     {availability===null&&<p role="status" className="p44-form-notice">Checking whether registration is available…</p>}
-    {availability===false&&<p role="status" className="p44-form-notice">Online registration is currently unavailable. You can still take the free assessment anonymously. To get in touch separately, use our <a href="/contact">contact page</a>.</p>}
+    {availability===false&&<div role="status" className="p44-form-notice"><p>Registration is temporarily unavailable. Please try again before starting the assessment, or use our <a href="/contact">contact page</a> for help.</p><button type="button" className="rv-back py-3" onClick={()=>{setAvailability(null);setAvailabilityCheck(i=>i+1);setError("");}}>Retry registration</button></div>}
     {availability===true&&<form className="rv-form" onSubmit={submit}>
       <fieldset><legend>Who is registering? *</legend><div className="rv-audience-picks">
        {stage!=="school"&&<label className="rv-audience-option"><input name="respondentRole" type="radio" value="adult" required checked={role==="adult"} onChange={()=>{setRole("adult");resetReference();}} disabled={busy}/> Adult learner (18+)</label>}
@@ -78,8 +79,7 @@ export default function AssessmentRegistration({stage,onBack,onBegin}:{
     {error&&<div role="alert" className="rv-form-error">{error}</div>}
     <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between mt-6 pt-4 border-t" style={{borderColor:"var(--p4-line)"}}>
       <button type="button" className="rv-back py-3" disabled={busy} onClick={onBack}><ArrowLeft size={18} aria-hidden="true"/> Change stage</button>
-      <button type="button" className="p4-link py-3" disabled={busy} onClick={()=>onBegin(false)}>Begin assessment anonymously <ArrowRight size={16} aria-hidden="true"/></button>
     </div>
-    <p className="rv-form-note">The free assessment does not require registration. No marketing consent is required, and no quiz answers are uploaded.</p>
+    <p className="rv-form-note">Registration is required. Marketing consent is optional, and no quiz answers or scores are uploaded.</p>
   </div>;
 }

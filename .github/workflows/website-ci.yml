@@ -25,7 +25,7 @@ jobs:
           cache: npm
           cache-dependency-path: app/package-lock.json
       - run: npm ci --no-audit --no-fund
-      - run: node --experimental-transform-types --test tests/security.test.mjs
+      - run: node --experimental-transform-types --test tests/security.test.mjs tests/assessment-registration.test.mjs
       - run: npm run build
         env:
           ENQUIRY_WRITE_ENABLED: 'false'

@@ -106,3 +106,19 @@ test("signed webhook JSON uses identical ASCII bytes in UTF-8 and Latin-1", asyn
   const ascii={name:"QA TEST",message:"Line\n \\ quote \"",consent:true};
   assert.equal(serializeWebhookJson(ascii),JSON.stringify(ascii));
 });
+
+test("assessment resume receipts are signed, stage-specific, non-identifying and expire", async () => {
+  const { issueAssessmentSession, verifyAssessmentSession }=await import("../src/lib/assessment-session.ts");
+  const now=1730000000000,secret="synthetic-test-key-not-a-real-secret";
+  const ticket=issueAssessmentSession("professional",secret,now);
+  assert.equal(verifyAssessmentSession(ticket,secret,now+1000),"professional");
+  assert.equal(verifyAssessmentSession(ticket,"different-key",now),null);
+  assert.equal(verifyAssessmentSession(ticket.slice(0,-1)+(ticket.endsWith("A")?"B":"A"),secret,now),null);
+  assert.equal(verifyAssessmentSession(ticket,secret,now+2*60*60*1000),null);
+  assert.equal(verifyAssessmentSession("true",secret,now),null);
+  const payload=JSON.parse(Buffer.from(ticket.split(".")[0],"base64url").toString("utf8"));
+  assert.equal(payload.length,3);
+  assert.equal(payload[0],"professional");
+  assert.equal(typeof payload[2],"string");
+  assert.notEqual(issueAssessmentSession("professional",secret,now),ticket);
+});

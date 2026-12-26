@@ -24,7 +24,8 @@ import AssessmentRegistration from "./AssessmentRegistration";
 type AssessmentStep = "select-stage" | "registration" | "in-quiz" | "result";
 
 
-const STORAGE_KEY = "rupeevalcore_assessment_session";
+const STORAGE_KEY = "rupeevalcore_registered_assessment_session_v1";
+const LEGACY_STORAGE_KEY = "rupeevalcore_assessment_session";
 
 export default function KnowledgeAssessment() {
   const [step, setStep] = useState<AssessmentStep>("select-stage");
@@ -33,47 +34,59 @@ export default function KnowledgeAssessment() {
   const [userAnswers, setUserAnswers] = useState<Record<string, number>>({});
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [stageError,setStageError]=useState("");
-  const [registrationSaved,setRegistrationSaved]=useState<boolean|null>(null);
+  const [registrationTicket,setRegistrationTicket]=useState<string|null>(null);
+  const [restoring,setRestoring]=useState(false);
 
   // Restore state from sessionStorage on client mount
   useEffect(() => {
     if (typeof window === "undefined") return;
-    try {
-      const saved = sessionStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        const stage=LIFE_STAGES.find(item=>item.id===parsed?.selectedStage);
-        const index=parsed?.currentQuestionIndex;
-        if(stage&&Number.isInteger(index)&&index>=0&&index<QUESTIONS[stage.id].length&&parsed?.userAnswers&&typeof parsed.userAnswers==="object"&&!Array.isArray(parsed.userAnswers)){
-          const validAnswers:Record<string,number>={};
-          for(const q of QUESTIONS[stage.id]){const value=parsed.userAnswers[q.id];if(Number.isInteger(value)&&value>=0&&value<q.options.length)validAnswers[q.id]=value;}
-          setSelectedStage(stage.id);setCurrentQuestionIndex(index);setUserAnswers(validAnswers);
-          setSelectedOption(validAnswers[QUESTIONS[stage.id][index].id]??null);setStep("in-quiz");
-        }else sessionStorage.removeItem(STORAGE_KEY);
-      }
-    } catch {
-      // Ignore read errors
-    }
+    let active=true;
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),7000);
+    const restore=async()=>{
+      try{
+        // Sessions created before mandatory registration cannot bypass the new gate.
+        sessionStorage.removeItem(LEGACY_STORAGE_KEY);
+        const saved=sessionStorage.getItem(STORAGE_KEY);
+        if(!saved)return;
+        setRestoring(true);
+        const parsed=JSON.parse(saved),stage=LIFE_STAGES.find(item=>item.id===parsed?.selectedStage),index=parsed?.currentQuestionIndex,ticket=parsed?.registrationTicket;
+        if(!stage||!Number.isInteger(index)||index<0||index>=QUESTIONS[stage.id].length||!parsed?.userAnswers||typeof parsed.userAnswers!=="object"||Array.isArray(parsed.userAnswers)||typeof ticket!=="string"||ticket.length>512||!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(ticket))throw new Error("Invalid session");
+        const response=await fetch("/api/assessment",{cache:"no-store",headers:{"X-Assessment-Session":ticket},signal:controller.signal});
+        const data=response.ok?await response.json():null;
+        if(data?.registrationStage!==stage.id)throw new Error("Registration not confirmed");
+        if(!active)return;
+        const validAnswers:Record<string,number>={};
+        for(const q of QUESTIONS[stage.id]){const value=parsed.userAnswers[q.id];if(Number.isInteger(value)&&value>=0&&value<q.options.length)validAnswers[q.id]=value;}
+        setRegistrationTicket(ticket);setSelectedStage(stage.id);setCurrentQuestionIndex(index);setUserAnswers(validAnswers);
+        setSelectedOption(validAnswers[QUESTIONS[stage.id][index].id]??null);setStep("in-quiz");
+      }catch{
+        if(active){try{sessionStorage.removeItem(STORAGE_KEY);}catch{}setStageError("Your previous registration session could not be verified. Please register to start a new assessment.");}
+      }finally{clearTimeout(timer);if(active)setRestoring(false);}
+    };
+    void restore();
+    return()=>{active=false;controller.abort();clearTimeout(timer);};
   }, []);
 
   // Sync state to sessionStorage while in quiz
   useEffect(() => {
     if (typeof window === "undefined") return;
     try {
-      if (step === "in-quiz" && selectedStage) {
+      if (step === "in-quiz" && selectedStage && registrationTicket) {
         sessionStorage.setItem(
           STORAGE_KEY,
           JSON.stringify({
             selectedStage,
             currentQuestionIndex,
             userAnswers,
+            registrationTicket,
           })
         );
       }
     } catch {
       // Ignore write errors
     }
-  }, [step, selectedStage, currentQuestionIndex, userAnswers]);
+  }, [step, selectedStage, currentQuestionIndex, userAnswers, registrationTicket]);
 
   const clearSessionState = () => {
     if (typeof window === "undefined") return;
@@ -98,9 +111,9 @@ export default function KnowledgeAssessment() {
     setStageError("");setStep("registration");window.scrollTo({top:0,behavior:"smooth"});
   };
 
-  const handleStartQuiz = (saved:boolean) => {
-    if (!selectedStage) return;
-    setRegistrationSaved(saved);
+  const handleStartQuiz = (ticket:string) => {
+    if (!selectedStage || !ticket) return;
+    setRegistrationTicket(ticket);
     clearSessionState();
     setCurrentQuestionIndex(0);
     setUserAnswers({});
@@ -114,7 +127,7 @@ export default function KnowledgeAssessment() {
   };
 
   const handleNextQuestion = () => {
-    if (selectedOption === null || !currentQuestion) return;
+    if (selectedOption === null || !currentQuestion || !registrationTicket) return;
 
     const newAnswers = {
       ...userAnswers,
@@ -136,7 +149,7 @@ export default function KnowledgeAssessment() {
 
   const handleRestart = () => {
     clearSessionState();
-    setSelectedStage(null);setRegistrationSaved(null);setStageError("");
+    setSelectedStage(null);setRegistrationTicket(null);setStageError("");
     setCurrentQuestionIndex(0);
     setUserAnswers({});
     setSelectedOption(null);
@@ -161,7 +174,9 @@ export default function KnowledgeAssessment() {
     return { score, level, categoryBreakdown, recommendations };
   };
 
-  const finalResults = step === "result" ? calculateFinalResults() : null;
+  const finalResults = step === "result" && registrationTicket ? calculateFinalResults() : null;
+
+  if(restoring)return <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 py-6" role="status">Checking your assessment session…</div>;
 
   return (
     <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 md:py-10">
@@ -176,10 +191,9 @@ export default function KnowledgeAssessment() {
 
       {step==="registration" && selectedStage && <AssessmentRegistration stage={selectedStage} onBack={()=>setStep("select-stage")} onBegin={handleStartQuiz}/>}
 
-      {step === "in-quiz" && currentQuestion && (
+      {step === "in-quiz" && currentQuestion && registrationTicket && (
         <div className="max-w-3xl mx-auto">
-          {registrationSaved===true&&<p role="status" className="p44-form-notice mb-3">Registration confirmed. Your quiz answers stay in this browser.</p>}
-          {registrationSaved===false&&<p role="status" className="rv-form-note mb-3">Anonymous assessment · No registration details are required.</p>}
+          <p role="status" className="p44-form-notice mb-3">Registration confirmed. Your quiz answers stay in this browser.</p>
           <ProgressIndicator
             currentIndex={currentQuestionIndex}
             total={activeQuestions.length}

@@ -31,4 +31,4 @@ export const metadata: Metadata = {
     canonical: "https://www.rupeevalcore.in/tools/financial-knowledge",
   },
 };
-export default function Page(){return <div className="p4-page p4-quiz"><PageIntro label="Free assessment / 10 questions" title="How much do you know about money?" desc="Answer practical questions to discover what you know and what you can learn next. Knowledge assessment only; not a personal financial check or investment recommendation."/><section className="p4-shell p4-block"><KnowledgeAssessment/></section></div>}
+export default function Page(){return <div className="p4-page p4-quiz"><PageIntro label="Free assessment / 10 questions" title="How much do you know about money?" desc="Register for the free assessment, then answer practical questions to discover what you know and what you can learn next. Knowledge assessment only; not a personal financial check or investment recommendation."/><section className="p4-shell p4-block"><KnowledgeAssessment/></section></div>}
