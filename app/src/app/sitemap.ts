@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { blogArticles } from "@/lib/blog-content";
 
 const primaryPages = [
+  { route: "/our-work", priority: 0.8 as const, changeFrequency: "monthly" as const },
   { route: "/programmes", priority: 0.9 as const, changeFrequency: "monthly" as const },
   { route: "/about", priority: 0.8 as const, changeFrequency: "monthly" as const },
   { route: "/contact", priority: 0.8 as const, changeFrequency: "monthly" as const },

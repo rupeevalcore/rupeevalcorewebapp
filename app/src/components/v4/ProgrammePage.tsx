@@ -5,6 +5,7 @@ import type { Track } from "./content";
 import {EDUCATION_SHORT} from "@/lib/education-disclosure";
 import ProgrammeEmblem from "./ProgrammeEmblem";
 import SampleActivities from "./SampleActivities";
+import { Engagements, CorporateAgenda, TeachingMethod } from "./CompanyProfile";
 
 function VisualHead({track, label}: {track: Track; label: string}) { return <div className="p43-visual-head"><Eyebrow>{label}</Eyebrow><ProgrammeEmblem track={track}/></div>; }
 
@@ -38,6 +39,9 @@ export default function ProgrammePage({track}:{track:Track}){
    <LearningContent track={track}/>
    {track.key!=="finance-corporate" && <Formats track={track}/>}
    {track.key!=="finance-individual" && <Questions track={track}/>}
+   {track.key==="finance-corporate" && <CorporateAgenda/>}
+   {track.key==="finance-schools" && <TeachingMethod school/>}
+   <Engagements trackKey={track.key} compact/>
    <SampleActivities trackKey={track.key}/>
    <BottomCTA track={track} title={track.audience==="individual"?"Let’s talk about what you want to learn.":"Let's build the right programme for your learners."}/>
    <div className="p4-shell p4-disclaimer">{EDUCATION_SHORT} No guaranteed returns. <Link href="/terms">Terms of service <ArrowRight size={14}/></Link></div>
