@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Engagements, EngagementProcess, TeachingMethod, PlannedCollegeFormat } from "@/components/v4/CompanyProfile";
 import { PageIntro, BottomCTA } from "@/components/v4/Shared";
+import WorkshopPhotoGallery from "@/components/v4/WorkshopPhotoGallery";
 
 const title = "Financial Literacy Workshop Experience | RupeeValcore Chennai";
 const description = "Explore selected completed and ongoing financial literacy engagements for employees, college students and school learners, and how we design institutional programmes.";
@@ -14,6 +15,7 @@ export default function OurWorkPage() {
   return <div className="p4-page">
     <PageIntro label="Our work" title="Education grounded in real experience." desc="RupeeValcore brings practical financial literacy to workplace teams, colleges and schools. Explore selected delivered and ongoing engagements, and the process behind our programmes."/>
     <Engagements/>
+    <WorkshopPhotoGallery showProgrammeLink/>
     <PlannedCollegeFormat/>
     <TeachingMethod/>
     <EngagementProcess/>

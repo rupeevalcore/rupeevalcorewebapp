@@ -8,6 +8,7 @@ import SampleActivities from "./SampleActivities";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import MarketingJourney from "./MarketingJourney";
 import { Engagements, CorporateAgenda, TeachingMethod } from "./CompanyProfile";
+import WorkshopPhotoGallery from "./WorkshopPhotoGallery";
 
 function VisualHead({track, label}: {track: Track; label: string}) { return <div className="p43-visual-head"><Eyebrow>{label}</Eyebrow><ProgrammeEmblem track={track}/></div>; }
 
@@ -40,6 +41,7 @@ export default function ProgrammePage({track}:{track:Track}){
    {track.key==="finance-individual" && <Questions track={track}/>}
    <LearningContent track={track}/>
    <Engagements trackKey={track.key} compact/>
+   {track.key==="finance-colleges" && <WorkshopPhotoGallery/>}
    {track.key!=="finance-corporate" && <Formats track={track}/>}
    {track.key!=="finance-individual" && <Questions track={track}/>}
    {track.key==="finance-corporate" && <CorporateAgenda/>}

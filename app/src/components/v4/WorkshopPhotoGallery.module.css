@@ -1,0 +1,12 @@
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.photo{min-width:0;margin:0;background:var(--p4-panel);border:1px solid var(--p4-line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.imageWrap{position:relative;aspect-ratio:4/3;background:var(--p4-soft);overflow:hidden}
+.imageWrap img{object-fit:cover;object-position:center 57%}
+.photo figcaption{padding:14px 17px;display:grid;gap:4px}
+.photo figcaption strong{font-size:1rem;line-height:1.35;color:var(--p4-ink)}
+.photo figcaption span{color:var(--p4-sub);font-size:.85rem;line-height:1.45}
+.note{color:var(--p4-sub);font-size:13px;margin:12px 0 8px}
+@media(max-width:760px){
+  .gallery{grid-template-columns:minmax(0,1fr);gap:12px}
+  .photo figcaption{padding:13px 15px}
+}
