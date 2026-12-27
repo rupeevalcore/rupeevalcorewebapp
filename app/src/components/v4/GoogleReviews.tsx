@@ -1,7 +1,7 @@
 import { ArrowUpRight, Star } from "lucide-react";
 import { Eyebrow } from "./Shared";
 
-// Public Google Maps listing checked 26 December 2026.
+// Public Google Maps listing checked 27 December 2026.
 // This is a dated snapshot, not a live feed. Short excerpts retain original wording.
 export const googleReviewsUrl = "https://www.google.com/maps/place/Rupeevalcore/@13.1241507,80.1359023,17z/data=!4m8!3m7!1s0x4799ed2aae26afaf:0x92980110a36387e8!8m2!3d13.1241507!4d80.1359023!9m1!1b1!16s%2Fg%2F11n52mybmv";
 const selected = [
@@ -15,19 +15,19 @@ const selected = [
 export function GoogleReviewBadge() {
   return <a className="p45-rating-badge" href="#google-reviews">
     <Star className="p45-star" fill="currentColor" size={16} aria-hidden="true" />
-    <span><strong>4.7/5</strong> · 24 Google reviews</span><ArrowUpRight size={15} aria-hidden="true"/>
+    <span className="p45-badge-copy"><strong>4.7/5</strong><span>Rated on Google</span></span><span className="p45-badge-action">Read reviews <ArrowUpRight size={15} aria-hidden="true"/></span>
   </a>;
 }
 
 export default function GoogleReviews() {
   return <section id="google-reviews" className="p4-shell p4-block p45-reviews" aria-labelledby="google-reviews-title">
-    <Eyebrow>Learner feedback</Eyebrow>
+    <Eyebrow>Google reviews · Learner feedback</Eyebrow>
     <div className="p4-section-head p45-review-heading">
-      <h2 id="google-reviews-title">Real people.<br/>Real learning.</h2>
+      <h2 id="google-reviews-title">Trusted by learners.<br/>Read their experiences.</h2>
       <a className="p45-rating-summary" href={googleReviewsUrl} target="_blank" rel="noopener noreferrer">
         <div><strong>4.7<span>/5</span></strong><Star className="p45-star" fill="currentColor" size={26} aria-hidden="true"/></div>
-        <span>Based on 24 Google reviews <ArrowUpRight size={15} aria-hidden="true"/></span>
-        <small>Rating checked 26 Dec 2026</small>
+        <span>Rated on Google · Read reviews <ArrowUpRight size={15} aria-hidden="true"/></span>
+        <small>Rating checked 27 Dec 2026</small>
       </a>
     </div>
     <ul className="p45-review-grid">

@@ -1540,3 +1540,17 @@ html.dark{color-scheme:dark}
 @media (min-width:951px) and (max-width:1100px) {.p4-desktop-nav{gap:16px}.p4-nav-inner{gap:16px;width:calc(100% - 40px)}.p4-nav-right{gap:6px}}
 @media (max-width:950px) {.p4-desktop-nav,.p4-nav-right .p4-nav-cta{display:none}.p4-mobile-toggle{display:grid;place-items:center;width:44px;height:44px;cursor:pointer}.p4-nav-inner{height:62px;width:calc(100% - 32px)}#main-content{padding-top:62px}}
 @media(max-width:360px){.p47-logo-name{font-size:16px}.p47-logo-mark{width:38px}.p4-logo{gap:2px}.p4-nav-inner{gap:8px}}
+
+/* Verified Google rating: featured before the hero headline and source-linked. */
+.p4-home-copy .p45-rating-badge {display:inline-flex;align-items:center;gap:9px;padding:8px 12px;min-height:48px;margin:0 0 16px;border:1px solid var(--p4-line);border-radius:9px;background:var(--p4-panel);color:var(--p4-ink);font-size:13px;line-height:1.25;max-width:100%;text-decoration:none}
+.p4-home-copy .p45-rating-badge .p45-star {width:19px;height:19px;flex-shrink:0}
+.p45-badge-copy {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.p45-badge-copy strong {font-size:18px;letter-spacing:-.03em;color:var(--p4-ink);font-weight:750;white-space:nowrap}
+.p45-badge-copy>span {color:var(--p4-sub);white-space:nowrap;font-weight:600}
+.p45-badge-action {display:flex;align-items:center;gap:3px;padding-left:10px;border-left:1px solid var(--p4-line);color:var(--p4-quiet);font-size:12px;font-weight:700;white-space:nowrap}
+.p4-home-copy .p45-rating-badge:hover,.p4-home-copy .p45-rating-badge:focus-visible {border-color:var(--p4-quiet)}
+.p4-home-copy .p45-rating-badge:hover .p45-badge-action {text-decoration:underline;text-underline-offset:3px}
+.p45-rating-summary {padding:16px 20px;border:1px solid var(--p4-line);border-radius:9px;background:var(--p4-panel);min-width:220px;align-self:stretch;align-content:center}
+.p45-rating-summary>span {gap:6px}
+@media(max-width:760px){.p4-home-copy .p45-rating-badge {margin-bottom:14px;padding:7px 10px;gap:7px;font-size:12px}.p45-badge-copy {gap:5px}.p45-badge-copy strong {font-size:17px}.p45-badge-action {padding-left:7px;font-size:11px}.p45-rating-summary {min-width:0;width:100%;padding:16px}.p45-review-heading {gap:16px}}
+@media(max-width:360px){.p4-home-copy .p45-rating-badge {gap:6px;flex-wrap:wrap}.p45-badge-action {border-left:none;padding-left:0}}
