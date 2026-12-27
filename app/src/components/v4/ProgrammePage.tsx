@@ -5,6 +5,8 @@ import type { Track } from "./content";
 import {EDUCATION_SHORT} from "@/lib/education-disclosure";
 import ProgrammeEmblem from "./ProgrammeEmblem";
 import SampleActivities from "./SampleActivities";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import MarketingJourney from "./MarketingJourney";
 import { Engagements, CorporateAgenda, TeachingMethod } from "./CompanyProfile";
 
 function VisualHead({track, label}: {track: Track; label: string}) { return <div className="p43-visual-head"><Eyebrow>{label}</Eyebrow><ProgrammeEmblem track={track}/></div>; }
@@ -28,7 +30,7 @@ function Questions({track}:{track:Track}){return <section className="p4-shell p4
 export default function ProgrammePage({track}:{track:Track}){
  return <div className={"p4-page p4-programme p4-"+track.key}>
    <section className="p4-program-hero"><div className="p4-shell">
-      <div className="p4-breadcrumb"><Link href="/">Home</Link><span>/</span><Link href={track.category==="ai"?"/ai":"/programmes"}>{track.category==="ai"?"AI education":"Programmes"}</Link><span>/</span><span>{track.label}</span></div>
+      <Breadcrumbs className="p4-breadcrumb" items={[{name:"Home",href:"/"},{name:track.category==="ai"?"AI education":"Programmes",href:track.category==="ai"?"/ai":"/programmes"},{name:track.label,href:track.route}]}/>
       <div className="p4-program-hero-grid">
       <div className="p4-program-heading"><Eyebrow>{track.category==="ai"?"AI education":"Financial education"} / {track.label}</Eyebrow><h1>{track.headline}</h1><p>{track.description}</p><div className="p4-actions"><Enquire track={track}/><DownloadLink track={track}/></div></div><ProgrammeVisual track={track}/>
       </div>
@@ -37,12 +39,13 @@ export default function ProgrammePage({track}:{track:Track}){
    {track.key==="finance-corporate" && <Formats track={track}/>}
    {track.key==="finance-individual" && <Questions track={track}/>}
    <LearningContent track={track}/>
+   <Engagements trackKey={track.key} compact/>
    {track.key!=="finance-corporate" && <Formats track={track}/>}
    {track.key!=="finance-individual" && <Questions track={track}/>}
    {track.key==="finance-corporate" && <CorporateAgenda/>}
    {track.key==="finance-schools" && <TeachingMethod school/>}
-   <Engagements trackKey={track.key} compact/>
    <SampleActivities trackKey={track.key}/>
+   <MarketingJourney track={track}/>
    <BottomCTA track={track} title={track.audience==="individual"?"Let’s talk about what you want to learn.":"Let's build the right programme for your learners."}/>
    <div className="p4-shell p4-disclaimer">{EDUCATION_SHORT} No guaranteed returns. <Link href="/terms">Terms of service <ArrowRight size={14}/></Link></div>
  </div>;

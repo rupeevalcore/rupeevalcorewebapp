@@ -44,3 +44,41 @@ assert.equal(site.status,200);
 const xml=await site.text();
 assert(xml.includes('/sample-lessons')&&!xml.includes('/privacy')&&!xml.includes('/terms'));
 console.log('PASS no-write API fallback, sitemap inclusion/exclusion');
+
+// Marketing journeys: verify real crawlable content, meaningful links and matching breadcrumb schema.
+// This only reads pages; it does not submit production enquiry or assessment data.
+const marketingRoutes = [
+  ['/schools','/blog/financial-literacy-for-school-students','finance-schools'],
+  ['/colleges','/blog/how-to-manage-your-first-salary','finance-colleges'],
+  ['/corporate-financial-wellness','/blog/what-is-employee-financial-wellness','finance-corporate'],
+  ['/individual-learning','/blog/personal-finance-for-young-professionals','finance-individual'],
+  ['/ai/schools','/ai/resources','ai-schools'],
+  ['/ai/colleges','/ai/resources','ai-schools'],
+];
+const samples = await (await fetch(base+'/sample-lessons')).text();
+for (const [route, guide, sample] of marketingRoutes) {
+  const response=await fetch(base+route);
+  assert.equal(response.status,200,route);
+  const html=await response.text();
+  assert(html.includes('Share your requirements') && html.includes('Review your proposal'),route+' missing enquiry steps');
+  assert(html.includes('href="'+guide+'"'),route+' missing contextual guide');
+  assert(html.includes('href="/sample-lessons#sample-'+sample+'"'),route+' missing matching sample');
+  assert(samples.includes('id="sample-'+sample+'"'),route+' sample anchor missing');
+  const schemas=[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m=>JSON.parse(m[1]));
+  const breadcrumb=schemas.find(x=>x['@type']==='BreadcrumbList');
+  assert(breadcrumb,route+' missing breadcrumb schema');
+  assert.equal(breadcrumb.itemListElement.at(-1).item,'https://www.rupeevalcore.in'+route);
+  assert.equal(breadcrumb.itemListElement.length,3);
+  assert.equal((await fetch(base+guide)).status,200);
+  console.log('PASS marketing journey',route);
+}
+const home=await(await fetch(base+'/')).text();
+assert(home.includes('Request a programme proposal'));
+assert(home.includes('href="#programs"'));
+assert(home.includes('Browse financial guides'));
+assert(home.includes('Rated on Google'));
+const contact=await(await fetch(base+'/contact')).text();
+assert(contact.includes('A clear scope before you commit.'));
+assert(contact.includes('No login required.'));
+assert(contact.includes('Please do not enter bank account numbers'));
+console.log('PASS homepage and contact conversion cues');

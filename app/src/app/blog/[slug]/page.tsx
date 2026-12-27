@@ -122,7 +122,7 @@ const audiencePageMap: Record<string, { href: string; label: string }> = {
   schools: { href: "/schools", label: "Financial Literacy Programs for Schools" },
   colleges: { href: "/colleges", label: "Financial Literacy Workshops for College Students" },
   corporate: { href: "/corporate-financial-wellness", label: "Corporate Financial Wellness Programs" },
-  individual: { href: "/individual-learning", label: "Personal Finance Education & Mentoring" },
+  individual: { href: "/individual-learning", label: "Personal Finance Education" },
 };
 
 export default async function BlogArticlePage({ params }: PageProps) {
@@ -234,7 +234,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
                 Ready to learn more?
               </h2>
               <p className="text-muted-foreground mb-8">
-                RupeeValcore provides practical financial literacy workshops and mentoring.
+                RupeeValcore provides practical financial literacy workshops and learning sessions.
                 Education-only. No products sold.
               </p>
               <Link
@@ -244,6 +244,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
                 {relatedPage.label}
                 <ArrowRight size={16} />
               </Link>
+              <div className="mt-4"><Link href="/sample-lessons" className="p4-link">Try a free sample lesson <ArrowRight size={16}/></Link></div>
             </div>
           )}
 

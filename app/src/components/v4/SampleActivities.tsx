@@ -52,7 +52,7 @@ const examples = [
 ];
 
 function ActivityCard({ activity }: { activity: typeof examples[number] }) {
-  return <article className={styles.card}>
+  return <article id={"sample-"+activity.key} className={styles.card}>
     <div className={styles.meta}><span>{activity.audience}</span><span>{activity.time}</span></div>
     <h3>{activity.title}</h3>
     <p>{activity.scenario}</p>

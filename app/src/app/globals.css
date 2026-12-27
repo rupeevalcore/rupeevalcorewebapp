@@ -1554,3 +1554,25 @@ html.dark{color-scheme:dark}
 .p45-rating-summary>span {gap:6px}
 @media(max-width:760px){.p4-home-copy .p45-rating-badge {margin-bottom:14px;padding:7px 10px;gap:7px;font-size:12px}.p45-badge-copy {gap:5px}.p45-badge-copy strong {font-size:17px}.p45-badge-action {padding-left:7px;font-size:11px}.p45-rating-summary {min-width:0;width:100%;padding:16px}.p45-review-heading {gap:16px}}
 @media(max-width:360px){.p4-home-copy .p45-rating-badge {gap:6px;flex-wrap:wrap}.p45-badge-action {border-left:none;padding-left:0}}
+
+/* V4.13 marketing: clear enquiry expectations and useful resource links. */
+.p4-marketing-library{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 0;border-block:1px solid var(--p4-line);margin-bottom:30px}
+.p4-marketing-library h2{font-size:clamp(1.6rem,3vw,2.25rem);margin:6px 0 8px}
+.p4-marketing-library p{max-width:58ch;color:var(--p4-sub);font-size:15px}
+.p4-marketing-library>.p4-button{flex-shrink:0}
+.p46-marketing{border-top:1px solid var(--p4-line)}
+.p46-journey-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:24px 0;list-style:none;padding:0}
+.p46-journey-steps li{padding:20px;border:1px solid var(--p4-line);border-radius:12px;background:var(--p4-panel);display:flex;gap:13px;align-items:flex-start}
+.p46-journey-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:9px;color:var(--p4-ink);background:var(--p4-bg);border:1px solid var(--p4-line);flex-shrink:0}
+.p46-journey-number{display:block;font-size:12px;font-weight:700;color:var(--p4-quiet);margin-bottom:3px}
+.p46-journey-steps h3{font-size:1rem;line-height:1.4;margin:0 0 6px;font-weight:700;color:var(--p4-ink)}
+.p46-journey-steps p,.p46-journey-note{font-size:14px;line-height:1.6;color:var(--p4-sub)}
+.p46-journey-note a{text-decoration:underline;text-underline-offset:3px}
+.p46-journey-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px 26px}
+.p46-journey-resources{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px}
+.p46-journey-resources a{min-height:44px}
+article[id^="sample-"]{scroll-margin-top:96px}
+@media(max-width:900px){.p46-journey-steps{grid-template-columns:1fr;gap:10px}.p46-journey-steps li{padding:15px}}
+@media(max-width:760px){.p4-marketing-library{flex-direction:column;align-items:flex-start;gap:16px;padding:24px 0}.p4-marketing-library>.p4-button,.p46-journey-actions>.p4-button{width:100%;min-height:48px;justify-content:center}.p46-journey-actions{align-items:stretch;flex-direction:column;gap:12px}.p46-journey-resources{flex-direction:column;align-items:flex-start}.p46-journey-resources a{max-width:100%;font-size:14px}.p46-journey-steps{margin:18px 0}}
+#programs{scroll-margin-top:90px}
+@media(max-width:760px){.p4-breadcrumb a{min-height:44px}}

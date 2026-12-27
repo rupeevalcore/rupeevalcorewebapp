@@ -106,7 +106,7 @@ export default function PremiumEnquiry({ initialAudience, initialInterest, compa
       <div className="rv-kicker">{available === false ? "ALTERNATIVE ENQUIRY FORM" : <>STEP {step} OF 2 · {step === 1 ? "YOUR REQUIREMENTS" : "YOUR CONTACT DETAILS"}</>}</div>
       {available !== false && <div className="rv-form-progress" aria-hidden="true"><span style={{width: step === 1 ? "50%" : "100%"}}/></div>}
       <h2 ref={heading} tabIndex={-1} className="rv-enquiry-title">{available === false || step === 1 ? "Find the right programme." : "Let’s get in touch."}</h2>
-      <p className="rv-enquiry-intro">{available === false ? "Choose your audience and programme to see the available contact method." : step === 1 ? "Tell us who you are planning a session for." : "Share a way to reach you. We’ll discuss your requirements."}</p>
+      <p className="rv-enquiry-intro">{available === false ? "Choose your audience and programme to see the available contact method." : step === 1 ? "Select your audience and add any programme details you already know." : "Share one way to reach you so we can discuss the programme."}</p>
       {available === null && <div className="p44-form-notice" role="status">Checking the online enquiry service…</div>}
       {available === false && <div className="p44-form-notice" role="status">Our website enquiry service is temporarily unavailable. We cannot confirm an enquiry here. Please use the alternative contact method below.</div>}
       <form onSubmit={submit} onInvalidCapture={event=>{if(event.target instanceof HTMLElement)event.target.closest("details")?.setAttribute("open","")}} className="rv-form">
@@ -142,7 +142,7 @@ export default function PremiumEnquiry({ initialAudience, initialInterest, compa
             <button className="rv-button" type="submit" disabled={busy || available !== true}>{busy ? "Submitting…" : available === null ? "Checking service…" : step === 1 ? "Continue" : "Send enquiry"} <ArrowRight size={18}/></button>
           </>}
         </div>
-        <p className="rv-form-note text-center">{available === false ? (fallback?.newTab ? "The alternative enquiry form opens in a new tab. " : fallback ? "This opens your email app; you decide whether to send the message. " : "") : "No login required. We only use your details to respond. "}Education only; no product sales or investment advice.</p>
+        <p className="rv-form-note text-center">{available === false ? (fallback?.newTab ? "The alternative enquiry form opens in a new tab. " : fallback ? "This opens your email app; you decide whether to send the message. " : "") : "No login required. Details are used to respond to your enquiry. Please do not enter bank account numbers, passwords, OTPs or student contact details. "}Education only; no product sales or investment advice.</p>
       </form>
     </div>
   );

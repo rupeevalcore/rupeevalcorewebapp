@@ -46,19 +46,20 @@ export const blogArticles: BlogArticle[] = [
     metaDescription:
       "Why financial literacy matters for school students and what topics to cover — from saving and budgeting to digital payments and fraud awareness. Practical insights for schools and parents.",
     publishedDate: "2026-08-16",
+    updatedDate: "2026-12-27",
     author: "RupeeValcore Education Team",
     authorRole: "Financial Literacy Educators, Chennai",
     audience: "schools",
     readingTimeMinutes: 6,
     excerpt:
-      "Most school students know how to spend money. Very few know how to save it, protect it, or make it work for them. Here's why financial literacy needs to start in school — and what topics actually matter.",
+      "Students make everyday decisions about spending and saving. Explore age-appropriate financial literacy topics and classroom activities that help them understand these choices.",
     relatedPageHref: "/schools",
     relatedPageLabel: "Financial Literacy Programs for Schools",
     canonicalUrl: "https://www.rupeevalcore.in/blog/financial-literacy-for-school-students",
     content: [
       {
         type: "paragraph",
-        text: "Most school students in India know how to spend money — pocket money, online shopping, UPI transactions. What they are rarely taught is how to save intentionally, understand banking, or protect themselves from digital financial fraud. This gap between financial activity and financial understanding is significant, and it begins early.",
+        text: "School students may encounter pocket money, online shopping and digital payments. Guided lessons can help them understand saving, how banking works, and how to recognise financial fraud.",
       },
       {
         type: "h2",
@@ -66,7 +67,7 @@ export const blogArticles: BlogArticle[] = [
       },
       {
         type: "paragraph",
-        text: "Financial habits, much like reading habits, form early. Research consistently shows that financial behaviours established in childhood tend to persist into adulthood. A student who learns the discipline of saving in Grade 5 is far more likely to maintain that discipline when they receive their first salary at 22.",
+        text: "School years offer an opportunity to practise money habits in a low-stakes setting. A Grade 5 activity about saving for a goal can introduce concepts that are relevant again when the learner starts earning.",
       },
       {
         type: "paragraph",
@@ -155,7 +156,7 @@ export const blogArticles: BlogArticle[] = [
       },
       {
         type: "paragraph",
-        text: "Sessions should be facilitator-led, not purely lecture-based, with quizzes, group activities, and real-world case studies built in. Gamification elements — points, challenges, team exercises — significantly improve engagement at younger ages.",
+        text: "Sessions should be facilitator-led, not purely lecture-based, with quizzes, group activities, and real-world case studies built in. Points, challenges and team exercises are ways to invite younger learners to participate.",
       },
       {
         type: "callout",
@@ -176,19 +177,20 @@ export const blogArticles: BlogArticle[] = [
     metaDescription:
       "Practical guide to managing your first salary as a fresh graduate in India. Covers budgeting, taxes, emergency funds, and the financial habits that set you up for long-term stability.",
     publishedDate: "2026-08-16",
+    updatedDate: "2026-12-27",
     author: "RupeeValcore Education Team",
     authorRole: "Financial Literacy Educators, Chennai",
     audience: "colleges",
     readingTimeMinutes: 7,
     excerpt:
-      "The first salary is exciting. It is also the most financially consequential moment of a young professional's life. What you do in the first three months with your income often determines your financial trajectory for years.",
+      "A first salary brings new decisions about take-home pay, budgeting, credit and savings. Learn the concepts before choosing a plan that fits your circumstances.",
     relatedPageHref: "/colleges",
     relatedPageLabel: "Financial Literacy Workshops for College Students",
     canonicalUrl: "https://www.rupeevalcore.in/blog/how-to-manage-your-first-salary",
     content: [
       {
         type: "paragraph",
-        text: "The first salary is exciting. It is also one of the most financially consequential moments of a young professional's life. The habits and decisions made in the first three to six months of earning tend to set the trajectory for years ahead. Unfortunately, most graduates receive their first salary with little preparation for how to manage it.",
+        text: "A first salary is an opportunity to learn about everyday money management. Understanding a payslip and planning essential expenses are useful starting points for graduates.",
       },
       {
         type: "h2",
@@ -196,7 +198,7 @@ export const blogArticles: BlogArticle[] = [
       },
       {
         type: "paragraph",
-        text: "Before you can manage your salary, you need to understand it. A salary slip in India contains several components that are not immediately obvious. Your Cost to Company (CTC) and your in-hand (take-home) salary can differ significantly, sometimes by 20–30 percent.",
+        text: "Before you can manage your salary, you need to understand it. A salary slip in India contains several components that are not immediately obvious. Cost to Company (CTC) and take-home pay are different concepts; how much they differ depends on compensation components, deductions and applicable rules.",
       },
       {
         type: "ul",
@@ -306,6 +308,7 @@ export const blogArticles: BlogArticle[] = [
     metaDescription:
       "Employee financial wellness explained — what it means, why financially stressed employees underperform, and how organisations can build meaningful financial wellness programmes.",
     publishedDate: "2026-08-16",
+    updatedDate: "2026-12-27",
     author: "RupeeValcore Education Team",
     authorRole: "Financial Literacy Educators, Chennai",
     audience: "corporate",
@@ -330,7 +333,7 @@ export const blogArticles: BlogArticle[] = [
       },
       {
         type: "paragraph",
-        text: "Financial stress is one of the most commonly reported forms of stress in any workforce. Employees dealing with financial uncertainty — whether from inadequate savings, debt pressure, or lack of understanding of their own finances — bring that anxiety into the workplace.",
+        text: "Financial uncertainty can be one source of stress for employees. Employees dealing with financial uncertainty — whether from inadequate savings, debt pressure, or lack of understanding of their own finances — bring that anxiety into the workplace.",
       },
       {
         type: "ul",
@@ -428,19 +431,20 @@ export const blogArticles: BlogArticle[] = [
     metaDescription:
       "A practical starting guide to personal finance for young professionals in India — covering budgeting, emergency funds, insurance awareness, tax basics, and building financial confidence.",
     publishedDate: "2026-08-16",
+    updatedDate: "2026-12-27",
     author: "RupeeValcore Education Team",
     authorRole: "Financial Literacy Educators, Chennai",
     audience: "individual",
     readingTimeMinutes: 7,
     excerpt:
-      "Most young professionals in India start earning before they start understanding money. The good news: personal finance is not as complicated as the financial industry makes it seem. Here is where to begin.",
+      "Learn how budgeting, emergency expenses, insurance and tax awareness fit into everyday financial decisions as a young professional.",
     relatedPageHref: "/individual-learning",
     relatedPageLabel: "Personal Finance Education",
     canonicalUrl: "https://www.rupeevalcore.in/blog/personal-finance-for-young-professionals",
     content: [
       {
         type: "paragraph",
-        text: "Most young professionals in India begin earning before they begin understanding money. This is not a personal failure — it reflects a genuine gap in the formal education system, which teaches us economics as theory but rarely teaches us how to manage a monthly salary, what insurance we actually need, or how to avoid financial scams.",
+        text: "Starting work brings practical choices about managing a salary, understanding insurance and avoiding financial scams. Financial education can make the terminology and trade-offs easier to understand.",
       },
       {
         type: "paragraph",
@@ -500,7 +504,7 @@ export const blogArticles: BlogArticle[] = [
       },
       {
         type: "paragraph",
-        text: "The most common mistake young professionals make is ignoring taxes until the last quarter of the financial year. Tax planning awareness — understanding what you owe and what you can legitimately claim — should be a year-round awareness, not a March-deadline scramble.",
+        text: "Leaving tax questions until the end of the financial year can make them harder to resolve. Tax planning awareness — understanding what you owe and what you can legitimately claim — should be a year-round awareness, not a March-deadline scramble.",
       },
       {
         type: "callout",
