@@ -1576,3 +1576,14 @@ article[id^="sample-"]{scroll-margin-top:96px}
 @media(max-width:760px){.p4-marketing-library{flex-direction:column;align-items:flex-start;gap:16px;padding:24px 0}.p4-marketing-library>.p4-button,.p46-journey-actions>.p4-button{width:100%;min-height:48px;justify-content:center}.p46-journey-actions{align-items:stretch;flex-direction:column;gap:12px}.p46-journey-resources{flex-direction:column;align-items:flex-start}.p46-journey-resources a{max-width:100%;font-size:14px}.p46-journey-steps{margin:18px 0}}
 #programs{scroll-margin-top:90px}
 @media(max-width:760px){.p4-breadcrumb a{min-height:44px}}
+
+/* Institutional enquiry controls: clear hierarchy and mobile hit areas. */
+.p4-cta-stack{display:flex;flex-direction:column;gap:8px;align-items:stretch;max-width:100%}
+.p4-whatsapp-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 14px;border:1px solid currentColor;border-radius:7px;color:inherit;font-weight:700;font-size:14px;text-decoration:none;line-height:1.35;text-align:center}
+.p4-whatsapp-link svg{flex:none}
+.p4-whatsapp-link:hover{text-decoration:underline;text-underline-offset:3px}
+.p4-whatsapp-link:focus-visible,.p4-page .p4-button:focus-visible,.p4-page .p4-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.p4-page .p4-button,.p4-page .p4-link,.p4-whatsapp-link{transition:filter .12s ease,transform .12s ease;min-height:44px}
+.p4-page .p4-button:active,.p4-whatsapp-link:active{filter:brightness(.9);transform:scale(.99)}
+@media(max-width:760px){.p4-cta-stack{width:100%}.p4-cta-stack .p4-button{width:100%;min-height:48px;justify-content:center}.p4-page .p4-link,.p4-mobile-bottom a,.p4-mobile-bottom button{min-height:44px}.p4-program-heading .p4-actions{align-items:stretch}.p4-program-heading .p4-button{min-height:48px;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.p4-page .p4-button,.p4-page .p4-link,.p4-whatsapp-link{transition:none!important;transform:none!important}}

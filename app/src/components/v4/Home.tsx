@@ -5,7 +5,7 @@ import { financeTracks } from "./content";
 import { Eyebrow, TrackLink, BottomCTA, Enquire } from "./Shared";
 import GoogleReviews, { GoogleReviewBadge } from "./GoogleReviews";
 import { SamplePreview } from "./SampleActivities";
-import { Engagements, companyProfileOrder } from "./CompanyProfile";
+import { HomepageProof, companyProfileOrder } from "./CompanyProfile";
 import { collegeWorkshopPhotos } from "./WorkshopPhotoGallery";
 
 export default function Home(){return <div className="p4-page">
@@ -15,9 +15,9 @@ export default function Home(){return <div className="p4-page">
       <figure className="p4-home-photo"><Image src={collegeWorkshopPhotos[0].src} fill priority quality={85} sizes="(max-width:760px) calc(100vw - 32px), (max-width:1050px) 48vw, 610px" alt={collegeWorkshopPhotos[0].alt}/><figcaption><b>Real learning, in action.</b><span>From a real college financial literacy workshop</span></figcaption></figure>
     </div><div className="p4-shell p4-trust-strip"><span>Chennai & online</span><span>Trainer: NISM Series XII (foundation credential, not adviser registration)</span><span>English & Tamil</span></div>
   </section>
+  <HomepageProof/>
   <section id="programs" className="p4-shell p4-block p4-home-paths"><Eyebrow>Who we work with</Eyebrow><div className="p4-section-head"><h2>One life skill.<br/>Four learning journeys.</h2><p>Select your audience to find relevant topics, formats and programme information.</p></div><div className="p4-path-list">{companyProfileOrder.map(key=>financeTracks.find(t=>t.key===key)!).map(t=><TrackLink key={t.key} track={t}/>)}</div></section>
   <GoogleReviews/>
-  <Engagements compact/>
   <section className="p4-mission"><div className="p4-shell p4-mission-inner"><div><Eyebrow>Our promise</Eyebrow><h2>Clarity.<br/>Not commissions.</h2></div><div><p>We teach financial concepts through practical examples and guided discussions, so learners can understand choices for themselves. We do not sell or distribute financial products, earn product commissions, give investment recommendations or trading calls, or promise returns.</p><Link href="/about" className="p4-link">Meet the people behind RupeeValcore <ArrowUpRight size={17}/></Link></div></div></section>
   <SamplePreview/>
   <section className="p4-shell p4-marketing-library"><div><Eyebrow>Free learning library</Eyebrow><h2>Start with a practical money guide.</h2><p>Explore everyday financial concepts for school, college, work and family life.</p></div><Link href="/blog" className="p4-button">Browse financial guides <ArrowUpRight size={18}/></Link></section>
