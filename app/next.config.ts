@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ['image/avif', 'image/webp'],
-    qualities: [85],
+    qualities: [75, 85],
   },
   async redirects() {
     return [

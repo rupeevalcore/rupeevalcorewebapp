@@ -2,8 +2,8 @@ import { serializeJsonLd } from "@/lib/json-ld";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { ThemeProvider } from "next-themes";
-import { Toaster } from "sonner";
 import Navbar from "@/components/layout/Navbar";
+import { financeTracks, aiTracks } from "@/components/v4/content";
 import Footer from "@/components/layout/Footer";
 import PageProgress from "@/components/layout/PageProgress";
 import WhatsAppFAB from "@/components/layout/WhatsAppFAB";
@@ -79,7 +79,7 @@ export default function RootLayout({
           </a>
           <div className="relative z-50">
             <PageProgress />
-            <Navbar />
+            <Navbar financeTracks={financeTracks.map(({label,route,audienceDetail})=>({label,route,audienceDetail}))} aiTracks={aiTracks.map(({label,route,audienceDetail})=>({label,route,audienceDetail}))}/>
           </div>
           <main id="main-content" className="min-h-screen pt-16 pb-20 md:pb-0 relative z-10">
             {children}
@@ -90,7 +90,6 @@ export default function RootLayout({
           <Footer />
           <WhatsAppFAB />
           <LeadCaptureRoot />
-          <Toaster theme="system" position="bottom-right" />
         </ThemeProvider>
 
         {/* Optional behavioural analytics are intentionally disabled. The site includes learning materials for minors and enquiry / recruitment forms. Reintroduce only after a consent, data-minimisation and audience-safety review. */}

@@ -17,6 +17,6 @@ export default function AudienceHero({config}: {config:AudienceHeroConfig}) {
       {formUrl ? <a href={formUrl} data-program-selector="true" data-audience={audience} data-analytics-event={analyticsEvent} className="rv-button">{primaryCta}<ArrowRight size={18}/></a> : <button type="button" data-program-selector="true" data-audience={audience} data-analytics-event={analyticsEvent} className="rv-button">{primaryCta}<ArrowRight size={18}/></button>}
       <a href={getWhatsAppUrl(badge)} target="_blank" rel="noopener noreferrer" className="rv-button rv-secondary"><MessageSquare size={17}/>{secondaryCta}</a>
     </div></div>
-    <div className="rv-photo-frame"><Image src={"/images/workshops/"+photos[themeColor]} alt="RupeeValcore institutional workshop" width={1200} height={800} priority sizes="(max-width:760px) 100vw, 42vw" className="rv-hero-photo"/><div className="rv-photo-caption">RupeeValcore · Practical education</div></div>
+    <div className="rv-photo-frame"><Image quality={85} src={"/images/workshops/"+photos[themeColor]} alt="RupeeValcore institutional workshop" width={1200} height={800} priority sizes="(max-width:760px) 100vw, 42vw" className="rv-hero-photo"/><div className="rv-photo-caption">RupeeValcore · Practical education</div></div>
   </div></section>;
 }

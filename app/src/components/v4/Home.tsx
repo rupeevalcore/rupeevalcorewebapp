@@ -12,7 +12,7 @@ export default function Home(){return <div className="p4-page">
   <section className="p4-home-hero">
     <div className="p4-shell p4-home-main">
       <div className="p4-home-copy"><Eyebrow>Practical financial education</Eyebrow><GoogleReviewBadge/><h1>Financial confidence<br/><em>begins with the right education.</em></h1><p>Practical financial literacy workshops in Chennai and online for schools, colleges, workplaces and families. Learn through everyday examples, activities and guided discussions in English or Tamil.</p><div className="p4-actions"><Enquire label="Request a programme proposal"/><Link href="#programs" className="p4-link">Explore programmes <ArrowUpRight size={18}/></Link></div><div className="p4-home-trust"><ShieldCheck size={18}/> Education only. No financial product sales or investment advice.</div></div>
-      <figure className="p4-home-photo"><Image src={collegeWorkshopPhotos[0].src} fill priority quality={85} sizes="(max-width:760px) calc(100vw - 32px), (max-width:1050px) 48vw, 610px" alt={collegeWorkshopPhotos[0].alt}/><figcaption><b>Real learning, in action.</b><span>From a real college financial literacy workshop</span></figcaption></figure>
+      <figure className="p4-home-photo"><Image src={collegeWorkshopPhotos[0].src} fill priority quality={75} sizes="(max-width:760px) calc(100vw - 32px), (max-width:1050px) 48vw, 610px" alt={collegeWorkshopPhotos[0].alt}/><figcaption><b>Real learning, in action.</b><span>From a real college financial literacy workshop</span></figcaption></figure>
     </div><div className="p4-shell p4-trust-strip"><span>Chennai & online</span><span>Trainer: NISM Series XII (foundation credential, not adviser registration)</span><span>English & Tamil</span></div>
   </section>
   <HomepageProof/>

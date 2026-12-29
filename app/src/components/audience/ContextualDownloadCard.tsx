@@ -74,7 +74,7 @@ export default function ContextualDownloadCard({
           </div>
           {thumbnail ? (
             <div className="relative w-full aspect-[3/4] max-w-[160px] drop-shadow-2xl group-hover:scale-105 transition-transform duration-500">
-              <Image src={thumbnail} alt={title} fill sizes="(max-width: 768px) 100vw, 160px" className="object-cover rounded-md" />
+              <Image quality={85} src={thumbnail} alt={title} fill sizes="(max-width: 768px) 100vw, 160px" className="object-cover rounded-md" />
             </div>
           ) : (
             <div className="w-24 h-32 bg-white/5 border border-white/10 rounded-md flex items-center justify-center shadow-2xl group-hover:scale-105 transition-transform duration-500">

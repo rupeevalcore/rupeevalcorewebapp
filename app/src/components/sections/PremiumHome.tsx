@@ -29,7 +29,7 @@ export default function PremiumHome(){
          <div className="v3-trust"><ShieldCheck size={19}/><span>Education only. No financial products sold.</span></div>
        </div>
        <figure className="v3-hero-photo">
-         <Image src="/images/workshops/gallery-workshop-04.webp" alt="RupeeValcore trainer delivering a financial literacy workshop in an auditorium" fill priority sizes="(max-width:760px) 100vw, 47vw" className="v3-fill"/>
+         <Image quality={85} src="/images/workshops/gallery-workshop-04.webp" alt="RupeeValcore trainer delivering a financial literacy workshop in an auditorium" fill priority sizes="(max-width:760px) 100vw, 47vw" className="v3-fill"/>
          <div className="v3-photo-shade"/>
          <figcaption><span className="v3-photo-index">01 / In the classroom</span><strong>Learning that stays<br/>with you.</strong></figcaption>
          <div className="v3-photo-emblem" aria-hidden="true"><span>RV</span><span>LEARN<br/>FOR LIFE</span></div>
@@ -49,7 +49,7 @@ export default function PremiumHome(){
    <section className="v3-proof-section">
      <div className="v3-shell v3-proof-layout">
        <div className="v3-proof-content"><div className="v3-section-label"><span>02.</span> Our philosophy</div><h2>Education first.<br/><i>Always.</i></h2><p>We believe financial literacy is a life skill, not a sales opportunity. The goal is to help people understand their choices, not tell them which products to buy.</p><ul><li><Check size={19}/> No commissions or product sales</li><li><Check size={19}/> English and Tamil learning options</li><li><Check size={19}/> Practical examples and discussions</li></ul><Link href="/financial-literacy" className="v3-inline">Learn about our approach <ArrowUpRight size={17}/></Link></div>
-       <figure className="v3-proof-photo"><Image src="/images/workshops/gallery-workshop-02.webp" alt="Students listening to a live RupeeValcore workshop" fill sizes="(max-width:760px) 100vw, 45vw" className="v3-fill"/><figcaption>From a RupeeValcore learning session.</figcaption></figure>
+       <figure className="v3-proof-photo"><Image quality={85} src="/images/workshops/gallery-workshop-02.webp" alt="Students listening to a live RupeeValcore workshop" fill sizes="(max-width:760px) 100vw, 45vw" className="v3-fill"/><figcaption>From a RupeeValcore learning session.</figcaption></figure>
      </div>
    </section>
    <section className="v3-shell v3-section v3-process">

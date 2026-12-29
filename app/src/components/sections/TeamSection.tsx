@@ -33,7 +33,7 @@ export default function TeamSection() {
             className="flex flex-col space-y-8"
           >
             <div className="relative w-full aspect-[4/5] overflow-hidden rounded-2xl border border-border shadow-md bg-card">
-              <Image
+              <Image quality={85}
                 src="/images/founder-shanthi-chitrarasu.webp"
                 alt="Shanthi Chitrarasu, Founder of RupeeValcore"
                 fill
