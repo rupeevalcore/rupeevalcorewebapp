@@ -96,11 +96,11 @@ export const QUESTIONS: Record<LifeStageId, Question[]> = {
       options: [
         "Enter the UPI PIN immediately so you get the money before it expires",
         "Ask a friend to enter their UPI PIN instead",
-        "Never share or enter the UPI PIN; tell your parents immediately because UPI PIN is only used to send money, not receive it",
+        "Do not enter or share a UPI PIN to receive this reward; tell a trusted adult immediately",
         "Type 1234 as a test PIN to see if it works"
       ],
       correctAnswer: 2,
-      explanation: "You never need to enter a UPI PIN to receive money. Entering a PIN always authorizes money to be deducted from your bank account. This is a common online scam.",
+      explanation: "You do not need to enter a UPI PIN to receive money. Entering a PIN to approve a payment request authorises money to leave your account. If someone asks you to scan a QR code, follow a link or enter your PIN to receive money, stop and tell a trusted adult. Never share your PIN.",
       difficulty: "basic",
     },
     {
@@ -190,7 +190,7 @@ export const QUESTIONS: Record<LifeStageId, Question[]> = {
         "It is safe as long as you use your friend's phone"
       ],
       correctAnswer: 1,
-      explanation: "Unrealistically high and fast guaranteed returns are the #1 indicator of a scam. In real financial markets, higher potential returns always come with higher risk, and instant 10x guarantees do not exist.",
+      explanation: "Unrealistically high guaranteed returns in a very short time are a serious scam warning. Investments with higher potential returns generally involve greater risk. Taking greater risk does not guarantee higher returns; you may lose money.",
       difficulty: "basic",
     },
   ],

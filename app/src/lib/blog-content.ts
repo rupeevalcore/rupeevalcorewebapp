@@ -204,10 +204,10 @@ export const blogArticles: BlogArticle[] = [
         type: "ul",
         items: [
           "Basic Salary: A fixed component of your pay, whose share varies by employer and salary structure",
-          "HRA (House Rent Allowance): A component that may have tax exemptions if you pay rent",
+          "HRA (House Rent Allowance): Part of your salary that may qualify for a tax exemption under the old tax regime if you actually pay rent for eligible accommodation, subject to prescribed conditions and limits. This exemption is not available under the new tax regime. Check the rules for the applicable tax year.",
           "Special Allowance: A flexible component that is fully taxable",
           "PF (Provident Fund) Deduction: Eligible employees and employers may contribute under applicable EPF rules; verify the wage base, rate and eligibility on your payslip",
-          "Professional Tax: A small state-level tax deducted monthly",
+          "Professional Tax: A state or local levy on employment and professions where applicable. The amount depends on local rules and income thresholds; payroll deduction and assessment frequency can vary. In Greater Chennai, the levy is assessed using half-year gross income.",
           "TDS (Tax Deducted at Source): Income tax withheld where applicable, based on estimated liability and rules",
         ],
       },
