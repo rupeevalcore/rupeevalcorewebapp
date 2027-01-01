@@ -4,7 +4,7 @@ import {getTrack} from "@/components/v4/content";
 
 export const metadata: Metadata = {
   title: "Financial Literacy Programs for Schools in Chennai | RupeeValcore",
-  description: "Financial literacy programs for school students from Grade 3–12 in Chennai. Covering saving, budgeting, banking, digital payments, UPI safety, fraud awareness and financial decision-making.",
+  description: "Activity-based financial literacy programmes for Grades 3–12 in Chennai. Age-appropriate money management, banking and UPI safety in English or Tamil.",
   keywords: ["financial literacy programs for schools", "financial literacy workshops for schools", "financial education for school students", "financial literacy workshop Chennai schools", "money management workshops for students"],
   openGraph: {
     title: "Financial Literacy Programs for Schools in Chennai | RupeeValcore",

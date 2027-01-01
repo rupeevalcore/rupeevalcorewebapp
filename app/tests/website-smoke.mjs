@@ -82,3 +82,32 @@ assert(contact.includes('A clear scope before you commit.'));
 assert(contact.includes('No login required.'));
 assert(contact.includes('Please do not enter bank account numbers'));
 console.log('PASS homepage and contact conversion cues');
+
+// Search discovery: public buyer-guide route, canonical, visible unique answers,
+// sitemap and service structured data. Keep noindex on private/utility routes.
+const buyerGuide = await fetch(base+'/financial-literacy');
+assert.equal(buyerGuide.status,200);
+const buyerHtml = await buyerGuide.text();
+assert(buyerHtml.includes('How to choose the best financial literacy programme for your institution'));
+assert(!/<meta name="robots" content="[^"]*noindex/i.test(buyerHtml));
+assert(buyerHtml.includes('rel="canonical" href="https://www.rupeevalcore.in/financial-literacy"'));
+assert(xml.includes('https://www.rupeevalcore.in/financial-literacy'));
+assert(home.includes('href="/financial-literacy"'));
+for(const [route, question] of [
+  ['/schools','Can a principal arrange an annual financial literacy programme?'],
+  ['/colleges','Can a college HOD invite a financial literacy guest trainer?'],
+  ['/corporate-financial-wellness','What is a three-hour employee financial wellness workshop?'],
+]) {
+  const html = await (await fetch(base+route)).text();
+  assert(html.includes(question),route+' missing buyer-specific answer');
+  assert(html.includes('href="/financial-literacy"'),route+' missing buyer guide');
+  assert(buyerHtml.includes('href="'+route+'"'),route+' missing audience link');
+  const schemas = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m=>JSON.parse(m[1]));
+  const service=schemas.find(x=>x['@type']==='Service');
+  assert.equal(service?.url,'https://www.rupeevalcore.in'+route);
+  assert.equal(service?.provider?.['@id'],'https://www.rupeevalcore.in/#organization');
+}
+const robots = await (await fetch(base+'/robots.txt')).text();
+assert(/User-Agent:\s*\*/i.test(robots) && /Allow:\s*\//i.test(robots));
+assert(robots.includes('https://www.rupeevalcore.in/sitemap.xml'));
+console.log('PASS public buyer guide, contextual answers, schema, sitemap and crawl rules');

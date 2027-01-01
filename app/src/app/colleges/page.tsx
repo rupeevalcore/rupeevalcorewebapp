@@ -4,7 +4,7 @@ import {getTrack} from "@/components/v4/content";
 
 export const metadata: Metadata = {
   title: "Financial Literacy Workshops for College Students in Chennai | RupeeValcore",
-  description: "Financial literacy workshops for college students in Chennai covering salary management, taxes, banking, credit, investing basics, fraud awareness and first-salary planning.",
+  description: "Book a beginner-friendly financial literacy seminar or first-salary workshop for college students in Chennai. Tamil or English; practical activities, no product sales.",
   keywords: ["financial literacy workshops for college students", "financial literacy workshops for colleges", "financial education for college students", "first salary financial literacy workshop", "personal finance workshop for college students"],
   openGraph: {
     title: "Financial Literacy Workshops for College Students in Chennai | RupeeValcore",

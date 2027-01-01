@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { serializeJsonLd } from "@/lib/json-ld";
 import { ArrowUpRight, Check, ArrowRight } from "lucide-react";
 import { Eyebrow, Enquire, DownloadLink, BottomCTA } from "./Shared";
 import type { Track } from "./content";
@@ -29,6 +30,8 @@ function LearningContent({track}:{track:Track}){
 function Formats({track}:{track:Track}){return <section className="p4-formats-section"><div className="p4-shell p4-block"><Eyebrow>Choose a format</Eyebrow><div className="p4-section-head"><h2>{track.category==="ai"?"Find the right learning lab.":track.audience==="individual"?"A session that fits your life.":track.audience==="corporate"?"Plan your employee wellbeing programme.":"Flexible delivery, built around your group."}</h2><p>{track.category==="ai"?"Indicative published pricing; final scope, tool availability and applicable taxes are confirmed in your proposal.":"Share your learning goals and preferred schedule for a tailored quote."}</p></div><div className="p4-format-list">{track.formats.map((f,i)=><div className="p4-format-row" key={f.name}><span className="p4-format-no">0{i+1}</span><div><h3>{f.name}</h3><p>{f.description}</p></div><span className="p4-format-time">{f.duration}</span><span className="p4-format-price">{f.price||"Request quote"}</span></div>)}</div><div className="p4-format-footer"><DownloadLink track={track}/><Enquire track={track}/></div></div></section>}
 function Questions({track}:{track:Track}){return <section className="p4-shell p4-block p4-faq"><div><Eyebrow>{track.audience==="individual"?"Education, not advice":"Good to know"}</Eyebrow><h2>{track.audience==="individual"?"What our sessions are, and aren’t.":"Questions before you book?"}</h2><Link href="/about" className="p4-link">About RupeeValcore <ArrowUpRight size={17}/></Link></div><div className="p4-outcomes">{track.questions.map(q=><details key={q.q}><summary><strong>{q.q}</strong><span className="p4-plus">+</span></summary><p>{q.a}</p></details>)}</div></section>}
 export default function ProgrammePage({track}:{track:Track}){
+ const serviceUrl = "https://www.rupeevalcore.in" + track.route;
+ const serviceSchema = {"@context":"https://schema.org","@type":"Service","@id":serviceUrl+"#service","name":track.headline,"description":track.description,"serviceType":"Financial education and training","url":serviceUrl,"provider":{"@id":"https://www.rupeevalcore.in/#organization"},"areaServed":[{"@type":"City","name":"Chennai"},{"@type":"AdministrativeArea","name":"Tamil Nadu"}],"audience":{"@type":"Audience","audienceType":track.audienceDetail},"availableChannel":{"@type":"ServiceChannel","serviceUrl":serviceUrl}};
  return <div className={"p4-page p4-programme p4-"+track.key}>
    <section className="p4-program-hero"><div className="p4-shell">
       <Breadcrumbs className="p4-breadcrumb" items={[{name:"Home",href:"/"},{name:track.category==="ai"?"AI education":"Programmes",href:track.category==="ai"?"/ai":"/programmes"},{name:track.label,href:track.route}]}/>
@@ -49,6 +52,8 @@ export default function ProgrammePage({track}:{track:Track}){
    <SampleActivities trackKey={track.key}/>
    <MarketingJourney track={track}/>
    <BottomCTA track={track} title={track.audience==="individual"?"Let’s talk about what you want to learn.":"Let's build the right programme for your learners."}/>
+   {track.category==="finance" && <section className="p4-shell p4-block"><Link className="p4-link" href="/financial-literacy">Compare financial literacy training programmes in Chennai <ArrowUpRight size={17}/></Link></section>}
+   {track.category==="finance" && <script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(serviceSchema)}}/>}
    <div className="p4-shell p4-disclaimer">{EDUCATION_SHORT} No guaranteed returns. <Link href="/terms">Terms of service <ArrowRight size={14}/></Link></div>
  </div>;
 }
